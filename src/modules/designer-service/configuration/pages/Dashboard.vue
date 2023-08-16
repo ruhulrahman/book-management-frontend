@@ -39,13 +39,74 @@
             <b-row>
               <b-col sm="12" md="6">
                 <div id="chart">
-                  <apexchart type="line" height="500" :options="chartOptions" :series="series"></apexchart>
+                  <apexchart type="line" height="350" :options="chartOptions" :series="series"></apexchart>
                 </div>
               </b-col>
               <b-col sm="12" md="6">
                   <div id="chart">
-                    <apexchart type="donut" width="500" :options="pieChartOptions" :series="Pieseries"></apexchart>
+                    <apexchart type="donut" width="380" :options="pieChartOptions" :series="Pieseries"></apexchart>
                   </div>
+              </b-col>
+            </b-row>
+        </b-card-text>
+      </b-card>
+      <b-card class="mt-3">
+        <b-card-text>
+            <!-- <img src="@/assets/images/charts.png" class="img-fluid" alt=""> -->
+            <b-row>
+              <b-col sm="12" md="6">
+                <div id="chart">
+                  <apexchart type="bar" height="430" :options="barChartOptions" :series="barSeries"></apexchart>
+                </div>
+              </b-col>
+              <b-col sm="12" md="6">
+                <b-card class="mt-3">
+                  <h5 style="paddingt: 8px 4px 4px 19px;">Recent Payments</h5>
+                  <div class="table-wrapper table-responsive">
+                    <table class="table table-striped table-hover table-bordered">
+                      <thead>
+                        <tr style="font-size: 13px;">
+                          <th scope="col" class="text-center">SL</th>
+                          <th scope="col" class="text-center">Name</th>
+                          <th scope="col" class="text-center">Date</th>
+                          <th scope="col" class="text-center">Amount</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr style="font-size: 12px;">
+                          <th scope="row" class="text-center">1</th>
+                          <td class="text-center">Md.Kamal Mia</td>
+                          <td class="text-center">25-07-2023</td>
+                          <td class="text-center">542154</td>
+                        </tr>
+                        <tr style="font-size: 12px;">
+                          <th scope="row" class="text-center">2</th>
+                          <td class="text-center">Md.Rahim Mia</td>
+                          <td class="text-center">25-07-2023</td>
+                          <td class="text-center">542154</td>
+                        </tr>
+                        <tr style="font-size: 12px;">
+                          <th scope="row" class="text-center">3</th>
+                          <td class="text-center">Md.Kamal Hossain</td>
+                          <td class="text-center">25-07-2023</td>
+                          <td class="text-center">542154</td>
+                        </tr>
+                        <tr style="font-size: 12px;">
+                          <th scope="row" class="text-center">4</th>
+                          <td class="text-center">Md.Rahim</td>
+                          <td class="text-center">25-07-2023</td>
+                          <td class="text-center">542154</td>
+                        </tr>
+                        <tr style="font-size: 12px;">
+                          <th scope="row" class="text-center">5</th>
+                          <td class="text-center">Md.Rahim</td>
+                          <td class="text-center">25-07-2023</td>
+                          <td class="text-center">542154</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </b-card>
               </b-col>
             </b-row>
         </b-card-text>
@@ -129,6 +190,44 @@ export default {
             // }
           }
         }]
+      },
+      barSeries: [
+        { data: [44, 55, 41, 64, 22, 43, 21] },
+        { data: [53, 32, 33, 52, 13, 44, 32] }
+      ],
+      barChartOptions: {
+        chart: {
+          type: 'bar',
+          height: 430
+        },
+        plotOptions: {
+          bar: {
+            horizontal: true,
+            dataLabels: {
+              position: 'top'
+            }
+          }
+        },
+        dataLabels: {
+          enabled: true,
+          offsetX: -6,
+          style: {
+            fontSize: '12px',
+            colors: ['#fff']
+          }
+        },
+        stroke: {
+          show: true,
+          width: 1,
+          colors: ['#fff']
+        },
+        tooltip: {
+          shared: true,
+          intersect: false
+        },
+        xaxis: {
+          categories: ['chapter-1', 'chapter-2', 'chapter-3', 'chapter-4', 'chapter-5', 'chapter-6', 'chapter-7']
+        }
       }
     }
   }

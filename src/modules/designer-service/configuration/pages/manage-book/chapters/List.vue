@@ -129,6 +129,28 @@
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
                 </tr>
+                <tr style="font-size: 12px;">
+                  <td scope="row" class="text-center">5</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">20</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
+                <tr style="font-size: 12px;">
+                  <td scope="row" class="text-center">6</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">20</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>

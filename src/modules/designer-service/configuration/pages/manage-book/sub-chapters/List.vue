@@ -94,6 +94,30 @@
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
                 </tr>
+                <tr style="font-size: 12px;">
+                  <th scope="row" class="text-center">5</th>
+                  <td class="text-center">Sub Chapter-2</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">Test Data-4</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
+                <tr style="font-size: 12px;">
+                  <th scope="row" class="text-center">6</th>
+                  <td class="text-center">Sub Chapter-2</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">Test Data-4</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -190,6 +214,30 @@
                   <td class="text-center">30-35</td>
                   <td class="text-center">
                     <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
+                <tr style="font-size: 12px;">
+                  <th scope="row" class="text-center">5</th>
+                  <td class="text-center">Sub Chapter-2</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">Test Data-4</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
+                <tr style="font-size: 12px;">
+                  <th scope="row" class="text-center">6</th>
+                  <td class="text-center">Sub Chapter-2</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">Test Data-4</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -294,6 +342,30 @@
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
                 </tr>
+                <tr style="font-size: 12px;">
+                  <th scope="row" class="text-center">5</th>
+                  <td class="text-center">Sub Chapter-2</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">Test Data-4</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
+                <tr style="font-size: 12px;">
+                  <th scope="row" class="text-center">6</th>
+                  <td class="text-center">Sub Chapter-2</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">Test Data-4</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -384,6 +456,30 @@
                 </tr>
                 <tr style="font-size: 12px;">
                   <th scope="row" class="text-center">4</th>
+                  <td class="text-center">Sub Chapter-2</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">Test Data-4</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
+                <tr style="font-size: 12px;">
+                  <th scope="row" class="text-center">5</th>
+                  <td class="text-center">Sub Chapter-2</td>
+                  <td class="text-center">Chapter-4</td>
+                  <td class="text-center">Test Data-4</td>
+                  <td class="text-center">30-35</td>
+                  <td class="text-center">
+                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
+                <tr style="font-size: 12px;">
+                  <th scope="row" class="text-center">6</th>
                   <td class="text-center">Sub Chapter-2</td>
                   <td class="text-center">Chapter-4</td>
                   <td class="text-center">Test Data-4</td>

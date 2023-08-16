@@ -39,12 +39,12 @@
             <b-row>
               <b-col sm="12" md="6">
                 <div id="chart">
-                  <apexchart type="line" height="350" :options="chartOptions" :series="series"></apexchart>
+                  <apexchart type="line" height="500" :options="chartOptions" :series="series"></apexchart>
                 </div>
               </b-col>
               <b-col sm="12" md="6">
                   <div id="chart">
-                    <apexchart type="donut" width="380" :options="pieChartOptions" :series="Pieseries"></apexchart>
+                    <apexchart type="donut" width="500" :options="pieChartOptions" :series="Pieseries"></apexchart>
                   </div>
               </b-col>
             </b-row>

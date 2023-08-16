@@ -121,7 +121,7 @@
                 </td>
               </tr>
               <tr style="font-size: 12px;">
-                <td class="text-center">1</td>
+                <td class="text-center">2</td>
                 <td class="text-left">10-08-2023</td>
                 <td class="text-left">Mr.Karim Mia <br> karim@gmail.com <br> 01754512541 <br> Dhaka, Uttara</td>
                 <td class="text-center">Approved</td>
@@ -134,7 +134,7 @@
                 </td>
               </tr>
               <tr style="font-size: 12px;">
-                <td class="text-center">1</td>
+                <td class="text-center">3</td>
                 <td class="text-left">10-08-2023</td>
                 <td class="text-left">Mr.Karim Mia <br> karim@gmail.com <br> 01754512541 <br> Dhaka, Uttara</td>
                 <td class="text-center">Approved</td>
@@ -147,7 +147,20 @@
                 </td>
               </tr>
               <tr style="font-size: 12px;">
-                <td class="text-center">1</td>
+                <td class="text-center">4</td>
+                <td class="text-left">10-08-2023</td>
+                <td class="text-left">Mr.Karim Mia <br> karim@gmail.com <br> 01754512541 <br> Dhaka, Uttara</td>
+                <td class="text-center">Approved</td>
+                <td class="text-center"><span class="badge badge-pill badge-info">Active</span></td>
+                <td class="text-right">45000</td>
+                <td class="text-center">
+                  <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                  <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                  <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                </td>
+              </tr>
+              <tr style="font-size: 12px;">
+                <td class="text-center">5</td>
                 <td class="text-left">10-08-2023</td>
                 <td class="text-left">Mr.Karim Mia <br> karim@gmail.com <br> 01754512541 <br> Dhaka, Uttara</td>
                 <td class="text-center">Approved</td>

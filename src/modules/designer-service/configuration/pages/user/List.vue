@@ -173,6 +173,32 @@
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
                 </tr>
+                <tr style="font-size: 12px;">
+                  <td class="text-center">5</td>
+                  <td class="text-left">Mr.Karim Mia <br> karim@gmail.com <br> 01754512541</td>
+                  <td class="text-center">IOS</td>
+                  <td class="text-center">10-05-2023</td>
+                  <td class="text-center">Pending</td>
+                  <td class="text-center"><span class="badge badge-danger badge-info">InActive</span></td>
+                  <td class="text-center">
+                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
+                <tr style="font-size: 12px;">
+                  <td class="text-center">6</td>
+                  <td class="text-left">Mr.Karim Mia <br> karim@gmail.com <br> 01754512541</td>
+                  <td class="text-center">IOS</td>
+                  <td class="text-center">10-05-2023</td>
+                  <td class="text-center">Pending</td>
+                  <td class="text-center"><span class="badge badge-danger badge-info">InActive</span></td>
+                  <td class="text-center">
+                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                  </td>
+                </tr>
               </tbody>
             </table>
           </div>

@@ -181,6 +181,34 @@
                   <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                 </td>
               </tr>
+              <tr style="font-size: 12px;">
+                <td class="text-center">5</td>
+                <td class="text-center">15-10-2023</td>
+                <td class="text-left">Elizabeth</td>
+                <td class="text-center">01742158456</td>
+                <td class="text-center">elizabeth@gmail.com</td>
+                <td class="text-center">Android</td>
+                <td class="text-center">Female</td>
+                <td class="text-center">
+                  <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                  <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                  <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                </td>
+              </tr>
+              <tr style="font-size: 12px;">
+                <td class="text-center">6</td>
+                <td class="text-center">15-10-2023</td>
+                <td class="text-left">Elizabeth</td>
+                <td class="text-center">01742158456</td>
+                <td class="text-center">elizabeth@gmail.com</td>
+                <td class="text-center">Android</td>
+                <td class="text-center">Female</td>
+                <td class="text-center">
+                  <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                  <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                  <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>

@@ -61,7 +61,7 @@
               </b-col>
               <b-col sm="12" md="6">
                 <b-card class="mt-3">
-                  <h5 style="paddingt: 8px 4px 4px 19px;">Recent Payments</h5>
+                  <h5 style="padding: 8px 4px 4px 19px;">Recent Payments</h5>
                   <div class="table-wrapper table-responsive">
                     <table class="table table-striped table-hover table-bordered">
                       <thead>

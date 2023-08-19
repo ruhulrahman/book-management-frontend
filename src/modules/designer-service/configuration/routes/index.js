@@ -6,12 +6,6 @@ const childRoutes = (prop) => [
     component: () => import('../pages/template-one/List.vue')
   },
   {
-    path: 'template-two',
-    name: prop + 'template_two',
-    meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/template-two/List.vue')
-  },
-  {
     path: 'dashboard',
     name: prop + 'dashboard',
     meta: { auth: true, name: 'Editable' },
@@ -36,10 +30,10 @@ const childRoutes = (prop) => [
     component: () => import('../pages/payment/List.vue')
   },
   {
-    path: 'card',
-    name: prop + 'card',
+    path: 'cart',
+    name: prop + 'cart',
     meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/card/List.vue')
+    component: () => import('../pages/cart/List.vue')
   },
   {
     path: 'chapters',

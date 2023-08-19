@@ -114,10 +114,8 @@
   </div>
 </template>
 <script>
-import VueApexCharts from 'vue-apexcharts'
 export default {
   components: {
-    apexchart: VueApexCharts
   },
   data () {
     return {

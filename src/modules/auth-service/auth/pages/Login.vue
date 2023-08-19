@@ -1,53 +1,50 @@
 <template>
-   <b-container fluid class="px-0 mc-login-bg">
-     <b-row align-v="center" no-gutters>
-        <b-col md="6" class="d-none d-md-block">
-            <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt="">
-            <h4 class="text-center mb-3">Integrated Digital Service Delivery Platform</h4>
-            <p class="text-center mb-3">ABC</p>
-        </b-col>
-        <b-col sm="12" md="6" class="bg-secondary">
-            <div class="login-wrapper mc-login-bg">
-              <b-card>
-                <h5 class="mb-3 text-light">Login</h5>
-                <b-form>
-                    <b-form-group
-                        id="user"
-                        label="Email/ User Name"
-                        label-for="user"
-                    >
-                        <b-form-input
-                        id="userInput"
-                        v-model="form.email"
-                        type="email"
-                        placeholder="Enter email"
-                        required
-                        ></b-form-input>
-                    </b-form-group>
+  <b-container fluid class="px-0">
+    <b-row align-v="center" no-gutters>
+       <b-col md="8" class="d-none d-md-block">
+           <!-- <div class="login-bg"></div> -->
+       </b-col>
+       <b-col sm="12" md="4" class="bg-light">
+           <div class="login-wrapper">
+             <b-card>
+               <!-- <img class="img-fluid d-block mx-auto" width="90" src="@/assets/images/logo.png" alt=""> -->
+               <h6 class="text-center mt-2 mb-4">ABC Test</h6>
+               <b-form>
+                   <b-form-group
+                       id="user"
+                       label="Email/ User Name"
+                       label-for="user"
+                   >
+                       <b-form-input
+                       id="userInput"
+                       v-model="form.email"
+                       type="email"
+                       placeholder="Enter email"
+                       required
+                       ></b-form-input>
+                   </b-form-group>
 
-                    <b-form-group
-                    id="pass"
-                    label="Password"
-                    label-for="passInput">
-                        <b-form-input
-                        class="mb-1"
-                        id="input-2"
-                        v-model="form.pass"
-                        type="password"
-                        placeholder="Enter Password"
-                        required
-                        ></b-form-input>
-                        <a href="#" class="text-muted">Forgot Password?</a>
-                    </b-form-group>
-                    <b-button block type="submit" class="mb-2" variant="primary">Login</b-button>
-                    <b-small class="text-light">Don’t have an account?</b-small>
-                    <a href="javascript:" class="d-block">SignUp</a>
-                </b-form>
-              </b-card>
-            </div>
-        </b-col>
-   </b-row>
-   </b-container>
+                   <b-form-group
+                   id="pass"
+                   label="Password"
+                   label-for="passInput"
+                   description="Forgot Password?">
+                       <b-form-input
+                       id="input-2"
+                       v-model="form.pass"
+                       type="password"
+                       placeholder="Enter Password"
+                       required
+                       ></b-form-input>
+                   </b-form-group>
+                   <b-button block type="submit" @click="goToDashboard()" class="my-4" variant="primary">Login</b-button>
+                   <b-small>Don’t have an account? <a href="javascript:">SignUp</a></b-small>
+               </b-form>
+             </b-card>
+           </div>
+       </b-col>
+  </b-row>
+  </b-container>
 </template>
 
 <script>
@@ -55,30 +52,33 @@ export default {
   data () {
     return {
       form: {
-        email: '',
-        pass: ''
+        email: 'admin',
+        pass: '12345678'
       }
+    }
+  },
+  methods: {
+    goToDashboard () {
+      this.$router.push('/designer-service/configuration/dashboard')
     }
   }
 }
 </script>
-<style>
-.mc-login-bg{
-  background: url(../../../../assets/images/sidebar-bg.png);
-  background-position: center;
-}
+<style scoped>
 .login-wrapper{
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+   height: 100vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
 }
-.login-wrapper .form-group label{
-  color: var(--white);
+.login-wrapper .card {
+ width: 25em;
 }
-.login-wrapper .card{
-  backdrop-filter: blur(2px);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 1);
+.login-bg{
+   width: 100%;
+   height: 100vh;
+   /* background: linear-gradient(to bottom, rgb(50 50 50 / 35%), rgb(50 50 50 / 35%)),url(../../assets/images/login-bg.jpg); */
+   background-position: center;
+   background-size: cover;
 }
 </style>

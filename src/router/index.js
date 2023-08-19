@@ -1,7 +1,7 @@
 import Vue from 'vue'
 import VueRouter from 'vue-router'
 import CommonServiceConfgRoute from '../modules/designer-service/configuration/routes'
-// import AuthServiceAuthRoute from '../modules/auth-service/auth/routes'
+import AuthServiceAuthRoute from '../modules/auth-service/auth/routes'
 
 Vue.use(VueRouter)
 
@@ -11,10 +11,15 @@ const defaultRoutes = [
   //   name: 'Home',
   //   component: () => import(/* webpackChunkName: "home" */ '../views/Home.vue')
   // },
+  // {
+  //   path: '/',
+  //   name: 'Login',
+  //   component: () => import('../views/ui-elements/Login.vue')
+  // },
   {
     path: '/',
     name: 'Login',
-    component: () => import('../views/ui-elements/Login.vue')
+    component: () => import('../modules/auth-service/auth/pages/Login.vue')
   },
   {
     path: '/button',
@@ -100,7 +105,7 @@ const defaultRoutes = [
 
 const routes = [
   ...defaultRoutes,
-  // ...AuthServiceAuthRoute,
+  ...AuthServiceAuthRoute,
   ...CommonServiceConfgRoute
 ]
 

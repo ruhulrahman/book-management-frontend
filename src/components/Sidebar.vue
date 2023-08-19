@@ -103,7 +103,7 @@
                     </router-link>
                 </li>
                 <li>
-                    <router-link to="/designer-service/configuration/card">
+                    <router-link to="/designer-service/configuration/cart">
                         <a href="">
                             <div>
                                 <svg id="Layer_1" data-name="Layer 1"
@@ -121,7 +121,6 @@
     </div>
 </template>
 <script>
-import SideBarItems from '../FackApi/json/SideBarAdmin'
 import CollapseMenu from './menus/CollapseMenu.vue'
 export default {
   Name: 'Sidebar',
@@ -129,7 +128,6 @@ export default {
     CollapseMenu
   },
   mounted () {
-    this.items = SideBarItems.common
   },
   data () {
     return {

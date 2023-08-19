@@ -5,8 +5,8 @@
             <div class="signup-wrapper mc-signup-bg">
               <b-card>
                 <b-form>
-                <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt="">
-                <h5 class="text-center mb-3 text-light">Ministry of Commerce</h5>
+                <!-- <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt=""> -->
+                <h5 class="text-center mb-3 text-light">Test</h5>
                 <hr class="text-light">
                 <b-row>
                   <b-col>

@@ -13,94 +13,83 @@
                 <br>
                 <p style="font-size:13px">Enter your email and we'll send you instructions to reset your password</p>
                 <br>
-                <b-form>
-                    <b-form-group
-                        id="user"
-                        label="Email"
-                        label-for="user"
-                    >
-                        <b-form-input
-                        id="email"
-                        v-model="form.email"
-                        type="email"
-                        placeholder="Enter email"
-                        required
-                        ></b-form-input>
-                    </b-form-group>
-                    <b-button block type="submit" @click.prevent="forgotPassword()" class="my-4" variant="primary">Send Reset Link</b-button>
-                    <h6 style="text-align: center;"><router-link to="/auth-service/auth/login">Back to Login</router-link></h6>
-                    <br>
-                    <b-small>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></b-small>
-                </b-form>
-              </b-card>
-               <!-- <b-card>
                 <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
-                  <b-form @submit.prevent="handleSubmit(register)" @reset.prevent="reset" autocomplete="off">
-                  <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt="">
-                  <h5 class="text-center mb-3 text-light">Tax Ebook</h5>
-                  <hr class="text-light">
-                  <b-row>
-                    <b-col lg="6" md="6" sm="6" xs="12">
-                      <ValidationProvider name="Email" vid="email" rules="required" v-slot="{ errors }">
-                        <b-form-group
-                          id="email"
-                          label="Email"
-                          label-for="Email"
-                        >
-                        <template v-slot:label>
-                          Email <span>*</span>
-                        </template>
+                  <b-form @submit.prevent="handleSubmit(forgotPassword)" @reset.prevent="reset" autocomplete="off">
+                    <b-row>
+                      <b-col lg="12" md="12" sm="12" xs="12">
+                        <ValidationProvider name="Email" vid="email" rules="required" v-slot="{ errors }">
+                          <b-form-group
+                            id="user"
+                            label="Email"
+                            label-for="user"
+                          >
                           <b-form-input
-                            id="email"
-                            v-model="form.email"
-                            type="Email"
-                            placeholder="Enter Email"
-                            :state="errors[0] ? false : (valid ? true : null)"
+                          id="email"
+                          v-model="form.email"
+                          type="email"
+                          placeholder="Enter email"
+                          :state="errors[0] ? false : (valid ? true : null)"
                           ></b-form-input>
                           <div class="invalid-feedback">
                             {{ errors[0] }}
                           </div>
-                        </b-form-group>
-                      </ValidationProvider>
-                    </b-col>
-                  </b-row>
-                  <b-button block type="submit" class="mb-2"  @click.prevent="registration()" variant="primary">SignUp</b-button>
-                  <b-small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></b-small>
+                          </b-form-group>
+                        </ValidationProvider>
+                      </b-col>
+                    </b-row>
+                    <b-button block type="submit" class="my-4" variant="primary">Send Reset Link</b-button>
+                    <h6 style="text-align: center;"><router-link to="/auth-service/auth/login">Back to Login</router-link></h6>
+                    <br>
+                    <b-small>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></b-small>
                   </b-form>
                 </ValidationObserver>
-              </b-card> -->
+              </b-card>
             </div>
          </b-col>
     </b-row>
     </b-container>
   </template>
 <script>
-import config from '@/config'
+import RestApi, { baseURL } from '@/config'
+import { emailSend } from '../api/routes'
 export default {
   data () {
     return {
       form: {
         email: ''
       },
-      loader: false
+      loading: false,
+      error: []
     }
   },
   methods: {
-    forgotPassword () {
-      this.loader = true
-      config.postData('/send-email-otp', this.form)
-        .then((response) => {
-          this.loader = false
-          if (response.success === true) {
-            this.$toast.success('Your login successfully')
-            this.$router.push('/auth-service/auth/forgot-password-otp-verfication')
-          }
+    async forgotPassword () {
+      this.loading = true
+      const result = await RestApi.postData(baseURL, emailSend, this.form)
+      this.loading = false
+      if (result.success) {
+        this.$toast.success({
+          title: 'Success',
+          message: 'Sign up completed successfully',
+          color: '#D6E09B'
         })
-        .catch(error => {
-          if (error.response.status === 401) {
-            this.errors = error.response.errors
-          }
+        this.$router.push('/auth-service/auth/forgot-password-reset-password')
+      } else {
+        this.$refs.form.setErrors(result.errors)
+        this.$toast.error({
+          title: 'Error',
+          message: 'Operation failed! Please, try again.'
         })
+        // if (result.errors) {
+        //   this.$refs.form.setErrors(result.errors)
+        // } else {
+        //   this.$toast.errors({
+        //     title: 'Error',
+        //     message: result.message,
+        //     color: '#D6E09B'
+        //   })
+        // }
+      }
     }
   }
 }

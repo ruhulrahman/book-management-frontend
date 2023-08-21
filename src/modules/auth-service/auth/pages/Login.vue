@@ -28,7 +28,7 @@
                       id="password"
                       label="Password"
                       label-for="password"
-                      description="Forgot Password?">
+                      >
                        <b-form-input
                        id="input-2"
                        v-model="form.password"
@@ -37,6 +37,7 @@
                        required
                        ></b-form-input>
                    </b-form-group>
+                   <p class="forgot-text"><i class="ri-key-2-fill"></i><router-link to="/auth-service/auth/forgot-password">Forgot Password?</router-link></p>
                    <b-button block type="submit" @click.prevent="loginForm()" class="my-4" variant="primary">Sign In</b-button>
                    <b-small>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></b-small>
                </b-form>
@@ -54,7 +55,8 @@ export default {
       form: {
         email: '',
         password: ''
-      }
+      },
+      loader: false
     }
   },
   methods: {

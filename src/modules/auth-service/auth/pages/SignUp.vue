@@ -1,43 +1,31 @@
 <template>
    <b-container fluid class="px-0">
      <b-row align-v="center" no-gutters>
-        <b-col cols="12" class="bg-secondary">
+        <b-col cols="12" class="bg-secondary-signup">
             <div class="signup-wrapper mc-signup-bg">
               <b-card>
                 <b-form>
                 <!-- <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt=""> -->
-                <h5 class="text-center mb-3 text-light">Test</h5>
+                <h5 class="text-center mb-3 text-light">Tax Ebook</h5>
                 <hr class="text-light">
                 <b-row>
-                  <b-col>
+                  <b-col lg="6" md="6" sm="6" xs="12">
                     <b-form-group
                         id="name"
                         label="Name"
                         label-for="name"
                     >
                         <b-form-input
-                        id="nameInput"
+                        id="name"
                         v-model="form.name"
                         type="text"
                         placeholder="Enter Name"
                         required
                         ></b-form-input>
-                    </b-form-group>
-
-                    <b-form-group
-                    id="pass"
-                    label="Password"
-                    label-for="pass">
-                        <b-form-input
-                        id="passInput"
-                        v-model="form.pass"
-                        type="password"
-                        placeholder="Enter Password"
-                        required
-                        ></b-form-input>
+                      <span class="text-danger show-error" v-if="errors.name">{{ errors.name[0] }}</span>
                     </b-form-group>
                   </b-col>
-                  <b-col>
+                  <b-col lg="6" md="6" sm="6" xs="12">
                     <b-form-group
                         id="email"
                         label="Email"
@@ -50,24 +38,44 @@
                         placeholder="Enter email"
                         required
                         ></b-form-input>
+                      <span class="text-danger show-error" v-if="errors.password">{{ errors.email[0] }}</span>
                     </b-form-group>
-
+                  </b-col>
+                </b-row>
+                <b-row>
+                  <b-col lg="6" md="6" sm="6" xs="12">
+                  <b-form-group
+                      id="password"
+                      label="Password"
+                      label-for="pass">
+                      <b-form-input
+                      id="password"
+                      v-model="form.password"
+                      type="password"
+                      placeholder="Enter Password"
+                      required
+                      ></b-form-input>
+                    <span class="text-danger show-error" v-if="errors.password">{{ errors.password[0] }}</span>
+                    </b-form-group>
+                  </b-col>
+                  <b-col lg="6" md="6" sm="6" xs="12">
                     <b-form-group
                     id="cPass"
                     label="Confirm Password"
-                    label-for="cPass">
+                    label-for="c_password">
                         <b-form-input
                         id="cPass"
-                        v-model="form.cPass"
+                        v-model="form.c_password"
                         type="password"
                         placeholder="Enter Password"
                         required
                         ></b-form-input>
+                      <span class="text-danger show-error" v-if="errors.password">{{ errors.c_password[0] }}</span>
                     </b-form-group>
                   </b-col>
                 </b-row>
-                <b-button block type="submit" class="mb-2" variant="primary">SignUp</b-button>
-                <b-small class="text-light">Already have an account? <a href="javascript:">Sign in</a></b-small>
+                <b-button block type="submit" class="mb-2"  @click.prevent="registration()" variant="primary">SignUp</b-button>
+                <b-small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></b-small>
                 </b-form>
               </b-card>
             </div>
@@ -75,17 +83,37 @@
    </b-row>
    </b-container>
 </template>
-
 <script>
+import config from '@/config'
 export default {
   data () {
     return {
+      loader: false,
       form: {
         name: '',
         email: '',
-        pass: '',
-        cPass: ''
-      }
+        password: '',
+        c_password: ''
+      },
+      errors: []
+    }
+  },
+  methods: {
+    registration () {
+      this.loader = true
+      config.postData('/register', this.form)
+        .then((response) => {
+          this.loader = false
+          if (response.success === true) {
+            this.$toast.success('Your registration successfull, now your can login.')
+            this.$router.push('/auth-service/auth/login')
+          }
+        })
+        .catch(error => {
+          if (error.response.status === 422) {
+            this.errors = error.response.errors
+          }
+        })
     }
   }
 }
@@ -106,7 +134,7 @@ export default {
 }
 .signup-wrapper .card{
   backdrop-filter: blur(2px);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(221, 207, 207, 0.1);
   border: 1px solid rgba(255, 255, 255, 1);
 }
 </style>

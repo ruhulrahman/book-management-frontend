@@ -8,7 +8,7 @@
            <div class="login-wrapper">
              <b-card>
                <!-- <img class="img-fluid d-block mx-auto" width="90" src="@/assets/images/logo.png" alt=""> -->
-               <h6 class="text-center mt-2 mb-4">ABC Test</h6>
+               <h6 class="text-center mt-2 mb-4">Tax Ebook</h6>
                <b-form>
                    <b-form-group
                        id="user"
@@ -16,7 +16,7 @@
                        label-for="user"
                    >
                        <b-form-input
-                       id="userInput"
+                       id="email"
                        v-model="form.email"
                        type="email"
                        placeholder="Enter email"
@@ -25,20 +25,20 @@
                    </b-form-group>
 
                    <b-form-group
-                   id="pass"
-                   label="Password"
-                   label-for="passInput"
-                   description="Forgot Password?">
+                      id="password"
+                      label="Password"
+                      label-for="password"
+                      description="Forgot Password?">
                        <b-form-input
                        id="input-2"
-                       v-model="form.pass"
+                       v-model="form.password"
                        type="password"
                        placeholder="Enter Password"
                        required
                        ></b-form-input>
                    </b-form-group>
-                   <b-button block type="submit" @click="goToDashboard()" class="my-4" variant="primary">Login</b-button>
-                   <b-small>Don’t have an account? <a href="javascript:">SignUp</a></b-small>
+                   <b-button block type="submit" @click.prevent="loginForm()" class="my-4" variant="primary">Sign In</b-button>
+                   <b-small>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></b-small>
                </b-form>
              </b-card>
            </div>
@@ -46,20 +46,36 @@
   </b-row>
   </b-container>
 </template>
-
 <script>
+import config from '@/config'
 export default {
   data () {
     return {
       form: {
-        email: 'admin',
-        pass: '12345678'
+        email: '',
+        password: ''
       }
     }
   },
   methods: {
     goToDashboard () {
       this.$router.push('/designer-service/configuration/dashboard')
+    },
+    loginForm () {
+      this.loader = true
+      config.postData('/login', this.form)
+        .then((response) => {
+          this.loader = false
+          if (response.success === true) {
+            this.$toast.success('Your login successfully')
+            this.$router.push('/designer-service/configuration/dashboard')
+          }
+        })
+        .catch(error => {
+          if (error.response.status === 401) {
+            this.errors = error.response.errors
+          }
+        })
     }
   }
 }

@@ -6,7 +6,7 @@
               <b-card>
                 <b-form>
                 <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt="">
-                <h5 class="text-center mb-3">ABC</h5>
+                <h5 class="text-center mb-3">ABC Test Page</h5>
                 <hr>
                 <b-row>
                   <b-col>

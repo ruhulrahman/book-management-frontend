@@ -3,9 +3,9 @@
      <b-row align-v="center" no-gutters>
         <b-col cols="12" class="bg-secondary-signup">
             <div class="signup-wrapper mc-signup-bg">
-              <b-card>
+              <!-- <b-card>
                 <b-form>
-                <!-- <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt=""> -->
+                <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt="">
                 <h5 class="text-center mb-3 text-light">Tax Ebook</h5>
                 <hr class="text-light">
                 <b-row>
@@ -77,12 +77,12 @@
                 <b-button block type="submit" class="mb-2"  @click.prevent="registration()" variant="primary">SignUp</b-button>
                 <b-small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></b-small>
                 </b-form>
-              </b-card>
+              </b-card> -->
               <!--test-->
-              <!-- <b-card>
+              <b-card>
                 <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
-                  <b-form @submit.prevent="handleSubmit(register)" @reset.prevent="reset" autocomplete="off">
-                  <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt="">
+                  <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
+                  <!-- <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt=""> -->
                   <h5 class="text-center mb-3 text-light">Tax Ebook</h5>
                   <hr class="text-light">
                   <b-row>
@@ -147,7 +147,7 @@
                         <b-form-input
                           id="password"
                           v-model="form.password"
-                          type="text"
+                          type="password"
                           placeholder="Enter Password"
                           :state="errors[0] ? false : (valid ? true : null)"
                         ></b-form-input>
@@ -170,7 +170,7 @@
                         <b-form-input
                           id="c_password"
                           v-model="form.c_password"
-                          type="text"
+                          type="password"
                           placeholder="Enter Password"
                           :state="errors[0] ? false : (valid ? true : null)"
                         ></b-form-input>
@@ -181,47 +181,61 @@
                     </ValidationProvider>
                   </b-col>
                   </b-row>
-                  <b-button block type="submit" class="mb-2"  @click.prevent="registration()" variant="primary">SignUp</b-button>
+                  <b-button block type="submit" class="mb-2" variant="primary">SignUp</b-button>
                   <b-small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></b-small>
                   </b-form>
                 </ValidationObserver>
-              </b-card> -->
+              </b-card>
             </div>
         </b-col>
    </b-row>
    </b-container>
 </template>
 <script>
-import config from '@/config'
+import RestApi, { baseURL } from '@/config'
+import { signUpApi } from '../api/routes'
 export default {
   data () {
     return {
-      loader: false,
+      loading: false,
       form: {
         name: '',
         email: '',
         password: '',
         c_password: ''
       },
-      errors: []
+      errors: [],
+      valid: null
     }
   },
   methods: {
-    registration () {
-      this.loader = true
-      config.postData('/register', this.form)
-        .then((response) => {
-          this.loader = false
-          if (response.success === true) {
-            this.$toast.success('Your registration successfull, now your can login.')
-            this.$router.push('/auth-service/auth/login')
-          }
+    async submitData () {
+      this.loading = true
+      const result = await RestApi.postData(baseURL, signUpApi, this.form)
+      this.loading = false
+      if (result.success) {
+        this.$toast.success({
+          title: 'Success',
+          message: 'Sign up completed successfully',
+          color: '#D6E09B'
         })
-        .catch(error => {
-          if (error.response.status === 422) {
-            this.errors = error.response.errors
-          }
+        this.$router.push('/auth-service/auth/login')
+      } else {
+        this.$refs.form.setErrors(result.errors)
+        this.$toast.error({
+          title: 'Error',
+          message: 'Operation failed! Please, try again.'
         })
+        // if (result.errors) {
+        //   this.$refs.form.setErrors(result.errors)
+        // } else {
+        //   this.$toast.errors({
+        //     title: 'Error',
+        //     message: result.message,
+        //     color: '#D6E09B'
+        //   })
+        // }
+      }
     }
   }
 }

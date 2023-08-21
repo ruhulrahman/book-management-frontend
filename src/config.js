@@ -1,6 +1,5 @@
 import axios from 'axios'
-
-const baseURL = 'http://book-management-api.test/api/'
+export const baseURL = 'http://book-management-api.test/api/'
 
 // Handling server error
 const errorHandler = (error) => {
@@ -13,13 +12,13 @@ const errorHandler = (error) => {
 }
 
 export default {
-  async execute (method, uri, data, params = {}) {
-    // const accessToken = localStorage.getItem('accessToken')
+  async execute (baseUrl, method, uri, data, params = {}) {
+    // const accessToken = Store.state.Auth.accessToken
+    // const userDetail = localStorage.getItem('userDetail')
 
     const client = axios.create({
-      baseURL: baseURL,
-      json: true,
-      withCredentials: false
+      baseURL: baseUrl,
+      json: true
     })
 
     client.interceptors.response.use(response => response, error => errorHandler(error))
@@ -37,16 +36,17 @@ export default {
       return req.data
     })
   },
-  getData (uri, params = {}) {
-    return this.execute('get', uri, {}, params)
+  getData (baseUrl, uri, params = {}) {
+    // const filters = setFilters()
+    return this.execute(baseUrl, 'get', uri, {}, params)
   },
-  postData (uri, data) {
-    return this.execute('post', uri, data)
+  postData (baseUrl, uri, data) {
+    return this.execute(baseUrl, 'post', uri, data)
   },
-  putData (uri, data) {
-    return this.execute('put', uri, data)
+  putData (baseUrl, uri, data) {
+    return this.execute(baseUrl, 'put', uri, data)
   },
-  deleteData (uri) {
-    return this.execute('delete', uri)
+  deleteData (baseUrl, uri) {
+    return this.execute(baseUrl, 'delete', uri)
   }
 }

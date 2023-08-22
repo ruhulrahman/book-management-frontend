@@ -53,8 +53,57 @@
             </b-form-group>
         </ValidationProvider>
         </b-col>
+        <b-col lg="6" md="6" sm="6" xs="12">
+          <ValidationProvider name="Code" vid="code" rules="required" v-slot="{ errors }">
+            <b-form-group
+              id="name"
+              label="Name"
+              label-for="name"
+            >
+            <template v-slot:label>
+              Code <span>*</span>
+            </template>
+              <b-form-input
+                id="code"
+                v-model="form.code"
+                type="text"
+                placeholder="Enter Code"
+                :state="errors[0] ? false : (valid ? true : null)"
+              ></b-form-input>
+              <div class="invalid-feedback">
+                {{ errors[0] }}
+              </div>
+            </b-form-group>
+          </ValidationProvider>
+        </b-col>
+        <b-col lg="6" md="6" sm="6" xs="12">
+          <ValidationProvider name="Parent Id" vid="parent_id">
+            <b-form-group
+                label-for="parent_id"
+                slot-scope="{ valid, errors }"
+            >
+            <template v-slot:label>
+               Parent Id
+            </template>
+            <b-form-select
+                plain
+                v-model="form.parent_id"
+                :options="parentList"
+                id="parent_id"
+                :state="errors[0] ? false : (valid ? true : null)"
+            >
+                <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+                </template>
+            </b-form-select>
+            <div class="invalid-feedback">
+                {{ errors[0] }}
+            </div>
+            </b-form-group>
+        </ValidationProvider>
+        </b-col>
       </b-row>
-      <div class="row">
+      <div class="row mt-3">
         <div class="col-sm-3"></div>
         <div class="col text-right">
             <b-button type="submit" variant="primary" class="mr-2">Save</b-button>
@@ -76,7 +125,8 @@ export default {
       form: {
         name: null,
         type: 0,
-        parent_id: 1
+        code: null,
+        parent_id: null
       },
       errors: [],
       valid: null,

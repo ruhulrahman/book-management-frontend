@@ -1,20 +1,41 @@
 import axios from 'axios'
+import Store from './store'
+
 export const baseURL = 'http://book-management-api.test/api/'
 
 // Handling server error
+// Handling server error
 const errorHandler = (error) => {
-  if (error.response.status === 401) {
-    // localStorage.removeItem('accessToken')
-    // window.vm.$router.push('/auth/login')
-  } else {
+  if (error.response === undefined) {
     return error
+  } else if (error.response.status === 401) {
+    Store.dispatch('Auth/updateAuthUser', null)
+    Store.commit('mutateCommonProperties', {
+      hasDropdownLoaded: false
+    })
+    // window.vm.$toast.error({
+    //   title: 'Error',
+    //   message: 'Unauthorized access.'
+    // })
+    window.vm.$router.push('/auth-service/auth/sign-up/login')
+  } else if (error.response.status === 500) {
+    Store.commit('mutateCommonProperties', {
+      loading: false,
+      listReload: false
+    })
+  } else {
+    window.vm.$toast.error({
+      title: 'Error',
+      message: 'Operation failed due to an unknown error.'
+    })
   }
+  return error
 }
 
 export default {
   async execute (baseUrl, method, uri, data, params = {}) {
-    // const accessToken = Store.state.Auth.accessToken
-    // const userDetail = localStorage.getItem('userDetail')
+    const accessToken = Store.state.Auth.accessToken
+    // const accessToken = localStorage.getItem('access_token')
 
     const client = axios.create({
       baseURL: baseUrl,
@@ -29,9 +50,14 @@ export default {
       data,
       params: params,
       headers: {
-        // Authorization: `Bearer ${accessToken}`,
+        Authorization: `Bearer ${accessToken}`,
         Accept: 'application/json'
       }
+      // headers: {
+      //   authorization: accessToken ? `Bearer ${accessToken}` : '',
+      //   'user-detail': userDetail ? `${userDetail}` : '',
+      //   'access-menu-name': window.location.href
+      // }
     }).then(req => {
       return req.data
     })

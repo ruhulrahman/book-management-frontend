@@ -42,34 +42,36 @@
       <div class="table-wrapper">
       <b-row>
       <b-col>
-        <b-card>
-          <div class="table-wrapper table-responsive">
-            <table class="table table-striped table-hover table-bordered">
-              <thead>
-                <tr style="font-size: 13px;">
-                  <th scope="col" class="text-center">SL</th>
-                  <th scope="col" class="text-center">Code</th>
-                  <th scope="col" class="text-center">Name</th>
-                  <th scope="col" class="text-center">Type</th>
-                  <th scope="col" class="text-center">Action</th>
-                </tr>
-              </thead>
-              <tbody v-for="(info, index) in data" :key="index">
-                <tr style="font-size: 12px;">
-                  <td scope="row" class="text-center">{{ index + 1}}</td>
-                  <td class="text-center">{{ info.code }}</td>
-                  <td class="text-center">{{ info.name }}</td>
-                  <td class="text-center">{{ info.type }}</td>
-                  <td class="text-center">
-                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
-                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </b-card>
+        <b-overlay :show="loading">
+          <b-card>
+            <div class="table-wrapper table-responsive">
+              <table class="table table-striped table-hover table-bordered">
+                <thead>
+                  <tr style="font-size: 13px;">
+                    <th scope="col" class="text-center">SL</th>
+                    <th scope="col" class="text-center">Code</th>
+                    <th scope="col" class="text-center">Name</th>
+                    <th scope="col" class="text-center">Type</th>
+                    <th scope="col" class="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody v-for="(info, index) in data" :key="index">
+                  <tr style="font-size: 12px;">
+                    <td scope="row" class="text-center">{{ index + 1}}</td>
+                    <td class="text-center">{{ info.code }}</td>
+                    <td class="text-center">{{ info.name }}</td>
+                    <td class="text-center">{{ info.type }}</td>
+                    <td class="text-center">
+                      <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                      <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                      <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </b-card>
+        </b-overlay>
       </b-col>
     </b-row>
     </div>
@@ -110,7 +112,8 @@ export default {
       // table data
       sortBy: 'division',
       sortDesc: false,
-      data: []
+      data: [],
+      loading: false
     }
   },
   created () {

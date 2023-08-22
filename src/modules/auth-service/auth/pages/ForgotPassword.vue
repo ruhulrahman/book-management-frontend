@@ -4,48 +4,50 @@
          <b-col md="8" class="d-none d-md-block">
              <!-- <div class="login-bg"></div> -->
          </b-col>
-         <b-col sm="12" md="4" class="bg-light">
-            <div class="login-wrapper">
-              <b-card>
-                <!-- <img class="img-fluid d-block mx-auto" width="90" src="@/assets/images/logo.png" alt=""> -->
-                <h6 class="text-center mt-2 mb-4">Tax Ebook</h6>
-                <h6>Forgot Password?</h6>
-                <br>
-                <p style="font-size:13px">Enter your email and we'll send you instructions to reset your password</p>
-                <br>
-                <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
-                  <b-form @submit.prevent="handleSubmit(forgotPassword)" @reset.prevent="reset" autocomplete="off">
-                    <b-row>
-                      <b-col lg="12" md="12" sm="12" xs="12">
-                        <ValidationProvider name="Email" vid="email" rules="required" v-slot="{ errors }">
-                          <b-form-group
-                            id="user"
-                            label="Email"
-                            label-for="user"
-                          >
-                          <b-form-input
-                          id="email"
-                          v-model="form.email"
-                          type="email"
-                          placeholder="Enter email"
-                          :state="errors[0] ? false : (valid ? true : null)"
-                          ></b-form-input>
-                          <div class="invalid-feedback">
-                            {{ errors[0] }}
-                          </div>
-                          </b-form-group>
-                        </ValidationProvider>
-                      </b-col>
-                    </b-row>
-                    <b-button block type="submit" class="my-4" variant="primary">Send Reset Link</b-button>
-                    <h6 style="text-align: center;"><router-link to="/auth-service/auth/login">Back to Login</router-link></h6>
-                    <br>
-                    <p>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></p>
-                  </b-form>
-                </ValidationObserver>
-              </b-card>
-            </div>
-         </b-col>
+         <b-overlay :show="loading">
+          <b-col sm="12" md="4" class="bg-light">
+              <div class="login-wrapper">
+                <b-card>
+                  <!-- <img class="img-fluid d-block mx-auto" width="90" src="@/assets/images/logo.png" alt=""> -->
+                  <h6 class="text-center mt-2 mb-4">Tax Ebook</h6>
+                  <h6>Forgot Password?</h6>
+                  <br>
+                  <p style="font-size:13px">Enter your email and we'll send you instructions to reset your password</p>
+                  <br>
+                  <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
+                    <b-form @submit.prevent="handleSubmit(forgotPassword)" @reset.prevent="reset" autocomplete="off">
+                      <b-row>
+                        <b-col lg="12" md="12" sm="12" xs="12">
+                          <ValidationProvider name="Email" vid="email" rules="required" v-slot="{ errors }">
+                            <b-form-group
+                              id="user"
+                              label="Email"
+                              label-for="user"
+                            >
+                            <b-form-input
+                            id="email"
+                            v-model="form.email"
+                            type="email"
+                            placeholder="Enter email"
+                            :state="errors[0] ? false : (valid ? true : null)"
+                            ></b-form-input>
+                            <div class="invalid-feedback">
+                              {{ errors[0] }}
+                            </div>
+                            </b-form-group>
+                          </ValidationProvider>
+                        </b-col>
+                      </b-row>
+                      <b-button block type="submit" class="my-4" variant="primary">Send Reset Link</b-button>
+                      <h6 style="text-align: center;"><router-link to="/auth-service/auth/login">Back to Login</router-link></h6>
+                      <br>
+                      <p>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></p>
+                    </b-form>
+                  </ValidationObserver>
+                </b-card>
+              </div>
+          </b-col>
+         </b-overlay>
     </b-row>
     </b-container>
   </template>

@@ -1,84 +1,9 @@
 <template>
    <b-container fluid class="px-0">
      <b-row align-v="center" no-gutters>
+      <b-overlay :show="loading">
         <b-col cols="12" class="bg-secondary-signup">
             <div class="signup-wrapper mc-signup-bg">
-              <!-- <b-card>
-                <b-form>
-                <img class="img-fluid d-block mx-auto" width="100" src="@/assets/images/logo.png" alt="">
-                <h5 class="text-center mb-3 text-light">Tax Ebook</h5>
-                <hr class="text-light">
-                <b-row>
-                  <b-col lg="6" md="6" sm="6" xs="12">
-                    <b-form-group
-                        id="name"
-                        label="Name"
-                        label-for="name"
-                    >
-                        <b-form-input
-                        id="name"
-                        v-model="form.name"
-                        type="text"
-                        placeholder="Enter Name"
-                        required
-                        ></b-form-input>
-                      <span class="text-danger show-error" v-if="errors.name">{{ errors.name[0] }}</span>
-                    </b-form-group>
-                  </b-col>
-                  <b-col lg="6" md="6" sm="6" xs="12">
-                    <b-form-group
-                        id="email"
-                        label="Email"
-                        label-for="email"
-                    >
-                        <b-form-input
-                        id="emailInput"
-                        v-model="form.email"
-                        type="email"
-                        placeholder="Enter email"
-                        required
-                        ></b-form-input>
-                      <span class="text-danger show-error" v-if="errors.password">{{ errors.email[0] }}</span>
-                    </b-form-group>
-                  </b-col>
-                </b-row>
-                <b-row>
-                  <b-col lg="6" md="6" sm="6" xs="12">
-                  <b-form-group
-                      id="password"
-                      label="Password"
-                      label-for="pass">
-                      <b-form-input
-                      id="password"
-                      v-model="form.password"
-                      type="password"
-                      placeholder="Enter Password"
-                      required
-                      ></b-form-input>
-                    <span class="text-danger show-error" v-if="errors.password">{{ errors.password[0] }}</span>
-                    </b-form-group>
-                  </b-col>
-                  <b-col lg="6" md="6" sm="6" xs="12">
-                    <b-form-group
-                    id="cPass"
-                    label="Confirm Password"
-                    label-for="c_password">
-                        <b-form-input
-                        id="cPass"
-                        v-model="form.c_password"
-                        type="password"
-                        placeholder="Enter Password"
-                        required
-                        ></b-form-input>
-                      <span class="text-danger show-error" v-if="errors.password">{{ errors.c_password[0] }}</span>
-                    </b-form-group>
-                  </b-col>
-                </b-row>
-                <b-button block type="submit" class="mb-2"  @click.prevent="registration()" variant="primary">SignUp</b-button>
-                <b-small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></b-small>
-                </b-form>
-              </b-card> -->
-              <!--test-->
               <b-card>
                 <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
                   <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
@@ -188,7 +113,8 @@
               </b-card>
             </div>
         </b-col>
-   </b-row>
+      </b-overlay>
+      </b-row>
    </b-container>
 </template>
 <script>
@@ -212,13 +138,8 @@ export default {
     async submitData () {
       this.loading = true
       const result = await RestApi.postData(baseURL, signUpApi, this.form)
-      this.loading = false
       if (result.success) {
-        this.$toast.success({
-          title: 'Success',
-          message: 'Sign up completed successfully',
-          color: '#D6E09B'
-        })
+        this.loading = false
         this.$router.push('/auth-service/auth/login')
       } else {
         this.$refs.form.setErrors(result.errors)

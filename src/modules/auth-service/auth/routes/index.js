@@ -18,16 +18,10 @@ const childRoutes = (prop) => [
     component: () => import('../pages/ForgotPassword.vue')
   },
   {
-    path: 'forgot-password-otp-verfication',
-    name: prop + 'forgot_password_otp_verification',
+    path: 'reset-password/:token',
+    name: prop + 'reset_password',
     meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/ForgotPasswordOtpVerification.vue')
-  },
-  {
-    path: 'forgot-password-reset-password',
-    name: prop + 'forgot_password_reset_password',
-    meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/ForgotPasswordResetPassword.vue')
+    component: () => import('../pages/ResetPassword.vue')
   }
 ]
 const routes = [

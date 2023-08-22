@@ -35,7 +35,7 @@
                     <ValidationProvider name="Password" vid="password" rules="required" v-slot="{ errors }">
                       <b-form-group
                           id="password"
-                          label="Email/ User Name"
+                          label="Password"
                           label-for="password"
                       >
                           <b-form-input
@@ -53,7 +53,7 @@
                   </b-col>
                    <p class="forgot-text"><i class="ri-key-2-fill"></i><router-link to="/auth-service/auth/forgot-password">Forgot Password?</router-link></p>
                    <b-button block type="submit" class="my-4" variant="primary">Sign In</b-button>
-                   <b-small>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></b-small>
+                   <p>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></p>
               </b-form>
               </ValidationObserver>
              </b-card>

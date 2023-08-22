@@ -40,7 +40,7 @@
                     <b-button block type="submit" class="my-4" variant="primary">Send Reset Link</b-button>
                     <h6 style="text-align: center;"><router-link to="/auth-service/auth/login">Back to Login</router-link></h6>
                     <br>
-                    <b-small>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></b-small>
+                    <p>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></p>
                   </b-form>
                 </ValidationObserver>
               </b-card>
@@ -70,10 +70,10 @@ export default {
       if (result.success) {
         this.$toast.success({
           title: 'Success',
-          message: 'Sign up completed successfully',
+          message: 'Forgot Password completed successfully',
           color: '#D6E09B'
         })
-        this.$router.push('/auth-service/auth/forgot-password-reset-password')
+        this.$router.push('/auth-service/auth/reset-password')
       } else {
         this.$refs.form.setErrors(result.errors)
         this.$toast.error({

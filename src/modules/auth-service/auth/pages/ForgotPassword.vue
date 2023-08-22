@@ -59,7 +59,7 @@ export default {
         email: ''
       },
       loading: false,
-      error: []
+      errors: []
     }
   },
   methods: {
@@ -80,15 +80,6 @@ export default {
           title: 'Error',
           message: 'Operation failed! Please, try again.'
         })
-        // if (result.errors) {
-        //   this.$refs.form.setErrors(result.errors)
-        // } else {
-        //   this.$toast.errors({
-        //     title: 'Error',
-        //     message: result.message,
-        //     color: '#D6E09B'
-        //   })
-        // }
       }
     }
   }

@@ -44,6 +44,30 @@
                                 <path class="cls-1" d="M50,21.25l25,22.5V82.8H65v-30H35v30H25v-39l25-22.5M50,7.8,2.87,50.21a1.49,1.49,0,0,0,1,2.59H15v40H45v-30H55v30H85v-40H96.13a1.49,1.49,0,0,0,1-2.59Z"/>
                             </svg>
                         </div>
+                       User Management
+                        <i class="ri-arrow-down-s-line cus-arrow"></i>
+                    </a>
+                    <ul class="sub-menu">
+                        <li style="margin-left: 50px;">
+                            <router-link to="/designer-service/configuration/permission">
+                               <p>Permission</p>
+                            </router-link>
+                        </li>
+                        <li style="margin-left: 50px;">
+                            <router-link to="/designer-service/configuration/sub-chapters">
+                                <p>Role</p>
+                            </router-link>
+                        </li>
+                    </ul>
+                </li>
+                <li class="submenu" style="margin-left: 10px;">
+                    <a href="#">
+                        <div>
+                            <svg id="Layer_1" data-name="Layer 1"
+                                viewBox="0 0 100 100" style="fill:#fff;">
+                                <path class="cls-1" d="M50,21.25l25,22.5V82.8H65v-30H35v30H25v-39l25-22.5M50,7.8,2.87,50.21a1.49,1.49,0,0,0,1,2.59H15v40H45v-30H55v30H85v-40H96.13a1.49,1.49,0,0,0,1-2.59Z"/>
+                            </svg>
+                        </div>
                         Manage Book
                         <i class="ri-arrow-down-s-line cus-arrow"></i>
                     </a>

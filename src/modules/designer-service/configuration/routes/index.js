@@ -52,6 +52,12 @@ const childRoutes = (prop) => [
     name: prop + 'sub_chapters-form',
     meta: { auth: true, name: 'Editable' },
     component: () => import('../pages/manage-book/sub-chapters/Form.vue')
+  },
+  {
+    path: 'permission',
+    name: prop + 'permission',
+    meta: { auth: true, name: 'Editable' },
+    component: () => import('../pages/user-management/permission/List.vue')
   }
 ]
 const routes = [

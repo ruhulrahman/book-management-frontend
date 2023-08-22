@@ -1,4 +1,5 @@
 <template>
+  <b-overlay :show="loading">
     <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
       <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
       <hr class="text-light">
@@ -63,6 +64,7 @@
       </div>
      </b-form>
     </ValidationObserver>
+  </b-overlay>
 </template>
 <script>
 import RestApi, { baseURL } from '@/config'
@@ -77,7 +79,8 @@ export default {
         parent_id: 1
       },
       errors: [],
-      valid: null
+      valid: null,
+      loading: false
     }
   },
   computed: {
@@ -93,7 +96,6 @@ export default {
     async submitData () {
       this.loading = true
       const result = await RestApi.postData(baseURL, permissionStore, this.form)
-      this.loading = false
       if (result.success) {
         this.$toast.success({
           title: 'Success',
@@ -101,6 +103,7 @@ export default {
           color: '#D6E09B'
         })
         this.$bvModal.hide('modal-1')
+        this.loading = false
       } else {
         this.$refs.form.setErrors(result.errors)
       }

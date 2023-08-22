@@ -15,7 +15,7 @@
                   >
                       <b-form-input
                       id="name"
-                      v-model="form.name"
+                      v-model="search.name"
                       type="text"
                       placeholder="Enter Name"
                       required
@@ -48,73 +48,18 @@
               <thead>
                 <tr style="font-size: 13px;">
                   <th scope="col" class="text-center">SL</th>
-                  <th scope="col" class="text-center">Name</th>
                   <th scope="col" class="text-center">Code</th>
+                  <th scope="col" class="text-center">Name</th>
                   <th scope="col" class="text-center">Type</th>
                   <th scope="col" class="text-center">Action</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody v-for="(info, index) in data" :key="index">
                 <tr style="font-size: 12px;">
-                  <td scope="row" class="text-center">1</td>
-                  <td class="text-center">Chapter-1</td>
-                  <td class="text-center">10</td>
-                  <td class="text-center">10</td>
-                  <td class="text-center">
-                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
-                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
-                  </td>
-                </tr>
-                <tr style="font-size: 12px;">
-                  <td scope="row" class="text-center">2</td>
-                  <td class="text-center">Chapter-2</td>
-                  <td class="text-center">5</td>
-                  <td class="text-center">5</td>
-                  <td class="text-center">
-                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
-                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
-                  </td>
-                </tr>
-                <tr style="font-size: 12px;">
-                  <td scope="row" class="text-center">3</td>
-                  <td class="text-center">Chapter-3</td>
-                  <td class="text-center">15</td>
-                  <td class="text-center">15</td>
-                  <td class="text-center">
-                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
-                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
-                  </td>
-                </tr>
-                <tr style="font-size: 12px;">
-                  <td scope="row" class="text-center">4</td>
-                  <td class="text-center">Chapter-4</td>
-                  <td class="text-center">20</td>
-                  <td class="text-center">20</td>
-                  <td class="text-center">
-                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
-                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
-                  </td>
-                </tr>
-                <tr style="font-size: 12px;">
-                  <td scope="row" class="text-center">5</td>
-                  <td class="text-center">Chapter-4</td>
-                  <td class="text-center">20</td>
-                  <td class="text-center">20</td>
-                  <td class="text-center">
-                    <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
-                    <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                    <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
-                  </td>
-                </tr>
-                <tr style="font-size: 12px;">
-                  <td scope="row" class="text-center">6</td>
-                  <td class="text-center">Chapter-4</td>
-                  <td class="text-center">20</td>
-                  <td class="text-center">20</td>
+                  <td scope="row" class="text-center">{{ index + 1}}</td>
+                  <td class="text-center">{{ info.code }}</td>
+                  <td class="text-center">{{ info.name }}</td>
+                  <td class="text-center">{{ info.type }}</td>
                   <td class="text-center">
                     <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
@@ -130,13 +75,6 @@
     </div>
     </b-card-text>
   </b-card>
-  <!--add new modal -->
-  <!-- <b-modal
-    id="modal-1"
-    centered
-    title="Permission Entry Form">
-    <Form/>
-  </b-modal> -->
     <b-modal id="modal-1" size="lg" title="Permission Entry Form" centered :hide-footer="true">
       <Form/>
     </b-modal>
@@ -150,6 +88,8 @@
 
 <script>
 import Form from './Form.vue'
+import RestApi, { baseURL } from '@/config'
+import { permissionList } from '../../../api/routes'
 export default {
   components: {
     Form
@@ -161,17 +101,20 @@ export default {
       rows: 100,
       currentPage: 1,
       // form data
-      form: {
-        chapter_name: null,
-        content: null,
+      search: {
+        name: '',
         page: null
       },
       ranges: [{ text: '5', value: null }, '5', '10', '15', '20'],
       value: '',
       // table data
       sortBy: 'division',
-      sortDesc: false
+      sortDesc: false,
+      data: []
     }
+  },
+  created () {
+    this.loadData()
   },
   methods: {
     deleteConfirmation () {
@@ -194,6 +137,13 @@ export default {
         message: 'Data deleted successfully',
         color: '#D6E09B'
       })
+    },
+    async loadData () {
+      this.loading = true
+      const params = Object.assign({}, this.search)
+      var result = await RestApi.getData(baseURL, permissionList, params)
+      this.data = result.data
+      this.loading = false
     }
   }
 }

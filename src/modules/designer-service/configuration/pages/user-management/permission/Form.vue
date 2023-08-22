@@ -117,7 +117,7 @@
 </template>
 <script>
 import RestApi, { baseURL } from '@/config'
-import { permissionStore } from '../../../api/routes'
+import { permissionStore, parentListApi } from '../../../api/routes'
 
 export default {
   data () {
@@ -130,8 +130,12 @@ export default {
       },
       errors: [],
       valid: null,
-      loading: false
+      loading: false,
+      parentList: []
     }
+  },
+  mounted () {
+    this.dropdownParentData()
   },
   computed: {
     typeList: function () {
@@ -157,6 +161,13 @@ export default {
       } else {
         this.$refs.form.setErrors(result.errors)
       }
+    },
+    async dropdownParentData () {
+      // this.loading = true
+      var result = await RestApi.getData(baseURL, parentListApi)
+      console.log('parentList', result.data)
+      this.parentList = result.data
+      // this.loading = false
     }
   }
 }

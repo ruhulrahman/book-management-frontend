@@ -47,7 +47,7 @@
                           <b-form-input
                             id="email"
                             v-model="form.email"
-                            type="Email"
+                            type="email"
                             placeholder="Enter Email"
                             :state="errors[0] ? false : (valid ? true : null)"
                           ></b-form-input>
@@ -107,7 +107,7 @@
                   </b-col>
                   </b-row>
                   <b-button block type="submit" class="mb-2" variant="primary">SignUp</b-button>
-                  <b-small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></b-small>
+                  <small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></small>
                   </b-form>
                 </ValidationObserver>
               </b-card>

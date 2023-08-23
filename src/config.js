@@ -1,7 +1,7 @@
 import axios from 'axios'
 import Store from './store'
 
-export const baseURL = 'http://book-management-api.test/api/'
+export const baseURL = 'http://book-management-api.local/api/'
 
 // Handling server error
 // Handling server error

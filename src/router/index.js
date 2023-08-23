@@ -46,11 +46,11 @@ const defaultRoutes = [
     name: 'Tabs',
     component: () => import('../views/ui-elements/Tabs.vue')
   },
-  {
-    path: '/login',
-    name: 'Login',
-    component: () => import('../views/ui-elements/Login.vue')
-  },
+  // {
+  //   path: '/login',
+  //   name: 'Login',
+  //   component: () => import('../views/ui-elements/Login.vue')
+  // },
   {
     path: '/signup',
     name: 'Signup',

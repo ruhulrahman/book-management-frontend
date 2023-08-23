@@ -1,5 +1,5 @@
-import toggleStatus from '@/utils/toggle-status'
-import toggleMixedStatus from '@/utils/toggle-mixed-status'
+// import toggleStatus from '@/utils/toggle-status'
+// import toggleMixedStatus from '@/utils/toggle-mixed-status'
 
 export default {
   data () {
@@ -15,24 +15,24 @@ export default {
     }
   },
   computed: {
-    loading () {
-      return this.$store.state.commonObj.loading
-    },
-    listReload () {
-      return this.$store.state.commonObj.listReload
-    },
-    loadingState () {
-      if (this.listReload) {
-        return true
-      } else if (this.loading) {
-        return true
-      } else {
-        return false
-      }
-    },
-    listData () {
-      return this.$store.state.list
-    },
+    // loading () {
+    //   return this.$store.state.commonObj.loading
+    // },
+    // listReload () {
+    //   return this.$store.state.commonObj.listReload
+    // },
+    // loadingState () {
+    //   if (this.listReload) {
+    //     return true
+    //   } else if (this.loading) {
+    //     return true
+    //   } else {
+    //     return false
+    //   }
+    // },
+    // listData () {
+    //   return this.$store.state.list
+    // },
     checkBn () {
       return (this.$i18n.locale === 'bn') ? 1 : 0
     }
@@ -62,14 +62,14 @@ export default {
       this.pagination.perPage = limit
       this.pagination.currentPage = data.current_page
       this.pagination.totalRows = data.total
-      this.pagination.slOffset = parseInt(this.pagination.perPage) * this.pagination.currentPage - parseInt(this.pagination.perPage) + 1
-    },
-    changeStatus (baseUrl, uri, item, destination = null, dropdownName = null) {
-      toggleStatus(baseUrl, uri, item, destination, dropdownName)
-    },
-    swalMixedStatus (baseUrl, uri, item, swalMsg = null, hideModal = null) {
-      toggleMixedStatus(baseUrl, uri, item, swalMsg, hideModal)
+      this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
     }
+    // changeStatus (baseUrl, uri, item, destination = null, dropdownName = null) {
+    //   toggleStatus(baseUrl, uri, item, destination, dropdownName)
+    // },
+    // swalMixedStatus (baseUrl, uri, item, swalMsg = null, hideModal = null) {
+    //   toggleMixedStatus(baseUrl, uri, item, swalMsg, hideModal)
+    // }
   },
   beforeDestroy () {
     this.$store.dispatch('resetList', [])

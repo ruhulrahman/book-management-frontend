@@ -5,7 +5,7 @@
              <!-- <div class="login-bg"></div> -->
          </b-col>
          <b-overlay :show="loading">
-          <b-col sm="12" md="4" class="bg-light">
+          <b-col sm="12" md="12" class="bg-light">
               <div class="login-wrapper">
                 <b-card>
                   <!-- <img class="img-fluid d-block mx-auto" width="90" src="@/assets/images/logo.png" alt=""> -->

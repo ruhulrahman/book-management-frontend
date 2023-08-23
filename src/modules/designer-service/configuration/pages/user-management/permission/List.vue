@@ -181,27 +181,6 @@ export default {
     searchData () {
       this.loadData()
     },
-    deleteConfirmation () {
-      this.$swal({
-        title: 'Are you sure to delete ?',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No',
-        focusConfirm: false
-      }).then((result) => {
-        if (result.isConfirmed) {
-          // declare confirmed method to hit api
-          this.approveToastr()
-        }
-      })
-    },
-    approveToastr () {
-      this.$toast.success({
-        title: 'Success',
-        message: 'Data deleted successfully',
-        color: '#D6E09B'
-      })
-    },
     async loadData () {
       this.loading = true
       const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })

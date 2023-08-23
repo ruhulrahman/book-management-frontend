@@ -88,7 +88,6 @@ export default {
     async loginData () {
       this.loading = true
       const result = await RestApi.postData(baseURL, signInApi, this.form)
-      console.log('result', result)
       this.loading = false
       // this.$notify({
       //   group: 'foo',
@@ -98,7 +97,8 @@ export default {
       if (result.success) {
         this.$toast.success({
           title: 'Success',
-          message: 'You logedin successfully'
+          message: 'You logedin successfully',
+          color: '#D6E09B'
         })
         localStorage.setItem('access_token', result.access_token)
         this.$store.dispatch('Auth/setAccessToken', result.access_token)

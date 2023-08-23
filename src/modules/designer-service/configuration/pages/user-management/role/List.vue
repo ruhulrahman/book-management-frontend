@@ -88,7 +88,7 @@
                 </thead>
                 <tbody v-for="(item, index) in data" :key="index">
                   <tr style="font-size: 12px;">
-                    <td scope="row" class="text-center">{{ index + 1}}</td>
+                    <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                     <td class="text-center">{{ item.type }}</td>
                     <td class="text-center">{{ item.name }}</td>
                     <td class="text-center">{{ item.code }}</td>
@@ -115,10 +115,16 @@
     <b-modal id="modal-1" ref="editModal" size="lg" title="Role Entry" centered :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
     </b-modal>
-    <!-- pagination -->
-    <div class="pagination-wrapper mt-4">
-      <span>Showing 5 from 30 entries</span>
-      <b-pagination v-model="currentPage" :total-rows="rows" size="sm"></b-pagination>
+     <!-- pagination -->
+     <div class="pagination-wrapper mt-4">
+      <span>Showing {{ pagination.totalSeen }} from {{ pagination.totalRows }} entries</span>
+      <b-pagination
+        size="sm"
+        v-model="pagination.currentPage"
+        :per-page="pagination.perPage"
+        :total-rows="pagination.totalRows"
+        @input="searchData"
+        />
     </div>
   </div>
 </template>
@@ -169,32 +175,12 @@ export default {
     searchData () {
       this.loadData()
     },
-    deleteConfirmation () {
-      this.$swal({
-        title: 'Are you sure to delete ?',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No',
-        focusConfirm: false
-      }).then((result) => {
-        if (result.isConfirmed) {
-          // declare confirmed method to hit api
-          this.approveToastr()
-        }
-      })
-    },
-    approveToastr () {
-      this.$toast.success({
-        title: 'Success',
-        message: 'Data deleted successfully',
-        color: '#D6E09B'
-      })
-    },
     async loadData () {
       this.loading = true
-      const params = Object.assign({}, this.search)
+      const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_role_list', params)
-      this.data = result.data
+      this.data = result.data.data
+      this.paginationData(result.data)
       this.loading = false
     },
     async toggleActiveStatus (item) {

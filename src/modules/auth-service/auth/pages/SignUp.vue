@@ -147,11 +147,6 @@ export default {
       this.loading = true
       const result = await RestApi.postData(baseURL, signUpApi, this.form)
       this.loading = false
-      // this.$bvToast.toast('Toast body content', {
-      //   title: 'Success toast',
-      //   variant: 'danger',
-      //   solid: true
-      // })
       console.log('this', this)
       this.$notify({
         group: 'foo',

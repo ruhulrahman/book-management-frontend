@@ -1,4 +1,4 @@
-export const signUpApi = '/register'
-export const signInApi = '/login'
-export const emailSend = '/send-email'
-export const changePassword = '/change-password'
+export const signUpApi = 'api/register'
+export const signInApi = 'api/login'
+export const emailSend = 'api/send-email'
+export const changePassword = 'api/change-password'

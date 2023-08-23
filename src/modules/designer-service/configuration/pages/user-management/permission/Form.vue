@@ -167,7 +167,7 @@ export default {
       }
     },
     parentListDropDown () {
-      RestApi.getData(baseURL, '/permission/parent-list', null).then(response => {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/parent-list', null).then(response => {
         if (response.success) {
           var data = response.data
           this.parentList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values

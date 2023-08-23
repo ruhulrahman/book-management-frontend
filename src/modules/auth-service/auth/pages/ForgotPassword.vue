@@ -75,7 +75,7 @@ export default {
           message: 'Forgot Password completed successfully',
           color: '#D6E09B'
         })
-        this.$router.push('/auth-service/auth/reset-password')
+        this.$router.push('/auth-service/auth/forgot-password')
       } else {
         this.$refs.form.setErrors(result.errors)
         this.$toast.error({

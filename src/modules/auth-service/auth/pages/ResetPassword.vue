@@ -117,7 +117,7 @@ export default {
     },
     async tokenWiseEmailGet () {
       var params = this.$route.params.token
-      var result = await RestApi.getData(baseURL, `password-reset-email/${params}`)
+      var result = await RestApi.getData(baseURL, `api/password-reset-email/${params}`)
       if (result.success) {
         this.form.email = result.data.email
       }

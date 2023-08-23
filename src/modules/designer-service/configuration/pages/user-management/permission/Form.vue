@@ -151,6 +151,7 @@ export default {
       this.loading = true
       const result = await RestApi.postData(baseURL, permissionStore, this.form)
       if (result.success) {
+        this.$emit('loadList', true)
         this.$toast.success({
           title: 'Success',
           message: 'Data Created successfully',

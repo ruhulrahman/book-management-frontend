@@ -78,7 +78,7 @@
     </b-card-text>
   </b-card>
     <b-modal id="modal-1" size="lg" title="Permission Entry Form" centered :hide-footer="true">
-      <Form/>
+      <Form @loadList="loadData"/>
     </b-modal>
     <!-- pagination -->
     <div class="pagination-wrapper mt-4">

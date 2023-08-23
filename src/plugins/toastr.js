@@ -10,9 +10,12 @@ import 'cxlt-vue2-toastr/dist/css/cxlt-vue2-toastr.css'
 //   showDuration: 1000
 // }
 
-var toastrConfigs = {
+const toastrConfigs = {
   position: 'top right',
-  showDuration: 2000
+  errorColor: '#D6E09B',
+  warningColor: '#D6E09B',
+  showDuration: 1000,
+  timeOut: 3000
 }
 
 Vue.use(CxltToastr, toastrConfigs)

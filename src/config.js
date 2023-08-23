@@ -25,22 +25,26 @@ Vue.use(CxltToastr, toastrConfigs)
 // Handling server error
 // Handling server error
 const errorHandler = (error) => {
-  if (error.response === undefined) {
-    return error
-  } else if (error.response.status === 401) {
-    Store.dispatch('Auth/updateAuthUser', null)
-    Store.commit('mutateCommonProperties', {
-      hasDropdownLoaded: false
-    })
-    // window.vm.$toast.error({
-    //   title: 'Error',
-    //   message: 'Unauthorized access.'
+  if (error.response.status === 401) {
+    // Store.dispatch('Auth/updateAuthUser', null)
+    localStorage.removeItem('accessUsername')
+    localStorage.removeItem('access_token')
+    // Store.commit('mutateCommonProperties', {
+    //   hasDropdownLoaded: false
     // })
-    window.vm.$router.push('/auth-service/auth/login')
+    window.vm.$toast.error({
+      title: 'Error',
+      message: 'Unauthorized access.'
+    })
+    window.vm.$router.push('/auth/login')
   } else if (error.response.status === 500) {
     Store.commit('mutateCommonProperties', {
       loading: false,
       listReload: false
+    })
+    window.vm.$toast.error({
+      title: 'Error',
+      message: 'Server Error'
     })
   } else {
     window.vm.$toast.error({
@@ -50,11 +54,10 @@ const errorHandler = (error) => {
   }
   return error
 }
-
 export default {
   async execute (baseUrl, method, uri, data, params = {}) {
-    const accessToken = Store.state.Auth.accessToken
-    // const accessToken = localStorage.getItem('access_token')
+    // const accessToken = Store.state.Auth.accessToken
+    const accessToken = localStorage.getItem('access_token')
 
     const client = axios.create({
       baseURL: baseUrl,

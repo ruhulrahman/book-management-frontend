@@ -134,7 +134,7 @@
 <script>
 import Form from './Form.vue'
 import RestApi, { baseURL } from '@/config'
-import { permissionList } from '../../../api/routes'
+// import { permissionList } from '../../../api/routes'
 export default {
   components: {
     Form
@@ -187,7 +187,7 @@ export default {
     async loadData () {
       this.loading = true
       const params = Object.assign({}, this.search)
-      var result = await RestApi.getData(baseURL, permissionList, params)
+      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_permission_list', params)
       this.data = result.data
       this.loading = false
     }

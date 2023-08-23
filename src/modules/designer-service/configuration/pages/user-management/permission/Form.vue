@@ -117,7 +117,7 @@
 </template>
 <script>
 import RestApi, { baseURL } from '@/config'
-import { permissionStore } from '../../../api/routes'
+// import { permissionStore } from '../../../api/routes'
 
 export default {
   data () {
@@ -152,7 +152,7 @@ export default {
   methods: {
     async submitData () {
       this.loading = true
-      const result = await RestApi.postData(baseURL, permissionStore, this.form)
+      const result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_permission_data', this.form)
       if (result.success) {
         this.$emit('loadList', true)
         this.$toast.success({

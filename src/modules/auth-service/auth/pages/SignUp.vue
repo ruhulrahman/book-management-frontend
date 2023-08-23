@@ -47,7 +47,7 @@
                           <b-form-input
                             id="email"
                             v-model="form.email"
-                            type="Email"
+                            type="email"
                             placeholder="Enter Email"
                             :state="errors[0] ? false : (valid ? true : null)"
                           ></b-form-input>
@@ -107,7 +107,7 @@
                   </b-col>
                   </b-row>
                   <b-button block type="submit" class="mb-2" variant="primary">SignUp</b-button>
-                  <b-small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></b-small>
+                  <small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></small>
                   </b-form>
                 </ValidationObserver>
               </b-card>
@@ -118,8 +118,15 @@
    </b-container>
 </template>
 <script>
+import Vue from 'vue'
 import RestApi, { baseURL } from '@/config'
 import { signUpApi } from '../api/routes'
+
+// import CxltToastr from 'cxlt-vue2-toastr'
+// Vue.use(CxltToastr)
+import Notifications from 'vue-notification'
+Vue.use(Notifications)
+
 export default {
   data () {
     return {
@@ -136,17 +143,33 @@ export default {
   },
   methods: {
     async submitData () {
+      const ref = this
       this.loading = true
       const result = await RestApi.postData(baseURL, signUpApi, this.form)
+      this.loading = false
+      this.$notify({
+        group: 'foo',
+        title: 'Important message',
+        text: 'Hello user! This is a notification!'
+      })
+
       if (result.success) {
-        this.loading = false
-        this.$router.push('/auth-service/auth/login')
-      } else {
-        this.$refs.form.setErrors(result.errors)
-        this.$toast.error({
-          title: 'Error',
-          message: 'Operation failed! Please, try again.'
+        this.$notify({
+          group: 'foo',
+          title: 'Important message',
+          text: 'Hello user! This is a notification!'
         })
+        ref.$toast.success({
+          title: 'Success',
+          message: 'Resistration done'
+        })
+        ref.$router.push('/auth-service/auth/login')
+      } else {
+        // this.$refs.form.setErrors(result.errors)
+        // ref.$toast.error({
+        //   title: 'Error',
+        //   message: 'Operation failed! Please, try again.'
+        // })
         // if (result.errors) {
         //   this.$refs.form.setErrors(result.errors)
         // } else {

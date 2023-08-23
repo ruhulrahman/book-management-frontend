@@ -195,6 +195,11 @@ export default {
       this.loading = true
       var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_permission_active_status', item)
       if (result.success) {
+        this.$toast.success({
+          title: 'Success',
+          message: 'Status Change successfully',
+          color: '#A52A2A'
+        })
         this.loadData()
       }
       this.loading = false

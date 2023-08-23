@@ -168,7 +168,8 @@ export default {
         this.$emit('loadList', true)
         this.$toast.success({
           title: 'Success',
-          message: 'Data Created successfully'
+          message: 'Data Created successfully',
+          color: '#A52A2A'
         })
         this.$bvModal.hide('modal-1')
         this.loading = false

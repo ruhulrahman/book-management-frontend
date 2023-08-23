@@ -5,6 +5,9 @@ import router from './router'
 import store from './store'
 import './plugins'
 import i18n from './i18n'
+import listMixin from './mixins/list.js'
+
+Vue.mixin(listMixin)
 
 Vue.config.productionTip = false
 

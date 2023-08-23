@@ -159,6 +159,11 @@ export default {
         text: 'Hello user! This is a notification!'
       })
 
+      this.$toast.success({
+        title: 'Success',
+        message: 'Resistration done'
+      })
+
       console.log('this.loading', this.loading)
 
       if (result.success) {

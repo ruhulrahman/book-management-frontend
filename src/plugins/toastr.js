@@ -12,8 +12,8 @@ import 'cxlt-vue2-toastr/dist/css/cxlt-vue2-toastr.css'
 
 const toastrConfigs = {
   position: 'top right',
-  errorColor: '#D6E09B',
-  warningColor: '#D6E09B',
+  errorColor: '#E44C42',
+  warningColor: '#FEB649',
   showDuration: 1000,
   timeOut: 3000
 }

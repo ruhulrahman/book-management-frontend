@@ -88,7 +88,7 @@
                 </thead>
                 <tbody v-for="(item, index) in listData" :key="index">
                   <tr style="font-size: 12px;">
-                    <td scope="row" class="text-center">{{ index + 1}}</td>
+                    <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                     <td class="text-center">{{ item.code }}</td>
                     <td class="text-center">{{ item.name }}</td>
                     <td class="text-center">{{ item.type }}</td>
@@ -128,7 +128,7 @@
     </b-modal>
     <!-- pagination -->
     <div class="pagination-wrapper mt-4">
-      <span>Showing {{ pagination.slOffset + 1 }} from {{ pagination.totalRows }} entries</span>
+      <span>Showing {{ pagination.totalSeen }} from {{ pagination.totalRows }} entries</span>
       <b-pagination
         size="sm"
         v-model="pagination.currentPage"

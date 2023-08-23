@@ -109,8 +109,8 @@
                       <!-- <router-link class="action-btn edit"  v-b-modal.modal-1 :title="edit" :to="{ params: { id: info.id }}" size="sm">
                        <i class="ri-pencil-fill"></i>
                       </router-link> -->
-                      <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                      <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                      <!-- <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                      <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a> -->
                     </td>
                   </tr>
                 </tbody>
@@ -124,7 +124,7 @@
     </b-card-text>
   </b-card>
     <b-modal id="modal-1" ref="editModal" size="lg" title="Permission Entry" centered :hide-footer="true">
-      <Form @loadList="loadData" :editItem="editItem"/>
+      <Form @loadList="loadData" :id="editItem"/>
     </b-modal>
     <!-- pagination -->
     <div class="pagination-wrapper mt-4">

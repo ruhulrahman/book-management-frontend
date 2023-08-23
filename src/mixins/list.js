@@ -9,7 +9,7 @@ export default {
         totalRows: 0,
         perPage: 1,
         slOffset: 1,
-        totalSeen: 1
+        totalSeen: 0
       },
       editItemId: 0,
       detailItemId: 0
@@ -64,7 +64,7 @@ export default {
       this.pagination.totalRows = data.total
       this.pagination.perPage = data.per_page
       this.pagination.slOffset = data.per_page * this.pagination.currentPage - data.per_page + 1
-      this.pagination.totalSeen = this.pagination.perPage * this.pagination.currentPage
+      this.pagination.totalSeen = this.pagination.totalSeen + data.to + this.pagination.currentPage
     }
     // changeStatus (baseUrl, uri, item, destination = null, dropdownName = null) {
     //   toggleStatus(baseUrl, uri, item, destination, dropdownName)

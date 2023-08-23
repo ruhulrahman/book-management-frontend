@@ -118,8 +118,15 @@
    </b-container>
 </template>
 <script>
+import Vue from 'vue'
 import RestApi, { baseURL } from '@/config'
 import { signUpApi } from '../api/routes'
+
+// import CxltToastr from 'cxlt-vue2-toastr'
+// Vue.use(CxltToastr)
+import Notifications from 'vue-notification'
+Vue.use(Notifications)
+
 export default {
   data () {
     return {
@@ -136,17 +143,33 @@ export default {
   },
   methods: {
     async submitData () {
+      const ref = this
       this.loading = true
       const result = await RestApi.postData(baseURL, signUpApi, this.form)
+      this.loading = false
+      this.$notify({
+        group: 'foo',
+        title: 'Important message',
+        text: 'Hello user! This is a notification!'
+      })
+
       if (result.success) {
-        this.loading = false
-        this.$router.push('/auth-service/auth/login')
-      } else {
-        this.$refs.form.setErrors(result.errors)
-        this.$toast.error({
-          title: 'Error',
-          message: 'Operation failed! Please, try again.'
+        this.$notify({
+          group: 'foo',
+          title: 'Important message',
+          text: 'Hello user! This is a notification!'
         })
+        ref.$toast.success({
+          title: 'Success',
+          message: 'Resistration done'
+        })
+        ref.$router.push('/auth-service/auth/login')
+      } else {
+        // this.$refs.form.setErrors(result.errors)
+        // ref.$toast.error({
+        //   title: 'Error',
+        //   message: 'Operation failed! Please, try again.'
+        // })
         // if (result.errors) {
         //   this.$refs.form.setErrors(result.errors)
         // } else {

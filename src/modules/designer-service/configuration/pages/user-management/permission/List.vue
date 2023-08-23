@@ -23,8 +23,38 @@
                   </b-form-group>
                 </b-col>
                 <b-col sm="12" md="3">
+                  <b-form-group
+                      id="code"
+                      label="Code"
+                      label-for="Code"
+                  >
+                      <b-form-input
+                      id="code"
+                      v-model="search.code"
+                      type="text"
+                      placeholder="Enter Code"
+                      required
+                      ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col sm="12" md="3">
+                  <b-form-group
+                      id="type"
+                      label="type"
+                      label-for="Type"
+                  >
+                      <b-form-input
+                      id="type"
+                      v-model="search.type"
+                      type="text"
+                      placeholder="Enter Type"
+                      required
+                      ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col sm="12" md="3">
                   <br>
-                  <b-button size="sm" variant="primary"><i class="ri-search-line"></i> Search</b-button>
+                  <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
                 </b-col>
               </b-row>
           </b-card-text>
@@ -52,6 +82,7 @@
                     <th scope="col" class="text-center">Code</th>
                     <th scope="col" class="text-center">Name</th>
                     <th scope="col" class="text-center">Type</th>
+                    <th scope="col" class="text-center">Status</th>
                     <th scope="col" class="text-center">Action</th>
                   </tr>
                 </thead>
@@ -61,8 +92,20 @@
                     <td class="text-center">{{ info.code }}</td>
                     <td class="text-center">{{ info.name }}</td>
                     <td class="text-center">{{ info.type }}</td>
+                    <td class="text-center">{{ info.type }}</td>
                     <td class="text-center">
-                      <a href="javascript:" class="action-btn edit"><i class="ri-pencil-fill"></i></a>
+                      <template v-if="info.active === 0">
+                        <span class="badge badge-pill badge-info">Active</span>
+                      </template>
+                      <template v-if="info.active === 1">
+                        <span class="badge badge-pill badge-danger">InActive</span>
+                      </template>
+                    </td>
+                    <td class="text-center">
+                      <a href="javascript:" class="action-btn edit" v-b-modal.modal-1 @click="edit(info.id)"><i class="ri-pencil-fill"></i></a>
+                      <!-- <router-link class="action-btn edit"  v-b-modal.modal-1 :title="edit" :to="{ params: { id: info.id }}" size="sm">
+                       <i class="ri-pencil-fill"></i>
+                      </router-link> -->
                       <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                       <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                     </td>
@@ -77,7 +120,7 @@
     </div>
     </b-card-text>
   </b-card>
-    <b-modal id="modal-1" size="lg" title="Permission Entry Form" centered :hide-footer="true">
+    <b-modal id="modal-1" size="lg" title="Permission Entry" centered :hide-footer="true">
       <Form @loadList="loadData"/>
     </b-modal>
     <!-- pagination -->
@@ -105,13 +148,10 @@ export default {
       // form data
       search: {
         name: '',
-        page: null
+        code: '',
+        type: ''
       },
-      ranges: [{ text: '5', value: null }, '5', '10', '15', '20'],
       value: '',
-      // table data
-      sortBy: 'division',
-      sortDesc: false,
       data: [],
       loading: false
     }
@@ -120,6 +160,9 @@ export default {
     this.loadData()
   },
   methods: {
+    searchData () {
+      this.loadData()
+    },
     deleteConfirmation () {
       this.$swal({
         title: 'Are you sure to delete ?',

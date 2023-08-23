@@ -1,7 +1,26 @@
 import axios from 'axios'
 import Store from './store'
 
+import Vue from 'vue'
+import CxltToastr from 'cxlt-vue2-toastr'
+import 'cxlt-vue2-toastr/dist/css/cxlt-vue2-toastr.css'
+
 export const baseURL = 'http://book-management-api.local/'
+
+// Toastr config
+// const toastrConfigs = {
+//   position: 'top right',
+//   errorColor: '#D6E09B',
+//   warningColor: '#D6E09B',
+//   showDuration: 1000
+// }
+
+var toastrConfigs = {
+  position: 'top right',
+  showDuration: 2000
+}
+
+Vue.use(CxltToastr, toastrConfigs)
 
 // Handling server error
 // Handling server error
@@ -17,7 +36,7 @@ const errorHandler = (error) => {
     //   title: 'Error',
     //   message: 'Unauthorized access.'
     // })
-    window.vm.$router.push('/auth-service/auth/sign-up/login')
+    window.vm.$router.push('/auth-service/auth/login')
   } else if (error.response.status === 500) {
     Store.commit('mutateCommonProperties', {
       loading: false,

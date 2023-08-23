@@ -1,7 +1,7 @@
 <template>
    <b-container fluid class="px-0">
      <b-row align-v="center" no-gutters>
-      <b-overlay :show="loading">
+      <b-overlay>
         <b-col cols="12" class="bg-secondary-signup">
             <div class="signup-wrapper mc-signup-bg">
               <b-card>
@@ -147,22 +147,30 @@ export default {
       this.loading = true
       const result = await RestApi.postData(baseURL, signUpApi, this.form)
       this.loading = false
+      // this.$bvToast.toast('Toast body content', {
+      //   title: 'Success toast',
+      //   variant: 'danger',
+      //   solid: true
+      // })
+      console.log('this', this)
       this.$notify({
         group: 'foo',
         title: 'Important message',
         text: 'Hello user! This is a notification!'
       })
 
+      console.log('this.loading', this.loading)
+
       if (result.success) {
-        this.$notify({
-          group: 'foo',
-          title: 'Important message',
-          text: 'Hello user! This is a notification!'
-        })
-        ref.$toast.success({
-          title: 'Success',
-          message: 'Resistration done'
-        })
+        // this.$notify({
+        //   group: 'foo',
+        //   title: 'Important message',
+        //   text: 'Hello user! This is a notification!'
+        // })
+        // ref.$toast.success({
+        //   title: 'Success',
+        //   message: 'Resistration done'
+        // })
         ref.$router.push('/auth-service/auth/login')
       } else {
         // this.$refs.form.setErrors(result.errors)

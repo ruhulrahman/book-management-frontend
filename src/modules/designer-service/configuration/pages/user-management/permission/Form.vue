@@ -120,6 +120,7 @@ import RestApi, { baseURL } from '@/config'
 // import { permissionStore } from '../../../api/routes'
 
 export default {
+  props: ['editItem'],
   data () {
     return {
       form: {
@@ -136,6 +137,11 @@ export default {
   },
   created () {
     this.parentListDropDown()
+    console.log('this.editItem', this.editItem)
+    if (this.editItem) {
+      this.form = this.editItem
+      this.form.type = this.editItem.type === 'page' ? 1 : 2
+    }
   },
   // mounted () {
   //   this.parentListDropDown()
@@ -152,7 +158,12 @@ export default {
   methods: {
     async submitData () {
       this.loading = true
-      const result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_permission_data', this.form)
+      let result = ''
+      if (this.form.id) {
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_permission_data', this.form)
+      } else {
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_permission_data', this.form)
+      }
       if (result.success) {
         this.$emit('loadList', true)
         this.$toast.success({

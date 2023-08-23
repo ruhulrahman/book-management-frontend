@@ -65,7 +65,7 @@
         <b-row class="table-filter">
           <b-col>
             <span class="d-flex justify-content-end">
-              <b-button size="sm" variant="info" v-b-modal.modal-1>Add New<i class="ri-add-fill"></i></b-button>
+              <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
             </span>
           </b-col>
         </b-row>
@@ -82,27 +82,30 @@
                     <th scope="col" class="text-center">Code</th>
                     <th scope="col" class="text-center">Name</th>
                     <th scope="col" class="text-center">Type</th>
-                    <th scope="col" class="text-center">Status</th>
+                    <th scope="col" class="text-center">Active</th>
                     <th scope="col" class="text-center">Action</th>
                   </tr>
                 </thead>
-                <tbody v-for="(info, index) in data" :key="index">
+                <tbody v-for="(item, index) in data" :key="index">
                   <tr style="font-size: 12px;">
                     <td scope="row" class="text-center">{{ index + 1}}</td>
-                    <td class="text-center">{{ info.code }}</td>
-                    <td class="text-center">{{ info.name }}</td>
-                    <td class="text-center">{{ info.type }}</td>
-                    <td class="text-center">{{ info.type }}</td>
+                    <td class="text-center">{{ item.code }}</td>
+                    <td class="text-center">{{ item.name }}</td>
+                    <td class="text-center">{{ item.type }}</td>
                     <td class="text-center">
-                      <template v-if="info.active === 0">
+                      <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
+                        <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
+                        <span class="badge badge-pill badge-danger" v-else>InActive</span>
+                      </b-form-checkbox>
+                      <!-- <template v-if="item.active === 0">
                         <span class="badge badge-pill badge-info">Active</span>
                       </template>
-                      <template v-if="info.active === 1">
+                      <template v-if="item.active === 1">
                         <span class="badge badge-pill badge-danger">InActive</span>
-                      </template>
+                      </template> -->
                     </td>
                     <td class="text-center">
-                      <a href="javascript:" class="action-btn edit" v-b-modal.modal-1 @click="edit(info.id)"><i class="ri-pencil-fill"></i></a>
+                      <a href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
                       <!-- <router-link class="action-btn edit"  v-b-modal.modal-1 :title="edit" :to="{ params: { id: info.id }}" size="sm">
                        <i class="ri-pencil-fill"></i>
                       </router-link> -->
@@ -120,8 +123,8 @@
     </div>
     </b-card-text>
   </b-card>
-    <b-modal id="modal-1" size="lg" title="Permission Entry" centered :hide-footer="true">
-      <Form @loadList="loadData"/>
+    <b-modal id="modal-1" ref="editModal" size="lg" title="Permission Entry" centered :hide-footer="true">
+      <Form @loadList="loadData" :editItem="editItem"/>
     </b-modal>
     <!-- pagination -->
     <div class="pagination-wrapper mt-4">
@@ -153,13 +156,22 @@ export default {
       },
       value: '',
       data: [],
-      loading: false
+      loading: false,
+      editItem: ''
     }
   },
   created () {
     this.loadData()
   },
   methods: {
+    openAddNewModal () {
+      this.editItem = ''
+      this.$refs.editModal.show()
+    },
+    editData (item) {
+      this.editItem = item
+      this.$refs.editModal.show()
+    },
     searchData () {
       this.loadData()
     },
@@ -189,6 +201,14 @@ export default {
       const params = Object.assign({}, this.search)
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_permission_list', params)
       this.data = result.data
+      this.loading = false
+    },
+    async toggleActiveStatus (item) {
+      this.loading = true
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_permission_active_status', item)
+      if (result.success) {
+        this.loadData()
+      }
       this.loading = false
     }
   }

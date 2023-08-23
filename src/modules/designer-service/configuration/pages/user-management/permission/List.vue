@@ -128,7 +128,7 @@
     </b-modal>
     <!-- pagination -->
     <div class="pagination-wrapper mt-4">
-      <span>Showing {{ pagination.totalSeen }} from {{ pagination.totalRows }} entries</span>
+      <span>Showing {{ pagination.slOffset }} from {{ pagination.totalRows }} entries</span>
       <b-pagination
         size="sm"
         v-model="pagination.currentPage"

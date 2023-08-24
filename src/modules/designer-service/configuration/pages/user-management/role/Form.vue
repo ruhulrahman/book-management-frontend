@@ -112,6 +112,7 @@ export default {
   created () {
     if (this.editItem) {
       this.form = this.editItem
+      // this.form.type = this.type === 'user' ? 1 : 2
       // console.log('this.form', this.form)
       // if (this.form.type === 'users') {
       //   return 'User'

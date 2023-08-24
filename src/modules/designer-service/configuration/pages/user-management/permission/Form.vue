@@ -79,25 +79,25 @@
         <b-col lg="6" md="6" sm="6" xs="12">
           <ValidationProvider name="Parent Id" vid="parent_id">
             <b-form-group
-                label-for="parent_id"
-                slot-scope="{ valid, errors }"
+              label-for="parent_id"
+              slot-scope="{ valid, errors }"
             >
             <template v-slot:label>
                Parent Id
             </template>
             <b-form-select
-                plain
-                v-model="form.parent_id"
-                :options="parentList"
-                id="parent_id"
-                :state="errors[0] ? false : (valid ? true : null)"
+              plain
+              v-model="form.parent_id"
+              :options="parentList"
+              id="parent_id"
+              :state="errors[0] ? false : (valid ? true : null)"
             >
-                <template v-slot:first>
-                <b-form-select-option :value=0>Select</b-form-select-option>
-                </template>
+            <template v-slot:first>
+              <b-form-select-option :value=0>Select</b-form-select-option>
+            </template>
             </b-form-select>
             <div class="invalid-feedback">
-                {{ errors[0] }}
+              {{ errors[0] }}
             </div>
             </b-form-group>
         </ValidationProvider>
@@ -137,10 +137,12 @@ export default {
   },
   created () {
     this.parentListDropDown()
-    console.log('this.editItem', this.editItem)
     if (this.id) {
       this.form = this.id
-      this.form.type = this.type === 'page' ? 1 : 2
+      // this.form.type = Object.freeze({ Page: 1, Feature: 2 })
+      // this.form.type = this.type === 'page' ? 1 : 2
+      // this.form = Object.assign({}, this.form, this.form.type)
+      // this.form.type = this.type === 'page' ? 1 : 2
     }
   },
   // mounted () {
@@ -149,7 +151,7 @@ export default {
   computed: {
     typeList: function () {
       const list = [
-        { value: 1, text: 'page' },
+        { value: 1, text: 'Page' },
         { value: 2, text: 'Feature' }
       ]
       return list

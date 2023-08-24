@@ -91,7 +91,7 @@
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                     <td class="text-center">{{ item.name }}</td>
                     <td class="text-center">{{ item.code }}</td>
-                    <td class="text-center">{{ item.type }}</td>
+                    <td class="text-center" style="text-transform:capitalize">{{ item.type }}</td>
                     <td class="text-center">
                       <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
                         <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>

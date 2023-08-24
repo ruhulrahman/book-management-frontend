@@ -32,7 +32,7 @@
                       id="plan_duration"
                       v-model="search.plan_duration"
                       type="text"
-                      placeholder="Enter Plan Duration Month"
+                      placeholder="Enter Plan Duration "
                       required
                       ></b-form-input>
                   </b-form-group>
@@ -111,7 +111,7 @@
     </div>
     </b-card-text>
   </b-card>
-    <b-modal id="modal-1" ref="editModal" size="lg" title="Subscription Plan" :hide-footer="true">
+    <b-modal id="modal-1" ref="editModal" size="lg" title="Subscription Plan" centered :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
     </b-modal>
     <!-- pagination -->

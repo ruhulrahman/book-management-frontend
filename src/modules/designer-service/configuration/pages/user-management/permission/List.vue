@@ -109,8 +109,8 @@
                       <!-- <router-link class="action-btn edit"  v-b-modal.modal-1 :title="edit" :to="{ params: { id: info.id }}" size="sm">
                        <i class="ri-pencil-fill"></i>
                       </router-link> -->
-                      <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                      <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
+                      <!-- <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                      <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a> -->
                     </td>
                   </tr>
                 </tbody>
@@ -124,7 +124,7 @@
     </b-card-text>
   </b-card>
     <b-modal id="modal-1" ref="editModal" size="lg" title="Permission Entry" centered :hide-footer="true">
-      <Form @loadList="loadData" :editItem="editItem"/>
+      <Form @loadList="loadData" :id="editItem"/>
     </b-modal>
     <!-- pagination -->
     <div class="pagination-wrapper mt-4">
@@ -181,27 +181,6 @@ export default {
     searchData () {
       this.loadData()
     },
-    deleteConfirmation () {
-      this.$swal({
-        title: 'Are you sure to delete ?',
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        cancelButtonText: 'No',
-        focusConfirm: false
-      }).then((result) => {
-        if (result.isConfirmed) {
-          // declare confirmed method to hit api
-          this.approveToastr()
-        }
-      })
-    },
-    approveToastr () {
-      this.$toast.success({
-        title: 'Success',
-        message: 'Data deleted successfully',
-        color: '#D6E09B'
-      })
-    },
     async loadData () {
       this.loading = true
       const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
@@ -216,6 +195,7 @@ export default {
       this.loading = true
       var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_permission_active_status', item)
       if (result.success) {
+        this.$toast.success({ title: 'Success', message: result.message })
         this.loadData()
       }
       this.loading = false

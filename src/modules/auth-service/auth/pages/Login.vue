@@ -88,23 +88,12 @@ export default {
     async loginData () {
       this.loading = true
       const result = await RestApi.postData(baseURL, signInApi, this.form)
-      console.log('result', result)
       this.loading = false
-      // this.$notify({
-      //   group: 'foo',
-      //   title: 'Important message',
-      //   text: 'Hello user! This is a notification!'
-      // })
       if (result.success) {
-        this.$toast.success({
-          title: 'Success',
-          message: 'You logedin successfully'
-        })
+        this.$toast.success({ title: 'Success', message: 'You logedin successfully' })
         localStorage.setItem('access_token', result.access_token)
         this.$store.dispatch('Auth/setAccessToken', result.access_token)
         this.$router.push('/designer-service/configuration/dashboard')
-      } else {
-        this.errorAlert = true
       }
     }
   }

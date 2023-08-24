@@ -120,7 +120,7 @@ import RestApi, { baseURL } from '@/config'
 // import { permissionStore } from '../../../api/routes'
 
 export default {
-  props: ['editItem'],
+  props: ['id'],
   data () {
     return {
       form: {
@@ -138,9 +138,9 @@ export default {
   created () {
     this.parentListDropDown()
     console.log('this.editItem', this.editItem)
-    if (this.editItem) {
-      this.form = this.editItem
-      this.form.type = this.editItem.type === 'page' ? 1 : 2
+    if (this.id) {
+      this.form = this.id
+      this.form.type = this.type === 'page' ? 1 : 2
     }
   },
   // mounted () {
@@ -168,7 +168,8 @@ export default {
         this.$emit('loadList', true)
         this.$toast.success({
           title: 'Success',
-          message: 'Data Created successfully'
+          message: 'Data Created successfully',
+          color: '#A52A2A'
         })
         this.$bvModal.hide('modal-1')
         this.loading = false
@@ -177,7 +178,7 @@ export default {
       }
     },
     parentListDropDown () {
-      RestApi.getData(baseURL, 'api/v1/admin/ajax/parent-list', null).then(response => {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/parent-List', null).then(response => {
         if (response.success) {
           var data = response.data
           this.parentList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values

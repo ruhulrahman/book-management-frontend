@@ -1,7 +1,7 @@
 <template>
    <b-container fluid class="px-0">
+     <b-overlay :show="loading">
      <b-row align-v="center" no-gutters>
-      <b-overlay :show="loading">
         <b-col cols="12" class="bg-secondary-signup">
             <div class="signup-wrapper mc-signup-bg">
               <b-card>
@@ -113,8 +113,8 @@
               </b-card>
             </div>
         </b-col>
-      </b-overlay>
       </b-row>
+    </b-overlay>
    </b-container>
 </template>
 <script>

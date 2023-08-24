@@ -54,7 +54,7 @@
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
-                            <router-link to="/designer-service/configuration/sub-chapters">
+                            <router-link to="/designer-service/configuration/role">
                                 <p>Role</p>
                             </router-link>
                         </li>

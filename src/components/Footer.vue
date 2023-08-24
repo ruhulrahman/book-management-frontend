@@ -1,5 +1,5 @@
 <template>
-    <footer class="mt-5">
+    <footer class="mt-5 footerFixed">
       <div class="footer px-3">
         <p>
           Copyright ©2023 All rights reserved by Revinr IT
@@ -13,3 +13,10 @@ export default {
   name: 'Footer'
 }
 </script>
+<style>
+ .footerFixed {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+ }
+</style>

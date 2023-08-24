@@ -1,24 +1,24 @@
 <template>
   <b-overlay :show="loading">
+    <div class="formBoder">
     <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
       <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
-      <hr class="text-light">
-      <b-row>
-        <b-col lg="6" md="6" sm="6" xs="12">
-          <ValidationProvider name="Name" vid="name" rules="required" v-slot="{ errors }">
+        <b-row>
+        <b-col lg="8" md="8" sm="8" xs="12" offset="2">
+          <ValidationProvider name="Plan Title" vid="plan_title" rules="required" v-slot="{ errors }">
             <b-form-group
-              id="name"
-              label="Name"
-              label-for="name"
+              class="row"
+              label-cols-sm="3"
+              id="plan_title"
+              label-for="Plan Title"
             >
             <template v-slot:label>
-              Name <span>*</span>
+              Plan Title <span>*</span>
             </template>
               <b-form-input
-                id="name"
-                v-model="form.name"
-                type="text"
-                placeholder="Enter Name"
+                id="plan_title"
+                v-model="form.plan_title"
+                placeholder="Enter Plan Title"
                 :state="errors[0] ? false : (valid ? true : null)"
               ></b-form-input>
               <div class="invalid-feedback">
@@ -27,47 +27,74 @@
             </b-form-group>
           </ValidationProvider>
         </b-col>
-        <b-col lg="6" md="6" sm="6" xs="12">
-          <ValidationProvider name="Type" vid="type" rules="required|min_value:1">
+        </b-row>
+        <b-row>
+        <b-col lg="8" md="8" sm="8" xs="12" offset="2">
+          <ValidationProvider name="Plan Duration" vid="plan_duration" rules="required" v-slot="{ errors }">
             <b-form-group
-                label-for="type"
-                slot-scope="{ valid, errors }"
+              class="row"
+              label-cols-sm="3"
+              label-for="plan_duration"
             >
             <template v-slot:label>
-               Type <span>*</span>
-            </template>
-            <b-form-select
-                plain
-                v-model="form.type"
-                :options="typeList"
-                id="type"
-                :state="errors[0] ? false : (valid ? true : null)"
-            >
-                <template v-slot:first>
-                <b-form-select-option :value=0>Select</b-form-select-option>
-                </template>
-            </b-form-select>
-            <div class="invalid-feedback">
-                {{ errors[0] }}
-            </div>
-            </b-form-group>
-        </ValidationProvider>
-        </b-col>
-        <b-col lg="6" md="6" sm="6" xs="12">
-          <ValidationProvider name="Code" vid="code" rules="required" v-slot="{ errors }">
-            <b-form-group
-              id="name"
-              label="Name"
-              label-for="name"
-            >
-            <template v-slot:label>
-              Code <span>*</span>
+              Plan Duration <span>*</span>
             </template>
               <b-form-input
-                id="code"
-                v-model="form.code"
-                type="text"
-                placeholder="Enter Code"
+                id="plan_duration"
+                v-model="form.plan_duration"
+                placeholder="Enter Plan Duration"
+                :state="errors[0] ? false : (valid ? true : null)"
+                style="display: inline-block; width:70%"
+                oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+              ></b-form-input> &nbsp;
+              <span>Month</span>
+              <div class="invalid-feedback">
+                {{ errors[0] }}
+              </div>
+            </b-form-group>
+          </ValidationProvider>
+        </b-col>
+       </b-row>
+        <b-row>
+          <b-col lg="8" md="8" sm="8" xs="12" offset="2">
+          <ValidationProvider name="Plan Price" vid="plan_price" rules="required" v-slot="{ errors }">
+            <b-form-group
+              class="row"
+              label-cols-sm="3"
+              label-for="plan_price"
+            >
+            <template v-slot:label>
+              Plan Price <span>*</span>
+            </template>
+              <b-form-input
+                id="plan_price"
+                v-model="form.plan_price"
+                placeholder="Enter Plan Price"
+                :state="errors[0] ? false : (valid ? true : null)"
+                oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+              ></b-form-input>
+              <div class="invalid-feedback">
+                {{ errors[0] }}
+              </div>
+            </b-form-group>
+          </ValidationProvider>
+          </b-col>
+       </b-row>
+       <b-row>
+          <b-col lg="8" md="8" sm="8" xs="12" offset="2">
+          <ValidationProvider name="Plan Benefit" vid="plan_benefits" rules="required" v-slot="{ errors }">
+            <b-form-group
+              class="row"
+              label-cols-sm="3"
+              label-for="plan_benefits"
+            >
+            <template v-slot:label>
+              Plan Benefit
+            </template>
+              <b-form-input
+                id="plan_benefits"
+                v-model="form.plan_benefits"
+                placeholder="Enter Plan Benefit"
                 :state="errors[0] ? false : (valid ? true : null)"
               ></b-form-input>
               <div class="invalid-feedback">
@@ -75,59 +102,55 @@
               </div>
             </b-form-group>
           </ValidationProvider>
-        </b-col>
-        <b-col lg="6" md="6" sm="6" xs="12">
-          <ValidationProvider name="Parent Id" vid="parent_id">
-            <b-form-group
-                label-for="parent_id"
+          </b-col>
+       </b-row>
+        <!-- <b-row>
+          <b-col lg="8" md="8" sm="8" xs="12" offset="2">
+            <ValidationProvider name="Text bn" vid="plan_benefits" rules="required">
+              <b-form-group
+                class="row"
+                label-cols-sm="12"
+                label-for="plan_benefits"
                 slot-scope="{ valid, errors }"
-            >
-            <template v-slot:label>
-               Parent Id
-            </template>
-            <b-form-select
-                plain
-                v-model="form.parent_id"
-                :options="parentList"
-                id="parent_id"
+                >
+               <template v-slot:label>
+                Plan Benefits
+               </template>
+               <vue-editor
+                id="text"
+                v-model="form.plan_benefits"
                 :state="errors[0] ? false : (valid ? true : null)"
-            >
-                <template v-slot:first>
-                <b-form-select-option :value=0>Select</b-form-select-option>
-                </template>
-            </b-form-select>
-            <div class="invalid-feedback">
-                {{ errors[0] }}
-            </div>
-            </b-form-group>
-        </ValidationProvider>
-        </b-col>
-      </b-row>
+              ></vue-editor>
+          </b-form-group>
+          </ValidationProvider>
+          </b-col>
+       </b-row> -->
       <div class="row mt-3">
         <div class="col-sm-3"></div>
         <div class="col text-right">
-            <b-button type="submit" variant="primary" class="mr-2">Save</b-button>
+            <b-button type="submit" variant="primary" class="mr-2">{{ SaveButton }}</b-button>
             &nbsp;
             <b-button variant="danger" class="mr-1" @click="$bvModal.hide('modal-1')">Cancel</b-button>
         </div>
       </div>
      </b-form>
     </ValidationObserver>
+    </div>
   </b-overlay>
 </template>
 <script>
 import RestApi, { baseURL } from '@/config'
-// import { permissionStore } from '../../../api/routes'
 
 export default {
-  props: ['id'],
+  props: ['editItem'],
   data () {
     return {
+      SaveButton: this.editItem ? 'Update' : 'Save',
       form: {
-        name: null,
-        type: 0,
-        code: null,
-        parent_id: null
+        plan_benefits: '',
+        plan_title: '',
+        plan_duration: '',
+        plan_price: ''
       },
       errors: [],
       valid: null,
@@ -136,23 +159,8 @@ export default {
     }
   },
   created () {
-    this.parentListDropDown()
-    console.log('this.editItem', this.editItem)
-    if (this.id) {
-      this.form = this.id
-      this.form.type = this.type === 'page' ? 1 : 2
-    }
-  },
-  // mounted () {
-  //   this.parentListDropDown()
-  // },
-  computed: {
-    typeList: function () {
-      const list = [
-        { value: 1, text: 'page' },
-        { value: 2, text: 'Feature' }
-      ]
-      return list
+    if (this.editItem) {
+      this.form = this.editItem
     }
   },
   methods: {
@@ -160,36 +168,30 @@ export default {
       this.loading = true
       let result = ''
       if (this.form.id) {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_permission_data', this.form)
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_subscription_plan_data', this.form)
       } else {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_permission_data', this.form)
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_subscription_plan_data', this.form)
       }
       if (result.success) {
         this.$emit('loadList', true)
         this.$toast.success({
           title: 'Success',
-          message: 'Data Created successfully',
-          color: '#A52A2A'
+          message: result.message
         })
         this.$bvModal.hide('modal-1')
         this.loading = false
       } else {
         this.$refs.form.setErrors(result.errors)
       }
-    },
-    parentListDropDown () {
-      RestApi.getData(baseURL, 'api/v1/admin/ajax/parent_List', null).then(response => {
-        if (response.success) {
-          var data = response.data
-          this.parentList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
-            .map((obj, index) => {
-              return { value: obj.value, text: obj.text }
-            })
-        } else {
-          this.parentList = []
-        }
-      })
     }
   }
 }
 </script>
+<style>
+ .formBoder {
+    border: 1px solid;
+    margin: 5px;
+    padding: 35px;
+    font-size: 13px
+ }
+</style>

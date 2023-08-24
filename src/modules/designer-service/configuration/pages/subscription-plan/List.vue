@@ -9,45 +9,44 @@
               <b-row style="font-size: 13px;">
                 <b-col sm="12" md="3">
                   <b-form-group
-                      id="name"
-                      label="Name"
-                      label-for="name"
+                      id="plan_title"
+                      label="Plan Title"
+                      label-for="Plan Title"
                   >
                       <b-form-input
-                      id="name"
-                      v-model="search.name"
+                      id="plan_title"
+                      v-model="search.plan_title"
                       type="text"
-                      placeholder="Enter Name"
+                      placeholder="Enter Plan Title"
                       required
                       ></b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col sm="12" md="3">
                   <b-form-group
-                      id="code"
-                      label="Code"
-                      label-for="Code"
+                      id="plan_duration"
+                      label="Plan Duration"
+                      label-for="Plan Duration"
                   >
                       <b-form-input
-                      id="code"
-                      v-model="search.code"
+                      id="plan_duration"
+                      v-model="search.plan_duration"
                       type="text"
-                      placeholder="Enter Code"
+                      placeholder="Enter Plan Duration Month"
                       required
                       ></b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col sm="12" md="3">
                   <b-form-group
-                      id="type"
-                      label="type"
-                      label-for="Type"
+                      id="plan_price"
+                      label="Plan Price"
+                      label-for="Plan Price"
                   >
                       <b-form-input
-                      id="type"
-                      v-model="search.type"
-                      type="text"
-                      placeholder="Enter Type"
+                      id="plan_price"
+                      v-model="search.plan_price"
+                      placeholder="Enter Plan Price"
                       required
                       ></b-form-input>
                   </b-form-group>
@@ -81,8 +80,8 @@
                     <th scope="col" class="text-center">SL</th>
                     <th scope="col" class="text-center">Plan Title</th>
                     <th scope="col" class="text-center">Plan Duration</th>
-                    <th scope="col" class="text-center">Plan Price</th>
                     <th scope="col" class="text-center">Plan Benefit</th>
+                    <th scope="col" class="text-center">Plan Price</th>
                     <th scope="col" class="text-center">Active</th>
                     <th scope="col" class="text-center">Action</th>
                   </tr>
@@ -90,29 +89,16 @@
                 <tbody v-for="(item, index) in listData" :key="index">
                   <tr style="font-size: 12px;">
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                    <td class="text-center">{{ item.name }}</td>
-                    <td class="text-center">{{ item.code }}</td>
-                    <td class="text-center">{{ item.type }}</td>
-                    <td class="text-center">{{ item.type }}</td>
+                    <td class="text-center">{{ item.plan_title }}</td>
+                    <td class="text-center">{{ item.plan_duration }} <span>Month</span></td>
+                    <td class="text-center">{{ item.plan_benefits }}</td>
+                    <td class="text-center">{{ item.plan_price }}</td>
                     <td class="text-center">
                       <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
-                        <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
-                        <span class="badge badge-pill badge-danger" v-else>InActive</span> -->
                       </b-form-checkbox>
-                      <!-- <template v-if="item.active === 0">
-                        <span class="badge badge-pill badge-info">Active</span>
-                      </template>
-                      <template v-if="item.active === 1">
-                        <span class="badge badge-pill badge-danger">InActive</span>
-                      </template> -->
                     </td>
                     <td class="text-center">
                       <a href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
-                      <!-- <router-link class="action-btn edit"  v-b-modal.modal-1 :title="edit" :to="{ params: { id: info.id }}" size="sm">
-                       <i class="ri-pencil-fill"></i>
-                      </router-link> -->
-                      <!-- <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                      <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a> -->
                     </td>
                   </tr>
                 </tbody>
@@ -125,8 +111,8 @@
     </div>
     </b-card-text>
   </b-card>
-    <b-modal id="modal-1" ref="editModal" size="lg" title="Permission Entry" centered :hide-footer="true">
-      <Form @loadList="loadData" :id="editItem"/>
+    <b-modal id="modal-1" ref="editModal" size="lg" title="Subscription Plan" centered :hide-footer="true">
+      <Form @loadList="loadData" :editItem="editItem"/>
     </b-modal>
     <!-- pagination -->
     <div class="pagination-wrapper mt-4">
@@ -158,9 +144,10 @@ export default {
       currentPage: 1,
       // form data
       search: {
-        name: '',
-        code: '',
-        type: ''
+        plan_title: '',
+        plan_duration: '',
+        plan_price: '',
+        plan_benefits: ''
       },
       value: '',
       listData: [],
@@ -186,7 +173,7 @@ export default {
     async loadData () {
       this.loading = true
       const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
-      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_permission_list', params)
+      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_subscription_plan_list', params)
       if (result.success) {
         this.listData = result.data.data
         this.paginationData(result.data)
@@ -195,7 +182,7 @@ export default {
     },
     async toggleActiveStatus (item) {
       this.loading = true
-      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_permission_active_status', item)
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_subcription_plan_active_status', item)
       if (result.success) {
         this.$toast.success({ title: 'Success', message: result.message })
         this.loadData()

@@ -39,7 +39,7 @@
             <template v-slot:label>
               Plan Duration <span>*</span>
             </template>
-            <b-input-group>
+            <b-input-group append="Month">
               <b-form-input
                 id="plan_duration"
                 v-model="form.plan_duration"
@@ -47,9 +47,6 @@
                 :state="errors[0] ? false : (valid ? true : null)"
                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
               ></b-form-input>
-              <!-- <b-input-group-append> -->
-                <button>Month</button>
-              <!-- </b-input-group-append> -->
             </b-input-group>
               <!-- <span>Month</span> -->
               <div class="invalid-feedback">

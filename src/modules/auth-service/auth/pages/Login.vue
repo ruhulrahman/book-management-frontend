@@ -104,10 +104,6 @@ export default {
         this.$store.dispatch('Auth/setAccessToken', result.access_token)
         this.$router.push('/designer-service/configuration/dashboard')
       } else {
-        this.$toast.error({
-          title: 'Error',
-          message: 'Login failed'
-        })
         this.errorAlert = true
       }
     }

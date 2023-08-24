@@ -48,9 +48,14 @@ const errorHandler = (error) => {
     })
   } else {
     window.vm.$toast.error({
-      title: 'Error',
-      message: 'Operation failed due to an unknown error.'
+      title: 'Validation Error',
+      message: error.response.data.message
     })
+    // console.log('error.response', error.response.data.message)
+    // window.vm.$toast.error({
+    //   title: 'Error',
+    //   message: 'Operation failed due to an unknown error.'
+    // })
   }
   return error
 }
@@ -73,7 +78,8 @@ export default {
       params: params,
       headers: {
         Authorization: `Bearer ${accessToken}`,
-        Accept: 'application/json'
+        Accept: 'application/json',
+        accessMenuName: window.location.href
       }
       // headers: {
       //   authorization: accessToken ? `Bearer ${accessToken}` : '',
@@ -81,7 +87,12 @@ export default {
       //   'access-menu-name': window.location.href
       // }
     }).then(req => {
-      return req.data
+      console.log('req', req)
+      if (req.status === 200 || req.status === 201) {
+        return req.data
+      } else {
+        return req.response.data
+      }
     })
   },
   getData (baseUrl, uri, params = {}) {

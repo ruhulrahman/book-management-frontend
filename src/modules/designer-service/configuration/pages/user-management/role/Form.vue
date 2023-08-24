@@ -5,7 +5,7 @@
       <hr class="text-light">
       <b-row>
         <b-col lg="6" md="6" sm="6" xs="12">
-          <ValidationProvider name="Type" vid="type" rules="required|min_value:1">
+          <ValidationProvider name="Type" vid="type" rules="required">
             <b-form-group
                 label-for="type"
                 slot-scope="{ valid, errors }"
@@ -21,7 +21,7 @@
                 :state="errors[0] ? false : (valid ? true : null)"
             >
                 <template v-slot:first>
-                <b-form-select-option :value=0>Select</b-form-select-option>
+                <b-form-select-option :value=null>Select</b-form-select-option>
                 </template>
             </b-form-select>
             <div class="invalid-feedback">
@@ -100,7 +100,7 @@ export default {
       SaveButton: this.editItem ? 'Update' : 'Save',
       form: {
         name: null,
-        type: 0,
+        type: null,
         code: null
       },
       errors: [],
@@ -112,17 +112,12 @@ export default {
   created () {
     if (this.editItem) {
       this.form = this.editItem
-      // this.form.type = this.type === 'user' ? 1 : 2
-      // console.log('this.form', this.form)
-      // if (this.form.type === 'users') {
-      //   return 'User'
-      // }
     }
   },
   computed: {
     typeList: function () {
       const list = [
-        { value: 1, text: 'User' }
+        { value: 'Users', text: 'Users' }
       ]
       return list
     }

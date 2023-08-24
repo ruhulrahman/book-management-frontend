@@ -124,7 +124,7 @@
     </b-card-text>
   </b-card>
     <b-modal id="modal-1" ref="editModal" size="lg" title="Permission Entry" centered :hide-footer="true">
-      <Form @loadList="loadData" :id="editItem"/>
+      <Form @loadList="loadData" :editItem="editItem"/>
     </b-modal>
     <!-- pagination -->
     <div class="pagination-wrapper mt-4">

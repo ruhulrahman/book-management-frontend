@@ -28,7 +28,7 @@
           </ValidationProvider>
         </b-col>
         <b-col lg="6" md="6" sm="6" xs="12">
-          <ValidationProvider name="Type" vid="type" rules="required|min_value:1">
+          <ValidationProvider name="Type" vid="type" rules="required">
             <b-form-group
                 label-for="type"
                 slot-scope="{ valid, errors }"
@@ -44,7 +44,7 @@
                 :state="errors[0] ? false : (valid ? true : null)"
             >
                 <template v-slot:first>
-                <b-form-select-option :value=0>Select</b-form-select-option>
+                <b-form-select-option :value=null>Select</b-form-select-option>
                 </template>
             </b-form-select>
             <div class="invalid-feedback">
@@ -120,12 +120,12 @@ import RestApi, { baseURL } from '@/config'
 // import { permissionStore } from '../../../api/routes'
 
 export default {
-  props: ['id'],
+  props: ['editItem'],
   data () {
     return {
       form: {
         name: null,
-        type: 0,
+        type: null,
         code: null,
         parent_id: null
       },
@@ -137,22 +137,15 @@ export default {
   },
   created () {
     this.parentListDropDown()
-    if (this.id) {
-      this.form = this.id
-      // this.form.type = Object.freeze({ Page: 1, Feature: 2 })
-      // this.form.type = this.type === 'page' ? 1 : 2
-      // this.form = Object.assign({}, this.form, this.form.type)
-      // this.form.type = this.type === 'page' ? 1 : 2
+    if (this.editItem) {
+      this.form = this.editItem
     }
   },
-  // mounted () {
-  //   this.parentListDropDown()
-  // },
   computed: {
     typeList: function () {
       const list = [
-        { value: 1, text: 'Page' },
-        { value: 2, text: 'Feature' }
+        { value: 'Page', text: 'Page' },
+        { value: 'Feature', text: 'Feature' }
       ]
       return list
     }

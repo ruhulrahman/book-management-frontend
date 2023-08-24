@@ -132,7 +132,6 @@
 <script>
 import Form from './Form.vue'
 import RestApi, { baseURL } from '@/config'
-// import { permissionList } from '../../../api/routes'
 export default {
   components: {
     Form
@@ -189,8 +188,7 @@ export default {
       if (result.success) {
         this.$toast.success({
           title: 'Success',
-          message: 'Status Change successfully',
-          color: '#A52A2A'
+          message: result.message
         })
         this.loadData()
       }

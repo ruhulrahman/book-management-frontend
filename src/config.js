@@ -87,7 +87,7 @@ export default {
       //   'access-menu-name': window.location.href
       // }
     }).then(req => {
-      console.log('req', req)
+      // console.log('req', req)
       if (req.status === 200 || req.status === 201) {
         return req.data
       } else {

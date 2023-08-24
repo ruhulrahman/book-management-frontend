@@ -79,8 +79,8 @@
                 <thead>
                   <tr style="font-size: 13px;">
                     <th scope="col" class="text-center">SL</th>
-                    <th scope="col" class="text-center">Code</th>
                     <th scope="col" class="text-center">Name</th>
+                    <th scope="col" class="text-center">Code</th>
                     <th scope="col" class="text-center">Type</th>
                     <th scope="col" class="text-center">Active</th>
                     <th scope="col" class="text-center">Action</th>
@@ -89,13 +89,13 @@
                 <tbody v-for="(item, index) in listData" :key="index">
                   <tr style="font-size: 12px;">
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                    <td class="text-center">{{ item.code }}</td>
                     <td class="text-center">{{ item.name }}</td>
+                    <td class="text-center">{{ item.code }}</td>
                     <td class="text-center">{{ item.type }}</td>
                     <td class="text-center">
                       <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
-                        <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
-                        <span class="badge badge-pill badge-danger" v-else>InActive</span>
+                        <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
+                        <span class="badge badge-pill badge-danger" v-else>InActive</span> -->
                       </b-form-checkbox>
                       <!-- <template v-if="item.active === 0">
                         <span class="badge badge-pill badge-info">Active</span>

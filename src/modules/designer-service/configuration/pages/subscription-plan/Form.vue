@@ -4,11 +4,11 @@
     <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
       <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
         <b-row>
-        <b-col lg="8" md="8" sm="8" xs="12" offset="2">
+        <b-col lg="12" md="12" sm="12" xs="12">
           <ValidationProvider name="Plan Title" vid="plan_title" rules="required" v-slot="{ errors }">
             <b-form-group
               class="row"
-              label-cols-sm="3"
+              label-cols-sm="12"
               id="plan_title"
               label-for="Plan Title"
             >
@@ -29,11 +29,11 @@
         </b-col>
         </b-row>
         <b-row>
-        <b-col lg="8" md="8" sm="8" xs="12" offset="2">
+        <b-col lg="6" md="6" sm="3" xs="12">
           <ValidationProvider name="Plan Duration" vid="plan_duration" rules="required" v-slot="{ errors }">
             <b-form-group
               class="row"
-              label-cols-sm="3"
+              label-cols-sm="12"
               label-for="plan_duration"
             >
             <template v-slot:label>
@@ -54,18 +54,17 @@
             </b-form-group>
           </ValidationProvider>
         </b-col>
-       </b-row>
-        <b-row>
-          <b-col lg="8" md="8" sm="8" xs="12" offset="2">
+          <b-col lg="6" md="6" sm="6" xs="12">
           <ValidationProvider name="Plan Price" vid="plan_price" rules="required" v-slot="{ errors }">
-            <b-form-group
+             <b-form-group
               class="row"
-              label-cols-sm="3"
+              label-cols-sm="12"
               label-for="plan_price"
             >
             <template v-slot:label>
               Plan Price <span>*</span>
             </template>
+            <b-input-group prepend="BDT">
               <b-form-input
                 id="plan_price"
                 v-model="form.plan_price"
@@ -73,6 +72,7 @@
                 :state="errors[0] ? false : (valid ? true : null)"
                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
               ></b-form-input>
+             </b-input-group>
               <div class="invalid-feedback">
                 {{ errors[0] }}
               </div>
@@ -80,7 +80,7 @@
           </ValidationProvider>
           </b-col>
        </b-row>
-       <b-row>
+       <!-- <b-row>
           <b-col lg="8" md="8" sm="8" xs="12" offset="2">
           <ValidationProvider name="Plan Benefit" vid="plan_benefits" rules="required" v-slot="{ errors }">
             <b-form-group
@@ -103,10 +103,10 @@
             </b-form-group>
           </ValidationProvider>
           </b-col>
-       </b-row>
-        <!-- <b-row>
-          <b-col lg="8" md="8" sm="8" xs="12" offset="2">
-            <ValidationProvider name="Text bn" vid="plan_benefits" rules="required">
+       </b-row> -->
+        <b-row>
+          <b-col lg="12" md="12" sm="12" xs="12">
+            <ValidationProvider name="Plan Benefit" vid="plan_benefits" rules="required">
               <b-form-group
                 class="row"
                 label-cols-sm="12"
@@ -124,7 +124,7 @@
           </b-form-group>
           </ValidationProvider>
           </b-col>
-       </b-row> -->
+       </b-row>
       <div class="row mt-3">
         <div class="col-sm-3"></div>
         <div class="col text-right">

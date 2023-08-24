@@ -111,7 +111,7 @@
     </div>
     </b-card-text>
   </b-card>
-    <b-modal id="modal-1" ref="editModal" size="lg" title="Subscription Plan" centered :hide-footer="true">
+    <b-modal id="modal-1" ref="editModal" size="lg" title="Subscription Plan" :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
     </b-modal>
     <!-- pagination -->

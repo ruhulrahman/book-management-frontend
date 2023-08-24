@@ -1,5 +1,5 @@
 <template>
-    <footer class="mt-5 footerFixed">
+    <footer class="mt-5">
       <div class="footer px-3">
         <p>
           Copyright ©2023 All rights reserved by Revinr IT

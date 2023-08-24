@@ -39,15 +39,19 @@
             <template v-slot:label>
               Plan Duration <span>*</span>
             </template>
+            <b-input-group>
               <b-form-input
                 id="plan_duration"
                 v-model="form.plan_duration"
                 placeholder="Enter Plan Duration"
                 :state="errors[0] ? false : (valid ? true : null)"
-                style="display: inline-block; width:70%"
                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-              ></b-form-input> &nbsp;
-              <span>Month</span>
+              ></b-form-input>
+              <!-- <b-input-group-append> -->
+                <button>Month</button>
+              <!-- </b-input-group-append> -->
+            </b-input-group>
+              <!-- <span>Month</span> -->
               <div class="invalid-feedback">
                 {{ errors[0] }}
               </div>
@@ -193,5 +197,8 @@ export default {
     margin: 5px;
     padding: 35px;
     font-size: 13px
+ }
+ .input-group-text {
+   height: 30.5px!important;
  }
 </style>

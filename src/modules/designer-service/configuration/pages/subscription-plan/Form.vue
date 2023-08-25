@@ -49,7 +49,7 @@
               ></b-form-input>
             </b-input-group>
               <!-- <span>Month</span> -->
-              <div class="invalid-feedback">
+              <div class="d-block invalid-feedback">
                 {{ errors[0] }}
               </div>
             </b-form-group>
@@ -74,7 +74,7 @@
                 oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
               ></b-form-input>
              </b-input-group>
-              <div class="invalid-feedback">
+              <div class="d-block invalid-feedback">
                 {{ errors[0] }}
               </div>
             </b-form-group>

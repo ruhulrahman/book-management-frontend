@@ -69,6 +69,7 @@
                 type="text"
                 placeholder="Enter Code"
                 :state="errors[0] ? false : (valid ? true : null)"
+                oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
               ></b-form-input>
               <div class="invalid-feedback">
                 {{ errors[0] }}

@@ -98,7 +98,7 @@ export default {
     async resetPassword () {
       this.loading = true
       const result = await RestApi.postData(baseURL, changePassword, this.form)
-      // this.loading = false
+      this.loading = false
       if (result.success) {
         this.$toast.success({
           title: 'Success',
@@ -106,7 +106,7 @@ export default {
           color: '#D6E09B'
         })
         this.$router.push('/auth-service/auth/login')
-        this.loading = false
+        // this.loading = false
       } else {
         this.$refs.form.setErrors(result.errors)
         this.$toast.error({

@@ -94,8 +94,8 @@
                     <td class="text-center">{{ item.code }}</td>
                     <td class="text-center">
                       <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
-                        <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
-                        <span class="badge badge-pill badge-danger" v-else>InActive</span>
+                        <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
+                        <span class="badge badge-pill badge-danger" v-else>InActive</span> -->
                       </b-form-checkbox>
                     </td>
                     <td class="text-center">

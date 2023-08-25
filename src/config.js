@@ -36,7 +36,7 @@ const errorHandler = (error) => {
       title: 'Error',
       message: 'Unauthorized access.'
     })
-    window.vm.$router.push('/auth/login')
+    window.vm.$router.push('/auth-service/auth/login')
   } else if (error.response.status === 500) {
     Store.commit('mutateCommonProperties', {
       loading: false,

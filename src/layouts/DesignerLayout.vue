@@ -15,7 +15,7 @@
 <script>
 import Sidebar from '../components/Sidebar.vue'
 import Header from '../components/Header.vue'
-import Footer from '../components/Footer.vue'
+// import Footer from '../components/Footer.vue'
 import { EventBus } from '@/EventBusLayout'
 export default {
   name: 'MainLayout',
@@ -29,8 +29,8 @@ export default {
   },
   components: {
     Sidebar,
-    Header,
-    Footer
+    Header
+    // Footer
   },
   methods: {
     checkSidebarToggleValue (param) {

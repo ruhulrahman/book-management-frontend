@@ -61,7 +61,8 @@ export default {
         email: ''
       },
       loading: false,
-      errors: []
+      errors: [],
+      valid: null
     }
   },
   methods: {

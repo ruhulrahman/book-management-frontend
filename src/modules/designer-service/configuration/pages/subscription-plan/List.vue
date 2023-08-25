@@ -91,7 +91,7 @@
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                     <td class="text-center">{{ item.plan_title }}</td>
                     <td class="text-center">{{ item.plan_duration }} <span>Month</span></td>
-                    <td class="text-center">{{ item.plan_benefits }}</td>
+                    <td class="text-center"><span v-html="item.plan_benefits"></span></td>
                     <td class="text-center">{{ item.plan_price }}</td>
                     <td class="text-center">
                       <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>

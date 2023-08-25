@@ -76,6 +76,12 @@ const childRoutes = (prop) => [
     name: prop + 'faq',
     meta: { auth: true, name: 'Editable' },
     component: () => import('../pages/faq/List.vue')
+  },
+  {
+    path: 'page',
+    name: prop + 'page',
+    meta: { auth: true, name: 'Editable' },
+    component: () => import('../pages/page-sector/List.vue')
   }
 ]
 const routes = [

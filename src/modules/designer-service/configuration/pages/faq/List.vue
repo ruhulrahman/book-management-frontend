@@ -10,7 +10,7 @@
                 <b-col sm="12" md="3">
                   <b-form-group
                     id="question"
-                    label="question"
+                    label="Question"
                     label-for="Question"
                   >
                     <b-form-input

@@ -75,7 +75,7 @@
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                     <td class="text-center">{{ item.page_name }}</td>
                     <td class="text-center">{{ item.page_slug }}</td>
-                    <td class="text-center"><span v-html="item.description"></span></td>
+                    <td class="fontStyle"><span v-html="item.description"></span></td>
                     <td class="text-center">
                       <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
                       </b-form-checkbox>
@@ -173,3 +173,8 @@ export default {
   }
 }
 </script>
+<style scoped>
+ .fontStyle {
+  text-align: justify
+ }
+</style>

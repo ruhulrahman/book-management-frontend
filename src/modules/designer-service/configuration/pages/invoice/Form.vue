@@ -1,0 +1,411 @@
+<template>
+  <b-overlay :show="loading">
+    <div class="formBoder">
+    <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
+      <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
+        <b-row>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="Customer" vid="customer_id" rules="required|min_value:1">
+              <b-form-group
+                label-for="customer_id"
+                slot-scope="{ valid, errors }"
+              >
+              <template v-slot:label>
+                Customer
+              </template>
+              <b-form-select
+                plain
+                v-model="form.customer_id"
+                :options="customerList"
+                id="customer_id"
+                :state="errors[0] ? false : (valid ? true : null)"
+              >
+              <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+              </template>
+              </b-form-select>
+              <div class="invalid-feedback">
+                {{ errors[0] }}
+              </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="Subscription Plan" vid="subcription_plan_id" rules="required|min_value:1">
+              <b-form-group
+                label-for="subcription_plan_id"
+                slot-scope="{ valid, errors }"
+              >
+              <template v-slot:label>
+                Subscription Plan
+              </template>
+              <b-form-select
+                plain
+                v-model="form.subcription_plan_id"
+                :options="subscriptionPlanList"
+                id="subcription_plan_id"
+                @input="getSubscriptionPlanWiseTotal(form.subcription_plan_id)"
+                :state="errors[0] ? false : (valid ? true : null)"
+              >
+              <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+              </template>
+              </b-form-select>
+              <div class="invalid-feedback">
+                {{ errors[0] }}
+              </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="Grand Total" vid="grand_total" rules="required" v-slot="{ errors }">
+              <b-form-group
+                id="grand_total"
+                label="Grand Total"
+                label-for="grand_total"
+              >
+              <template v-slot:label>
+                Grand Total
+              </template>
+                <b-form-input
+                  id="grand_total"
+                  v-model="form.grand_total"
+                  type="text"
+                  placeholder="Enter grand Total"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                  readOnly
+                ></b-form-input>
+                <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="VAT Amount" vid="vat_amount" rules="required" v-slot="{ errors }">
+              <b-form-group
+                id="vat_amount"
+                label="VAT Amount"
+                label-for="vat_amount"
+              >
+              <template v-slot:label>
+                VAT Amount
+              </template>
+                <b-form-input
+                  id="vat_amount"
+                  v-model="form.vat_amount"
+                  placeholder="Enter Vat Amount"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                  @input="getVatAmount(form.vat_amount)"
+                ></b-form-input>
+                <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="Discount" vid="discount" rules="required" v-slot="{ errors }">
+              <b-form-group
+                id="discount"
+                label="Discount"
+                label-for="discount"
+              >
+              <template v-slot:label>
+                Discount
+              </template>
+                <b-form-input
+                  id="discount"
+                  v-model="form.discount"
+                  placeholder="Enter discount"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                ></b-form-input>
+                <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="Payable Amount" vid="payable_amount" rules="required" v-slot="{ errors }">
+              <b-form-group
+                id="payable_amount"
+                label="Payable Amount"
+                label-for="payable_amount"
+              >
+              <template v-slot:label>
+                Payable Amount
+              </template>
+                <b-form-input
+                  id="payable_amount"
+                  v-model="form.payable_amount"
+                  placeholder="Enter payable amount"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                  readOnly
+                ></b-form-input>
+                <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="Payment Status" vid="payment_status_id" rules="required|min_value:1">
+              <b-form-group
+                label-for="payment_status_id"
+                slot-scope="{ valid, errors }"
+              >
+              <template v-slot:label>
+                Payment Status
+              </template>
+              <b-form-select
+                plain
+                v-model="form.payment_status_id"
+                :options="paymentStatusList"
+                id="payment_status_id"
+                :state="errors[0] ? false : (valid ? true : null)"
+              >
+              <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+              </template>
+              </b-form-select>
+              <div class="invalid-feedback">
+                {{ errors[0] }}
+              </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="Payment Media" vid="payment_media_id" rules="required|min_value:1">
+              <b-form-group
+                label-for="payment_media_id"
+                slot-scope="{ valid, errors }"
+              >
+              <template v-slot:label>
+                Payment Media
+              </template>
+              <b-form-select
+                plain
+                v-model="form.payment_media_id"
+                :options="paymentMediaList"
+                id="payment_media_id"
+                :state="errors[0] ? false : (valid ? true : null)"
+              >
+              <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+              </template>
+              </b-form-select>
+              <div class="invalid-feedback">
+                {{ errors[0] }}
+              </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+        </b-row>
+        <b-row>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="Payment Date" vid="payment_date" rules="required" v-slot="{ errors }">
+              <b-form-group
+                label-for="payment_date">
+                <template v-slot:label>
+                  Payment Date
+                </template>
+                <flat-pickr
+                  id="payment_date"
+                  v-model="form.payment_date"
+                  class="form-control"
+                  placeholder="select Date"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                />
+                <div class="d-block invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+          <b-col lg="6" md="6" sm="6" xs="12">
+            <ValidationProvider name="Transction" vid="transction_id" rules="required" v-slot="{ errors }">
+              <b-form-group
+                id="transction_id"
+                label="Transction Id"
+                label-for="transction_id"
+              >
+              <template v-slot:label>
+                Transction Id
+              </template>
+                <b-form-input
+                  id="transction_id"
+                  v-model="form.transction_id"
+                  placeholder="Enter Transction Id"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                ></b-form-input>
+                <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+        </b-row>
+      <div class="row mt-3">
+        <div class="col-sm-3"></div>
+        <div class="col text-right">
+            <b-button type="submit" variant="primary" class="mr-2">{{ SaveButton }}</b-button>
+            &nbsp;
+            <b-button variant="danger" class="mr-1" @click="$bvModal.hide('modal-1')">Cancel</b-button>
+        </div>
+      </div>
+     </b-form>
+    </ValidationObserver>
+    </div>
+  </b-overlay>
+</template>
+<script>
+import flatPickr from 'vue-flatpickr-component'
+import 'flatpickr/dist/flatpickr.css'
+import RestApi, { baseURL } from '@/config'
+
+export default {
+  props: ['editItem'],
+  components: {
+    flatPickr
+  },
+  data () {
+    return {
+      SaveButton: this.editItem ? 'Update' : 'Save',
+      form: {
+        customer_id: 0,
+        subcription_plan_id: 0,
+        grand_total: 0,
+        payment_date: '',
+        vat_amount: 0,
+        discount: 0,
+        payable_amount: 0,
+        payment_status_id: 0,
+        payment_media_id: 0,
+        transction_id: ''
+      },
+      errors: [],
+      valid: null,
+      loading: false,
+      customerList: [],
+      subscriptionPlanList: [],
+      paymentMediaList: []
+    }
+  },
+  created () {
+    if (this.editItem) {
+      this.form = this.editItem
+    }
+  },
+  mounted () {
+    this.getCustomerList()
+    this.getSubscriptionPlanList()
+    this.getPaymentMediaData()
+  },
+  computed: {
+    paymentStatusList: function () {
+      const list = [
+        { value: 1, text: 'Pending' },
+        { value: 2, text: 'Success' },
+        { value: 3, text: 'Failed' }
+      ]
+      return list
+    }
+  },
+  methods: {
+    async submitData () {
+      this.loading = true
+      let result = ''
+      if (this.form.id) {
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_invoice_data', this.form)
+      } else {
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_invoice_data', this.form)
+      }
+      if (result.success) {
+        this.$emit('loadList', true)
+        this.$toast.success({
+          title: 'Success',
+          message: result.message
+        })
+        this.$bvModal.hide('modal-1')
+        this.loading = false
+      } else {
+        this.$refs.form.setErrors(result.errors)
+      }
+    },
+    getCustomerList () {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_user_all_list', null).then(response => {
+        if (response.success) {
+          var data = response.data
+          this.customerList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
+            .map((obj, index) => {
+              return { value: obj.value, text: obj.text + '-' + obj.phone }
+            })
+        } else {
+          this.customerList = []
+        }
+      })
+    },
+    getPaymentMediaData () {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_payment_media_all_list', null).then(response => {
+        if (response.success) {
+          var data = response.data
+          this.paymentMediaList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
+            .map((obj, index) => {
+              return { value: obj.value, text: obj.text }
+            })
+        } else {
+          this.paymentMediaList = []
+        }
+      })
+    },
+    getSubscriptionPlanList () {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_subscription_plan_all_list', null).then(response => {
+        if (response.success) {
+          var data = response.data
+          this.subscriptionPlanList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
+            .map((obj, index) => {
+              return { value: obj.value, text: obj.text }
+            })
+        } else {
+          this.subscriptionPlanList = []
+        }
+      })
+    },
+    getSubscriptionPlanWiseTotal (planId) {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_subscription_plan_all_list', null).then(response => {
+        if (response.success) {
+          var planData = response.data.find(item => item.value === planId)
+          this.form.grand_total = planData.plan_price
+        } else {
+          this.planData = []
+        }
+      })
+    },
+    getVatAmount (vatAmount) {
+      this.form.payable_amount = this.vat_amount
+    }
+  }
+}
+</script>
+<style>
+ .formBoder {
+    border: 1px solid;
+    margin: 5px;
+    padding: 35px;
+    font-size: 13px
+ }
+ .input-group-text {
+   height: 30.5px!important;
+ }
+</style>

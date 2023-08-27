@@ -1,0 +1,316 @@
+<template>
+  <div class="section-wrapper">
+    <div class="breadcrumb-wrapper">
+      <b-breadcrumb class="custom-bread"></b-breadcrumb>
+    </div>
+      <div class="form-wrapper">
+      <b-card title="Invoice Search">
+          <b-card-text>
+              <b-row style="font-size: 13px;">
+                 <b-col lg="3" md="3" sm="3" xs="6">
+                   <b-form-group
+                    label-for="payment_date">
+                    <template v-slot:label>
+                      Payment Date
+                     </template>
+                    <flat-pickr
+                    id="payment_date"
+                    v-model="search.payment_date"
+                    class="form-control"
+                    placeholder="select Date"
+                    />
+                </b-form-group>
+              </b-col>
+              <b-col lg="3" md="3" sm="3" xs="6">
+                <b-form-group
+                 label-for="subcription_plan_id"
+                >
+                <template v-slot:label>
+                 Subscription Plan
+                </template>
+                <b-form-select
+                    plain
+                    v-model="search.subcription_plan_id"
+                    :options="subscriptionPlanList"
+                    id="subcription_plan_id"
+                   >
+                  <template v-slot:first>
+                   <b-form-select-option :value=0>Select</b-form-select-option>
+                 </template>
+                </b-form-select>
+              </b-form-group>
+              </b-col>
+              <b-col lg="3" md="3" sm="3" xs="6">
+                <b-form-group
+                 label-for="payment_media_id"
+                >
+                <template v-slot:label>
+                 Payment Media
+                </template>
+                <b-form-select
+                    plain
+                    v-model="search.payment_media_id"
+                    :options="paymentMediaList"
+                    id="payment_media_id"
+                   >
+                  <template v-slot:first>
+                   <b-form-select-option :value=0>Select</b-form-select-option>
+                 </template>
+                </b-form-select>
+              </b-form-group>
+              </b-col>
+              <b-col lg="3" md="3" sm="3" xs="6">
+                <b-form-group
+                 label-for="payment_status_id"
+                >
+                <template v-slot:label>
+                 Payment Status
+                </template>
+                <b-form-select
+                    plain
+                    v-model="search.payment_status_id"
+                    :options="paymentStatusList"
+                    id="payment_status_id"
+                   >
+                  <template v-slot:first>
+                   <b-form-select-option :value=0>Select</b-form-select-option>
+                 </template>
+                </b-form-select>
+              </b-form-group>
+              </b-col>
+             <b-col lg="3" md="3" sm="3" xs="6">
+              <b-form-group
+                id="transction_id"
+                label="Transction Id"
+                label-for="transction_id"
+              >
+              <template v-slot:label>
+                Transction Id
+              </template>
+                <b-form-input
+                  id="transction_id"
+                  v-model="search.transction_id"
+                  placeholder="Enter Transction Id"
+                ></b-form-input>
+              </b-form-group>
+              </b-col>
+              <b-col sm="12" md="3">
+                  <br>
+                  <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
+                </b-col>
+              </b-row>
+          </b-card-text>
+      </b-card>
+  </div>
+  <b-card class="mt-3" title="Invoice List">
+    <b-card-text>
+        <b-row class="table-filter">
+          <b-col>
+            <span class="d-flex justify-content-end">
+              <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
+            </span>
+          </b-col>
+        </b-row>
+      <div class="table-wrapper">
+      <b-row>
+      <b-col>
+        <b-overlay :show="loading">
+          <b-card>
+            <div class="table-wrapper table-responsive">
+              <table class="table table-striped table-hover table-bordered">
+                <thead>
+                  <tr style="font-size: 12px;">
+                    <th scope="col" class="text-center">SL</th>
+                    <th scope="col" class="text-center">Payment Date</th>
+                    <th scope="col" class="text-center">Subscription Plan</th>
+                    <th scope="col" class="text-center">Grant Total</th>
+                    <th scope="col" class="text-center">VAT Amount</th>
+                    <th scope="col" class="text-center">Discount</th>
+                    <th scope="col" class="text-center">Payable Amount</th>
+                    <th scope="col" class="text-center">Payment Status</th>
+                    <th scope="col" class="text-center">Payment Media</th>
+                    <th scope="col" class="text-center">Transction ID</th>
+                    <th scope="col" class="text-center">Active</th>
+                    <th scope="col" class="text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody v-for="(item, index) in listData" :key="index">
+                  <tr style="font-size: 11px;">
+                    <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
+                    <td class="text-center">{{ item.payment_date }}</td>
+                    <td class="text-center">{{ getSubscriptionPlanNameList(item.subcription_plan_id) }}</td>
+                    <td class="text-center">{{ item.grand_total }}</td>
+                    <td class="text-center">{{ item.vat_amount }}</td>
+                    <td class="text-center">{{ item.discount }}</td>
+                    <td class="text-center">{{ item.payable_amount }}</td>
+                    <td class="text-center">{{ getPaymentStatusNameList(item.payment_status_id) }}</td>
+                    <td class="text-center">{{ getPaymentMediaNameList(item.payment_media_id) }}</td>
+                    <td class="text-center">{{ item.transction_id }}</td>
+                    <td class="text-center">
+                      <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
+                      </b-form-checkbox>
+                    </td>
+                    <td class="text-center">
+                      <a href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </b-card>
+        </b-overlay>
+      </b-col>
+    </b-row>
+    </div>
+    </b-card-text>
+  </b-card>
+    <b-modal id="modal-1" ref="editModal" size="lg" title="Invoice" centered :hide-footer="true">
+      <Form @loadList="loadData" :editItem="editItem"/>
+    </b-modal>
+    <!-- pagination -->
+    <div class="pagination-wrapper mt-4">
+      <span>Showing {{ pagination.slOffset }} from {{ pagination.totalRows }} entries</span>
+      <b-pagination
+        size="sm"
+        v-model="pagination.currentPage"
+        :per-page="pagination.perPage"
+        :total-rows="pagination.totalRows"
+        @input="searchData"
+        />
+    </div>
+  </div>
+</template>
+
+<script>
+import flatPickr from 'vue-flatpickr-component'
+import 'flatpickr/dist/flatpickr.css'
+import Form from './Form.vue'
+import RestApi, { baseURL } from '@/config'
+export default {
+  components: {
+    Form, flatPickr
+  },
+
+  data () {
+    return {
+      // pagination
+      rows: 100,
+      currentPage: 1,
+      // form data
+      search: {
+        payment_date: '',
+        subcription_plan_id: 0,
+        payment_media_id: 0,
+        payment_status_id: 0,
+        transction_id: ''
+      },
+      value: '',
+      listData: [],
+      loading: false,
+      editItem: '',
+      subscriptionPlanList: [],
+      paymentMediaList: []
+    }
+  },
+  created () {
+    this.loadData()
+  },
+  mounted () {
+    this.getSubscriptionPlanList()
+    this.getPaymentMediaData()
+  },
+  computed: {
+    paymentStatusList: function () {
+      const list = [
+        { value: 1, text: 'Pending' },
+        { value: 2, text: 'Success' },
+        { value: 3, text: 'Failed' }
+      ]
+      return list
+    }
+  },
+  methods: {
+    openAddNewModal () {
+      this.editItem = ''
+      this.$refs.editModal.show()
+    },
+    editData (item) {
+      this.editItem = item
+      this.$refs.editModal.show()
+    },
+    searchData () {
+      this.loadData()
+    },
+    async loadData () {
+      this.loading = true
+      const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
+      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_invoice_list', params)
+      if (result.success) {
+        this.listData = result.data.data
+        this.paginationData(result.data)
+      }
+      this.loading = false
+    },
+    async toggleActiveStatus (item) {
+      this.loading = true
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_invoice_active_data', item)
+      if (result.success) {
+        this.$toast.success({ title: 'Success', message: result.message })
+        this.loadData()
+      }
+      this.loading = false
+    },
+    getSubscriptionPlanList () {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_subscription_plan_all_list', null).then(response => {
+        if (response.success) {
+          var data = response.data
+          this.subscriptionPlanList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
+            .map((obj, index) => {
+              return { value: obj.value, text: obj.text }
+            })
+        } else {
+          this.subscriptionPlanList = []
+        }
+      })
+    },
+    getPaymentMediaData () {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_payment_media_all_list', null).then(response => {
+        if (response.success) {
+          var data = response.data
+          this.paymentMediaList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
+            .map((obj, index) => {
+              return { value: obj.value, text: obj.text }
+            })
+        } else {
+          this.paymentMediaList = []
+        }
+      })
+    },
+    getSubscriptionPlanNameList (Id) {
+      const obj = this.subscriptionPlanList.find(el => el.value === Id)
+      if (obj !== undefined) {
+        return obj.text
+      } else {
+        return ''
+      }
+    },
+    getPaymentMediaNameList (Id) {
+      const Obj = this.paymentMediaList.find(el => el.value === Id)
+      if (Obj !== undefined) {
+        return Obj.text
+      } else {
+        return ''
+      }
+    },
+    getPaymentStatusNameList (status) {
+      if (status === 1) {
+        return 'Pending'
+      } else if (status === 2) {
+        return 'Success'
+      } else if (status === 3) {
+        return 'Failed'
+      }
+    }
+  }
+}
+</script>

@@ -60,6 +60,29 @@
                   </b-row>
                   <b-row>
                   <b-col lg="6" md="6" sm="6" xs="12">
+                    <ValidationProvider name="Phone" vid="phone" rules="required|digits:11" v-slot="{ errors }">
+                      <b-form-group
+                        id="phone"
+                        label="Phone"
+                        label-for="Phone"
+                      >
+                      <template v-slot:label>
+                        Phone <span>*</span>
+                      </template>
+                        <b-form-input
+                          id="phone"
+                          v-model="form.phone"
+                          type="phone"
+                          placeholder="Enter Phone Number"
+                          :state="errors[0] ? false : (valid ? true : null)"
+                        ></b-form-input>
+                        <div class="invalid-feedback">
+                          {{ errors[0] }}
+                        </div>
+                      </b-form-group>
+                    </ValidationProvider>
+                  </b-col>
+                  <b-col lg="6" md="6" sm="6" xs="12">
                     <ValidationProvider name="Password" vid="password" rules="required" v-slot="{ errors }">
                       <b-form-group
                         id="password"
@@ -135,7 +158,8 @@ export default {
         name: '',
         email: '',
         password: '',
-        c_password: ''
+        c_password: '',
+        phone: ''
       },
       errors: [],
       valid: null

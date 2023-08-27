@@ -100,7 +100,7 @@
                   placeholder="Enter Vat Amount"
                   :state="errors[0] ? false : (valid ? true : null)"
                   oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                  @input="getVatAmount(form.vat_amount)"
+                  @input="getVatAmount()"
                 ></b-form-input>
                 <div class="invalid-feedback">
                   {{ errors[0] }}
@@ -126,6 +126,7 @@
                   placeholder="Enter discount"
                   :state="errors[0] ? false : (valid ? true : null)"
                   oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
+                  @input="getVatAmount()"
                 ></b-form-input>
                 <div class="invalid-feedback">
                   {{ errors[0] }}
@@ -392,8 +393,13 @@ export default {
         }
       })
     },
-    getVatAmount (vatAmount) {
-      this.form.payable_amount = this.vat_amount
+    getVatAmount () {
+      var grantTotal = parseInt(this.form.grand_total)
+      var vatAmount = parseInt(this.form.vat_amount)
+      var discount = parseInt(this.form.discount)
+      var totalPayableAmount = grantTotal + vatAmount
+      // console.log('amount', totalPayableAmount)
+      this.form.payable_amount = totalPayableAmount - discount
     }
   }
 }

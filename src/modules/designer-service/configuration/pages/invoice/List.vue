@@ -123,7 +123,7 @@
                     <th scope="col" class="text-center">SL</th>
                     <th scope="col" class="text-center">Payment Date</th>
                     <th scope="col" class="text-center">Subscription Plan</th>
-                    <th scope="col" class="text-center">Grant Total</th>
+                    <th scope="col" class="text-center">Grand Total</th>
                     <th scope="col" class="text-center">VAT Amount</th>
                     <th scope="col" class="text-center">Discount</th>
                     <th scope="col" class="text-center">Payable Amount</th>
@@ -139,10 +139,10 @@
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                     <td class="text-center">{{ item.payment_date }}</td>
                     <td class="text-center">{{ getSubscriptionPlanNameList(item.subcription_plan_id) }}</td>
-                    <td class="text-center">{{ item.grand_total }}</td>
-                    <td class="text-center">{{ item.vat_amount }}</td>
-                    <td class="text-center">{{ item.discount }}</td>
-                    <td class="text-center">{{ item.payable_amount }}</td>
+                    <td class="text-right">{{ item.grand_total }}</td>
+                    <td class="text-right">{{ item.vat_amount }}</td>
+                    <td class="text-right">{{ item.discount }}</td>
+                    <td class="text-right">{{ item.payable_amount }}</td>
                     <td class="text-center">{{ getPaymentStatusNameList(item.payment_status_id) }}</td>
                     <td class="text-center">{{ getPaymentMediaNameList(item.payment_media_id) }}</td>
                     <td class="text-center">{{ item.transction_id }}</td>

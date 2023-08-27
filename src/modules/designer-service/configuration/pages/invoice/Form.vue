@@ -13,17 +13,16 @@
               <template v-slot:label>
                 Customer
               </template>
-              <b-form-select
-                plain
-                v-model="form.customer_id"
-                :options="customerList"
-                id="customer_id"
-                :state="errors[0] ? false : (valid ? true : null)"
-              >
-              <template v-slot:first>
-                <b-form-select-option :value=0>Select</b-form-select-option>
-              </template>
-              </b-form-select>
+                <v-select
+                  id="customer_id"
+                  v-model="form.customer_id"
+                  :reduce="op => op.value"
+                  :options="customerList"
+                  label="text"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  placeholder="Select"
+                >
+                </v-select>
               <div class="invalid-feedback">
                 {{ errors[0] }}
               </div>
@@ -227,6 +226,7 @@
                   class="form-control"
                   placeholder="select Date"
                   :state="errors[0] ? false : (valid ? true : null)"
+                  :config="flatPickrConfig"
                 />
                 <div class="d-block invalid-feedback">
                   {{ errors[0] }}
@@ -273,18 +273,20 @@
 <script>
 import flatPickr from 'vue-flatpickr-component'
 import 'flatpickr/dist/flatpickr.css'
+import vSelect from 'vue-select'
+import 'vue-select/dist/vue-select.css'
 import RestApi, { baseURL } from '@/config'
 
 export default {
   props: ['editItem'],
   components: {
-    flatPickr
+    flatPickr, vSelect
   },
   data () {
     return {
       SaveButton: this.editItem ? 'Update' : 'Save',
       form: {
-        customer_id: 0,
+        customer_id: '',
         subcription_plan_id: 0,
         grand_total: 0,
         payment_date: '',
@@ -300,7 +302,13 @@ export default {
       loading: false,
       customerList: [],
       subscriptionPlanList: [],
-      paymentMediaList: []
+      paymentMediaList: [],
+      flatPickrConfig: {
+        maxDate: 'today',
+        // minDate: 'today',
+        // dateFormat: 'd.M.Y'
+        dateFormat: 'd-m-Y'
+      }
     }
   },
   created () {

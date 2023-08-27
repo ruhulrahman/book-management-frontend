@@ -4,7 +4,7 @@
     <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
       <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
         <b-row>
-          <b-col lg="12" md="12" sm="12" xs="12">
+          <b-col lg="8" md="8" sm="8" xs="12" offset="2">
             <ValidationProvider name="Name" vid="name" rules="required" v-slot="{ errors }">
               <b-form-group
                 class="row"

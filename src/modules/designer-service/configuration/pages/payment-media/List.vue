@@ -75,7 +75,7 @@
     </div>
     </b-card-text>
   </b-card>
-    <b-modal id="modal-1" ref="editModal" size="lg" title="Payment Media Form" centered :hide-footer="true">
+    <b-modal id="modal-1" ref="editModal" size="lg" title="Payment Media" centered :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
     </b-modal>
     <!-- pagination -->

@@ -165,12 +165,13 @@
                       <td class="text-right">{{ item.discount }}</td>
                       <td class="text-right">{{ item.payable_amount }}</td>
                       <td class="text-center">
-                        <template>
+                        <span  v-if="item.payment_status" v-html="item.payment_status.name" :class="`badge text-white badge-pill badge-${item.payment_status.color_name}`" ></span>
+                        <!-- <template>
                           <span class="badge badge-pill badge-info" v-if="item.payment_status_id === 1">Pending</span>
                           <span class="badge badge-pill badge-success" v-if="item.payment_status_id === 2">Success</span>
                           <span class="badge badge-pill badge-primary" v-if="item.payment_status_id === 3">Failed</span>
                           <span class="badge badge-pill badge-danger" v-if="item.payment_status_id === 4">Cancelled</span>
-                        </template>
+                        </template> -->
                       </td>
                       <td class="text-center">{{ getPaymentMediaNameList(item.payment_media_id) }}</td>
                       <td class="text-center">

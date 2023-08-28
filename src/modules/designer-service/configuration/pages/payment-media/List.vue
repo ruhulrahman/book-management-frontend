@@ -24,6 +24,7 @@
                 <b-col sm="12" md="4">
                   <br>
                   <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
+                  <b-button size="sm ml-1" variant="danger" @click="clearData"><i class="ri-close-line"></i> Clear</b-button>
                 </b-col>
               </b-row>
           </b-card-text>
@@ -129,6 +130,12 @@ export default {
       this.$refs.editModal.show()
     },
     searchData () {
+      this.loadData()
+    },
+    clearData () {
+      this.search = {
+        name: ''
+      }
       this.loadData()
     },
     async loadData () {

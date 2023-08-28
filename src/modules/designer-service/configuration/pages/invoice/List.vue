@@ -114,7 +114,7 @@
               <b-col sm="12" md="3">
                   <br>
                   <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
-                  <b-button size="sm ml-1" variant="danger" @click="clearData"><i class="ri-focus-3-line"></i> Clear</b-button>
+                  <b-button size="sm ml-1" variant="danger" @click="clearData"><i class="ri-close-line"></i> Clear</b-button>
                 </b-col>
               </b-row>
           </b-card-text>

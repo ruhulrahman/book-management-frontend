@@ -296,8 +296,8 @@ export default {
       }
       return initials
     },
-    getStatuseByGroupCode: function (groupCode) {
-      const statusGroups = this.dropdownList.statusGroups
+    getStatuseByGroupCode: function (statusGroupList, groupCode) {
+      const statusGroups = statusGroupList.length ? statusGroupList : this.dropdownList.statusGroups
       if (statusGroups) {
         const screeningGroups = statusGroups.find(
           (item) => item.code === groupCode
@@ -334,12 +334,12 @@ export default {
       }
       return statusObj
     },
-    map_treeselect: function (list, id = 'id', label = 'name') {
+    makeSelectList: function (list) {
       if (list && list.length) {
         return list.map((row) => {
           return {
-            id: row[id],
-            label: row[label]
+            value: row.id,
+            text: row.name
           }
         })
       } else return []

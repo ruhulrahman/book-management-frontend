@@ -94,6 +94,12 @@ const childRoutes = (prop) => [
     name: prop + 'payment_media',
     meta: { auth: true, name: 'Editable' },
     component: () => import('../pages/payment-media/List.vue')
+  },
+  {
+    path: 'vat-percent',
+    name: prop + 'vat_percent',
+    meta: { auth: true, name: 'Editable' },
+    component: () => import('../pages/vat-percent/List.vue')
   }
 ]
 const routes = [

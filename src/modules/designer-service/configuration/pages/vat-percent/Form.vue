@@ -14,6 +14,7 @@
               <template v-slot:label>
                 VAT Percent
               </template>
+              <b-input-group append="%">
                 <b-form-input
                   id="vat_percent"
                   v-model="form.vat_percent"
@@ -21,7 +22,8 @@
                   :state="errors[0] ? false : (valid ? true : null)"
                   oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
                 ></b-form-input>
-                <div class="invalid-feedback">
+              </b-input-group>
+                <div class="d-block invalid-feedback">
                   {{ errors[0] }}
                 </div>
               </b-form-group>
@@ -118,10 +120,11 @@ export default {
   },
   created () {
     if (this.editItem) {
-      this.form = JSON.parse(this.editItem)
-      console.log('this.form', this.form)
-      this.form.start_date = this.dDateReal(this.editItem.start_date)
-      this.form.end_date = this.dDateReal(this.editItem.end_date)
+      this.form = this.editItem
+      var startDate = JSON.stringify(this.editItem.start_date)
+      var endDate = JSON.stringify(this.editItem.end_date)
+      this.form.start_date = this.dDate(startDate)
+      this.form.end_date = this.dDate(endDate)
     }
   },
   methods: {

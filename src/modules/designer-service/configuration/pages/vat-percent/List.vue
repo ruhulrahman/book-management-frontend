@@ -176,7 +176,7 @@ export default {
       this.$refs.editModal.show()
     },
     editData (item) {
-      this.editItem = JSON.stringify(item)
+      this.editItem = item
       this.$refs.editModal.show()
     },
     searchData () {

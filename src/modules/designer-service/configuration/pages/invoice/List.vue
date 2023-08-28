@@ -114,25 +114,26 @@
               <b-col sm="12" md="3">
                   <br>
                   <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
+                  <b-button size="sm ml-1" variant="danger" @click="clearData"><i class="ri-focus-3-line"></i> Clear</b-button>
                 </b-col>
               </b-row>
           </b-card-text>
       </b-card>
   </div>
-  <b-card class="mt-3" title="Invoice List">
-    <b-card-text>
-        <b-row class="table-filter">
-          <b-col>
-            <span class="d-flex justify-content-end">
-              <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
-            </span>
-          </b-col>
-        </b-row>
-      <div class="table-wrapper">
+  <b-card class="mt-3">
+    <b-card-title>
+      <b-row>
+        <b-col>
+          <h4 class="card-title mb-0 pl-0">Invoice List</h4>
+        </b-col>
+        <b-col class="text-right">
+          <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
+        </b-col>
+      </b-row>
+    </b-card-title>
       <b-row>
       <b-col>
         <b-overlay :show="loading">
-          <b-card>
             <div class="table-wrapper table-responsive">
               <table class="table table-striped table-hover table-bordered">
                 <thead>
@@ -185,12 +186,9 @@
                  </template>
               </table>
             </div>
-          </b-card>
         </b-overlay>
       </b-col>
     </b-row>
-    </div>
-    </b-card-text>
   </b-card>
     <b-modal id="modal-1" ref="editModal" size="lg" title="Invoice" centered :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
@@ -240,7 +238,7 @@ export default {
       paymentMediaList: [],
       flatPickrConfig: {
         maxDate: 'today',
-        dateFormat: 'd-m-y'
+        dateFormat: 'd-m-Y'
       }
     }
   },
@@ -272,6 +270,16 @@ export default {
       this.$refs.editModal.show()
     },
     searchData () {
+      this.loadData()
+    },
+    clearData () {
+      this.search = {
+        payment_date: '',
+        subcription_plan_id: 0,
+        payment_media_id: 0,
+        payment_status_id: 0,
+        transction_id: ''
+      }
       this.loadData()
     },
     async loadData () {

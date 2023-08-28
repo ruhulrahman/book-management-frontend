@@ -137,7 +137,7 @@ export default {
         return false
       }
     },
-    dDateReal: function (value, format = 'D MMM YYYY') {
+    dDateReal: function (value, format = 'DD-MM-YYYY') {
       return moment(value).format(format)
     },
     dDate: function (value, format = 'D MMM YYYY') {

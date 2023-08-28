@@ -1,12 +1,12 @@
 import moment from 'moment'
 import Hashids from 'hashids'
 
-var base_url = process.env.VUE_APP_BASE_URL
+// var base_url = process.env.VUE_APP_BASE_URL
 
 export default {
   data () {
     return {
-      base_url: base_url,
+      // base_url: base_url,
       initialPagination: {
         //   page: 5,
         rowsPerPage: 20
@@ -98,26 +98,26 @@ export default {
     catch_alert: async function (err, callback = null) {
       this.alert(err.message, 'error', callback)
     },
-    cn: function (obj, input, if_false = '') {
+    cn: function (obj, input, IF_FALSE = '') {
       var elements = input.split('.')
       let i = 0
 
       for (i = 0; i < elements.length; i++) {
         if (!obj || !obj[elements[i]]) {
-          return if_false
+          return IF_FALSE
         }
 
         obj = obj[elements[i]]
       }
 
       if (obj) return obj
-      return if_false
+      return IF_FALSE
     },
-    limit_str: function (str, limit = 20, alt_str = '...') {
-      return str.length > limit
-        ? str.substring(0, limit - 3) + alt_str
-        : str
-    },
+    // limit_str: function (str, limit = 20, alt_str = '...') {
+    //   return str.length > limit
+    //     ? str.substring(0, limit - 3) + alt_str
+    //     : str
+    // },
     clone_object: function (value) {
       return Object.assign({}, value)
     },
@@ -221,9 +221,9 @@ export default {
     random_number: function (limit = 10) {
       return Math.floor(Math.random() * (limit + 1))
     },
-    remove_row: function (array_data, index) {
-      if (index > -1) array_data.splice(index, 1)
-    },
+    // remove_row: function (array_data, index) {
+    //   if (index > -1) array_data.splice(index, 1)
+    // },
     img_on_error: function (ev) {
       ev.target.src = 'https://  via.placeholder.com/150?text=No+Image'
     },
@@ -248,29 +248,29 @@ export default {
         inputImageRenderer
       }
     },
-    has_permission: function (permit_code) {
-      const permission_disable = this.$store.state.site.permission_disable
+    // has_permission: function (permit_code) {
+    //   const permission_disable = this.$store.state.site.permission_disable
 
-      if (permission_disable) {
-        return true
-      } else if (permit_code) {
-        if (permit_code === 'permitted') {
-          return true
-        } else {
-          const permissions = this.$store.state.site.user_permissions
+    //   if (permission_disable) {
+    //     return true
+    //   } else if (permit_code) {
+    //     if (permit_code === 'permitted') {
+    //       return true
+    //     } else {
+    //       const permissions = this.$store.state.site.user_permissions
 
-          if (permissions && permissions.length) {
-            const userPermission = permissions.find(
-              (permission) => permission === permit_code
-            )
+    //       if (permissions && permissions.length) {
+    //         const userPermission = permissions.find(
+    //           (permission) => permission === permit_code
+    //         )
 
-            return userPermission !== undefined
-          } else {
-            return false
-          }
-        }
-      } else return false
-    },
+    //         return userPermission !== undefined
+    //       } else {
+    //         return false
+    //       }
+    //     }
+    //   } else return false
+    // },
     chunk: function (arr, len) {
       var chunks = []
       var i = 0
@@ -350,158 +350,6 @@ export default {
           }
         })
       } else return []
-    },
-    ageFullCount: function (startDate, defualtEndDate = new Date()) {
-      const dob = new Date(startDate)
-      const endDate = new Date(defualtEndDate)
-      //  extract the year, month, and date from user date input
-      const dobYear = dob.getYear()
-      const dobMonth = dob.getMonth()
-      const dobDate = dob.getDate()
-
-      //  extract the year, month, and date from current date
-      const currentYear = endDate.getYear()
-      const currentMonth = endDate.getMonth()
-      const currentDate = endDate.getDate()
-
-      //  get years
-      let yearAge = currentYear - dobYear
-      let monthAge = ''
-
-      //  get months
-      if (currentMonth >= dobMonth)
-      //  get months when current month is greater
-      { monthAge = currentMonth - dobMonth } else {
-        yearAge--
-        monthAge = 12 + currentMonth - dobMonth
-      }
-      let dateAge = ''
-      //  get days
-      if (currentDate >= dobDate)
-      //  get days when the current date is greater
-      { dateAge = currentDate - dobDate } else {
-        monthAge--
-        dateAge = 31 + currentDate - dobDate
-
-        if (monthAge < 0) {
-          monthAge = 11
-          yearAge--
-        }
-      }
-      //  group the age in a single variable
-      const age = {
-        years: yearAge,
-        months: monthAge,
-        days: dateAge
-      }
-
-      let ageString = ''
-
-      if (age.years > 0 && age.months > 0 && age.days > 0) {
-        ageString =
-          age.years +
-          ' Years ' +
-          age.months +
-          ' Months and ' +
-          age.days +
-          ' Days'
-      } else if (age.years === 0 && age.months === 0 && age.days > 0) {
-        ageString = 'Only ' + age.days + ' Days!'
-      }
-      //  when current month and date is same as birth date and month
-      else if (age.years > 0 && age.months === 0 && age.days === 0) {
-        ageString = age.years + '0 Day'
-        console.log('ageString', ageString)
-      } else if (age.years > 0 && age.months > 0 && age.days === 0) {
-        ageString = age.years + ' Years and ' + age.months + ' Months.'
-      } else if (age.years === 0 && age.months > 0 && age.days > 0) {
-        ageString = age.months + ' Months and ' + age.days + ' Days'
-      } else if (age.years > 0 && age.months === 0 && age.days > 0) {
-        ageString = age.years + ' Years and ' + age.days + ' Days'
-      } else if (age.years === 0 && age.months > 0 && age.days === 0) {
-        ageString = age.months + ' Months.'
-      }
-      //  when current date is same as dob(date of birth)
-      //   else ageString = 'Welcome to Earth! <br> It's first day on Earth!'
-      else ageString = '0 Day'
-
-      return ageString
-    },
-    dayMonthYearCount: function (startDate, defualtEndDate = new Date()) {
-      const dob = new Date(startDate)
-      const endDate = new Date(defualtEndDate)
-      //  extract the year, month, and date from user date input
-      const dobYear = dob.getYear()
-      const dobMonth = dob.getMonth()
-      const dobDate = dob.getDate()
-
-      //  extract the year, month, and date from current date
-      const currentYear = endDate.getYear()
-      const currentMonth = endDate.getMonth()
-      const currentDate = endDate.getDate()
-
-      //  get years
-      let yearAge = currentYear - dobYear
-      let monthAge = ''
-
-      //  get months
-      if (currentMonth >= dobMonth)
-      //  get months when current month is greater
-      { monthAge = currentMonth - dobMonth } else {
-        yearAge--
-        monthAge = 12 + currentMonth - dobMonth
-      }
-      let dateAge = ''
-      //  get days
-      if (currentDate >= dobDate)
-      //  get days when the current date is greater
-      { dateAge = currentDate - dobDate + 1 } else {
-        monthAge--
-        dateAge = 31 + currentDate - dobDate
-
-        if (monthAge < 0) {
-          monthAge = 11
-          yearAge--
-        }
-      }
-      //  group the age in a single variable
-      const age = {
-        years: yearAge,
-        months: monthAge,
-        days: dateAge
-      }
-
-      let ageString = ''
-
-      if (age.years > 0 && age.months > 0 && age.days > 0) {
-        ageString =
-          age.years +
-          ' Years ' +
-          age.months +
-          ' Months and ' +
-          age.days +
-          ' Days'
-      } else if (age.years === 0 && age.months === 0 && age.days > 0) {
-        ageString = 'Only ' + age.days + ' Days!'
-      }
-      //  when current month and date is same as birth date and month
-      else if (age.years > 0 && age.months === 0 && age.days === 0) {
-        ageString = age.years + '0 Day'
-        console.log('ageString', ageString)
-      } else if (age.years > 0 && age.months > 0 && age.days === 0) {
-        ageString = age.years + ' Years and ' + age.months + ' Months.'
-      } else if (age.years === 0 && age.months > 0 && age.days > 0) {
-        ageString = age.months + ' Months and ' + age.days + ' Days'
-      } else if (age.years > 0 && age.months === 0 && age.days > 0) {
-        ageString = age.years + ' Years and ' + age.days + ' Days'
-      } else if (age.years === 0 && age.months > 0 && age.days === 0) {
-        ageString = age.months + ' Months.'
-      }
-      //  when current date is same as dob(date of birth)
-      //   else ageString = 'Welcome to Earth! <br> It's first day on Earth!'
-      else ageString = '0 Day'
-
-      return ageString
     },
     go_to: function (uri) {
       return this.$router.push(uri)

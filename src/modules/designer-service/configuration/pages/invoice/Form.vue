@@ -442,16 +442,18 @@ export default {
       const subscriptionPlan = this.subscriptionPlanList.find(item => item.value === planId)
       console.log('subscriptionPlan=======', subscriptionPlan)
       if (subscriptionPlan) {
+        this.form.payable_amount = 0
         this.form.grand_total = subscriptionPlan.price
         this.form.vat_amount = parseInt((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)
-        this.form.payable_amount = this.form.grand_total + parseInt(this.form.vat_amount)
+        this.form.payable_amount = parseInt(this.form.grand_total) + parseInt(this.form.vat_amount)
       }
     },
     getDiscount () {
       // var grantTotal = parseInt(this.form.grand_total)
       // var vatAmount = parseInt(this.form.vat_amount)
+      this.form.payable_amount = 0
       var discount = parseInt(this.form.discount)
-      var totalPayableAmount = this.form.payable_amount
+      var totalPayableAmount = parseInt(this.form.payable_amount)
       this.form.payable_amount = totalPayableAmount - discount
     }
   }

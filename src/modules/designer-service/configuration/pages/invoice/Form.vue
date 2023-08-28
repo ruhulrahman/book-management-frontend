@@ -308,18 +308,18 @@ export default {
       subscriptionPlanList: [],
       paymentMediaList: [],
       flatPickrConfig: {
-        maxDate: 'today',
+        maxDate: 'today'
         // minDate: 'today',
         // dateFormat: 'd.M.Y'
-        dateFormat: 'd-m-Y'
+        // dateFormat: 'd-m-Y'
       }
     }
   },
   created () {
     if (this.editItem) {
       this.form = this.editItem
-      this.form.payment_date = this.dDateReal(this.editItem, 'd-m-Y')
-      console.log('this.editItem', this.editItem)
+      // this.form.payment_date = this.dDateReal(this.editItem, 'd-m-Y')
+      // console.log('this.editItem', this.editItem)
     }
   },
   mounted () {
@@ -342,9 +342,9 @@ export default {
     async submitData () {
       this.loading = true
       let result = ''
-      if (this.form.payment_date) {
-        this.form.payment_date = this.dDate(this.form.payment_date, 'YYYY-MM-DD')
-      }
+      // if (this.form.payment_date) {
+      //   this.form.payment_date = this.dDate(this.form.payment_date, 'YYYY-MM-DD')
+      // }
       if (this.form.id) {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_invoice_data', this.form)
       } else {

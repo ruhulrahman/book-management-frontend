@@ -122,6 +122,7 @@
                   <tr style="font-size: 12px;">
                     <th scope="col" class="text-center">SL</th>
                     <th scope="col" class="text-center">Payment Date</th>
+                    <th scope="col" class="text-center">Invoice Id</th>
                     <th scope="col" class="text-center">Subscription Plan</th>
                     <th scope="col" class="text-center">Grand Total</th>
                     <th scope="col" class="text-center">VAT Amount</th>
@@ -138,6 +139,7 @@
                   <tr style="font-size: 11px;">
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                     <td class="text-center">{{ dDate(item.payment_date) }}</td>
+                    <td class="text-center">{{ item.invoice_id }}</td>
                     <td class="text-center">{{ getSubscriptionPlanNameList(item.subcription_plan_id) }}</td>
                     <td class="text-right">{{ item.grand_total }}</td>
                     <td class="text-right">{{ item.vat_amount }}</td>

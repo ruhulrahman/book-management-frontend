@@ -91,7 +91,7 @@
                   <tbody v-for="(item, index) in listData" :key="index">
                     <tr style="font-size: 11px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-center">{{ item.vat_percent }}</td>
+                      <td class="text-center">{{ item.vat_percent }}%</td>
                       <td class="text-center">{{ dDate(item.start_date) }}</td>
                       <td class="text-center">{{ dDate(item.end_date) }}</td>
                       <td class="text-center">

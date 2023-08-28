@@ -49,7 +49,7 @@ const errorHandler = (error) => {
   } else {
     window.vm.$toast.error({
       title: 'Validation Error',
-      message: error.response.data.message
+      message: error.response.data.errors
     })
     // console.log('error.response', error.response.data.message)
     // window.vm.$toast.error({

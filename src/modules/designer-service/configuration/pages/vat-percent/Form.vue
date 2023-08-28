@@ -98,8 +98,8 @@ export default {
       SaveButton: this.editItem ? 'Update' : 'Save',
       form: {
         vat_percent: '',
-        start_date: 0,
-        end_date: 0
+        start_date: '',
+        end_date: ''
       },
       errors: [],
       valid: null,
@@ -108,7 +108,7 @@ export default {
       subscriptionPlanList: [],
       paymentMediaList: [],
       flatPickrConfig: {
-        maxDate: 'today',
+        // maxDate: 'today',
         dateFormat: 'd-m-Y'
       },
       EndflatPickrConfig: {
@@ -133,6 +133,7 @@ export default {
       } else {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_vat_percent_data', this.form)
       }
+      this.loading = false
       if (result.success) {
         this.$emit('loadList', true)
         this.$toast.success({
@@ -140,7 +141,6 @@ export default {
           message: result.message
         })
         this.$bvModal.hide('modal-1')
-        this.loading = false
       } else {
         this.$refs.form.setErrors(result.errors)
       }

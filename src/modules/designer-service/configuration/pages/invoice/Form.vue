@@ -423,7 +423,7 @@ export default {
             this.paymentStatuses = this.makeSelectList(this.getStatuseByGroupCode(response.status_groups, 'payment_statuses'))
           }
         } else {
-          this.subscriptionPlanList = []
+          this.paymentStatuses = []
         }
       })
     },

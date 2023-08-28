@@ -70,7 +70,7 @@
                 <b-form-select
                     plain
                     v-model="search.payment_status_id"
-                    :options="paymentStatusList"
+                    :options="paymentStatuses"
                     id="payment_status_id"
                    >
                   <template v-slot:first>
@@ -237,6 +237,7 @@ export default {
       editItem: '',
       subscriptionPlanList: [],
       paymentMediaList: [],
+      paymentStatuses: [],
       flatPickrConfig: {
         maxDate: 'today',
         dateFormat: 'd-m-Y'
@@ -249,17 +250,9 @@ export default {
   mounted () {
     this.getSubscriptionPlanList()
     this.getPaymentMediaData()
+    this.getStatusesWithGroups()
   },
   computed: {
-    paymentStatusList: function () {
-      const list = [
-        { value: 1, text: 'Pending' },
-        { value: 2, text: 'Successfull' },
-        { value: 3, text: 'Failed' },
-        { value: 4, text: 'Cancelled' }
-      ]
-      return list
-    }
   },
   methods: {
     openAddNewModal () {
@@ -325,6 +318,17 @@ export default {
             })
         } else {
           this.paymentMediaList = []
+        }
+      })
+    },
+    getStatusesWithGroups () {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_statuses_with_groups', null).then(response => {
+        if (response.success) {
+          if (response.status_groups) {
+            this.paymentStatuses = this.makeSelectList(this.getStatuseByGroupCode(response.status_groups, 'payment_statuses'))
+          }
+        } else {
+          this.paymentStatuses = []
         }
       })
     },

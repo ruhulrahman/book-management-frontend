@@ -276,7 +276,6 @@ import 'flatpickr/dist/flatpickr.css'
 import vSelect from 'vue-select'
 import 'vue-select/dist/vue-select.css'
 import RestApi, { baseURL } from '@/config'
-//  import helperMixin from ''
 
 export default {
   props: ['editItem'],
@@ -318,8 +317,7 @@ export default {
   created () {
     if (this.editItem) {
       this.form = this.editItem
-      // this.form.payment_date = this.dDateReal(this.editItem, 'd-m-Y')
-      // console.log('this.editItem', this.editItem)
+      this.form.payment_date = this.dDateReal(this.editItem.payment_date)
     }
   },
   mounted () {
@@ -342,9 +340,6 @@ export default {
     async submitData () {
       this.loading = true
       let result = ''
-      // if (this.form.payment_date) {
-      //   this.form.payment_date = this.dDate(this.form.payment_date, 'YYYY-MM-DD')
-      // }
       if (this.form.id) {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_invoice_data', this.form)
       } else {

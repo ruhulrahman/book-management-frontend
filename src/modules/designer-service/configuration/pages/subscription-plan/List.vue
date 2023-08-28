@@ -54,22 +54,24 @@
                 <b-col sm="12" md="3">
                   <br>
                   <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
+                  <b-button size="sm ml-1" variant="danger" @click="clearData"><i class="ri-close-line"></i> Clear</b-button>
                 </b-col>
               </b-row>
           </b-card-text>
       </b-card>
   </div>
-  <b-card class="mt-3" title="Subscription Plan List">
-    <b-card-text>
-        <b-row class="table-filter">
-          <b-col>
-            <span class="d-flex justify-content-end">
-              <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
-            </span>
-          </b-col>
-        </b-row>
-      <div class="table-wrapper">
+  <b-card class="mt-3">
+    <b-card-title>
       <b-row>
+        <b-col>
+          <h4 class="card-title mb-0 pl-0">Subscription Plan List</h4>
+        </b-col>
+        <b-col class="text-right">
+          <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
+        </b-col>
+      </b-row>
+    </b-card-title>
+    <b-row>
       <b-col>
         <b-overlay :show="loading">
           <b-card>
@@ -98,7 +100,7 @@
                       </b-form-checkbox>
                     </td>
                     <td class="text-center">
-                      <a href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                      <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
                     </td>
                   </tr>
                 </tbody>
@@ -108,8 +110,6 @@
         </b-overlay>
       </b-col>
     </b-row>
-    </div>
-    </b-card-text>
   </b-card>
     <b-modal id="modal-1" ref="editModal" size="lg" title="Subscription Plan" centered :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
@@ -168,6 +168,15 @@ export default {
       this.$refs.editModal.show()
     },
     searchData () {
+      this.loadData()
+    },
+    clearData () {
+      this.search = {
+        plan_title: '',
+        plan_duration: '',
+        plan_price: '',
+        plan_benefits: ''
+      }
       this.loadData()
     },
     async loadData () {

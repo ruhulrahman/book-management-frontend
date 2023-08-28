@@ -55,73 +55,67 @@
                 <b-col sm="12" md="3">
                   <br>
                   <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
+                  <b-button size="sm ml-1" variant="danger" @click="clearData"><i class="ri-close-line"></i> Clear</b-button>
                 </b-col>
               </b-row>
           </b-card-text>
       </b-card>
   </div>
-  <b-card class="mt-3" title="Permission List">
-    <b-card-text>
-        <b-row class="table-filter">
+  <b-card class="mt-3">
+    <b-card-title>
+        <b-row>
           <b-col>
-            <span class="d-flex justify-content-end">
-              <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
-            </span>
+            <h4 class="card-title mb-0 pl-0">Permission List</h4>
+          </b-col>
+          <b-col class="text-right">
+            <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
           </b-col>
         </b-row>
-      <div class="table-wrapper">
+      </b-card-title>
       <b-row>
-      <b-col>
-        <b-overlay :show="loading">
-          <b-card>
-            <div class="table-wrapper table-responsive">
-              <table class="table table-striped table-hover table-bordered">
-                <thead>
-                  <tr style="font-size: 13px;">
-                    <th scope="col" class="text-center">SL</th>
-                    <th scope="col" class="text-center">Name</th>
-                    <th scope="col" class="text-center">Code</th>
-                    <th scope="col" class="text-center">Type</th>
-                    <th scope="col" class="text-center">Active</th>
-                    <th scope="col" class="text-center">Action</th>
-                  </tr>
-                </thead>
-                <tbody v-for="(item, index) in listData" :key="index">
-                  <tr style="font-size: 12px;">
-                    <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                    <td class="text-center">{{ item.name }}</td>
-                    <td class="text-center">{{ item.code }}</td>
-                    <td class="text-center" style="text-transform:capitalize">{{ item.type }}</td>
-                    <td class="text-center">
-                      <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
-                        <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
-                        <span class="badge badge-pill badge-danger" v-else>InActive</span> -->
-                      </b-form-checkbox>
-                      <!-- <template v-if="item.active === 0">
-                        <span class="badge badge-pill badge-info">Active</span>
-                      </template>
-                      <template v-if="item.active === 1">
-                        <span class="badge badge-pill badge-danger">InActive</span>
-                      </template> -->
-                    </td>
-                    <td class="text-center">
-                      <a href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
-                      <!-- <router-link class="action-btn edit"  v-b-modal.modal-1 :title="edit" :to="{ params: { id: info.id }}" size="sm">
-                       <i class="ri-pencil-fill"></i>
-                      </router-link> -->
-                      <!-- <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                      <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a> -->
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </b-card>
-        </b-overlay>
-      </b-col>
-    </b-row>
-    </div>
-    </b-card-text>
+        <b-col>
+          <b-overlay :show="loading">
+            <b-card>
+              <div class="table-wrapper table-responsive">
+                <table class="table table-striped table-hover table-bordered">
+                  <thead>
+                    <tr style="font-size: 13px;">
+                      <th scope="col" class="text-center">SL</th>
+                      <th scope="col" class="text-center">Name</th>
+                      <th scope="col" class="text-center">Code</th>
+                      <th scope="col" class="text-center">Type</th>
+                      <th scope="col" class="text-center">Active</th>
+                      <th scope="col" class="text-center">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody v-for="(item, index) in listData" :key="index">
+                    <tr style="font-size: 12px;">
+                      <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
+                      <td class="text-center">{{ item.name }}</td>
+                      <td class="text-center">{{ item.code }}</td>
+                      <td class="text-center" style="text-transform:capitalize">{{ item.type }}</td>
+                      <td class="text-center">
+                        <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
+                          <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
+                          <span class="badge badge-pill badge-danger" v-else>InActive</span> -->
+                        </b-form-checkbox>
+                      </td>
+                      <td class="text-center">
+                        <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                        <!-- <router-link class="action-btn edit"  v-b-modal.modal-1 :title="edit" :to="{ params: { id: info.id }}" size="sm">
+                        <i class="ri-pencil-fill"></i>
+                        </router-link> -->
+                        <!-- <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
+                        <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a> -->
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </b-card>
+          </b-overlay>
+        </b-col>
+     </b-row>
   </b-card>
     <b-modal id="modal-1" ref="editModal" size="lg" title="Permission Entry" :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
@@ -179,6 +173,14 @@ export default {
       this.$refs.editModal.show()
     },
     searchData () {
+      this.loadData()
+    },
+    clearData () {
+      this.search = {
+        name: '',
+        code: '',
+        type: ''
+      }
       this.loadData()
     },
     async loadData () {

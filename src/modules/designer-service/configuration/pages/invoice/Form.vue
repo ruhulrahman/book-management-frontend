@@ -23,7 +23,7 @@
                   placeholder="Select"
                 >
                 </v-select>
-              <div class="invalid-feedback">
+              <div class="d-block invalid-feedback">
                 {{ errors[0] }}
               </div>
               </b-form-group>
@@ -84,22 +84,22 @@
             </ValidationProvider>
           </b-col>
           <b-col lg="6" md="6" sm="6" xs="12">
-            <ValidationProvider name="VAT Amount" vid="vat_amount" rules="required" v-slot="{ errors }">
+            <ValidationProvider name="VAT Amount" vid="vat_percent" rules="required" v-slot="{ errors }">
               <b-form-group
-                id="vat_amount"
+                id="vat_percent"
                 label="VAT Amount"
-                label-for="vat_amount"
+                label-for="vat_percent"
               >
               <template v-slot:label>
                 VAT Percentage
               </template>
                 <b-form-input
-                  id="vat_amount"
+                  id="vat_percent"
                   v-model="form.vat_percent"
                   placeholder="Enter Vat Amount"
                   :state="errors[0] ? false : (valid ? true : null)"
                   oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                  @input="getVatAmount()"
+                  readonly
                 ></b-form-input>
                 <div class="invalid-feedback">
                   {{ errors[0] }}
@@ -108,7 +108,7 @@
             </ValidationProvider>
           </b-col>
           <b-col lg="6" md="6" sm="6" xs="12">
-            <ValidationProvider name="VAT Amount" vid="vat_amount" rules="required" v-slot="{ errors }">
+            <ValidationProvider name="VAT Amount" vid="vat_amount" v-slot="{ errors }">
               <b-form-group
                 id="vat_amount"
                 label="VAT Amount"
@@ -123,7 +123,6 @@
                   placeholder="Enter Vat Amount"
                   :state="errors[0] ? false : (valid ? true : null)"
                   oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                  @input="getVatAmount()"
                 ></b-form-input>
                 <div class="invalid-feedback">
                   {{ errors[0] }}
@@ -132,7 +131,7 @@
             </ValidationProvider>
           </b-col>
           <b-col lg="6" md="6" sm="6" xs="12">
-            <ValidationProvider name="Discount" vid="discount" rules="required" v-slot="{ errors }">
+            <ValidationProvider name="Discount" vid="discount" :rules="`required|min_value:1|max_value: ${form.grand_total}`" v-slot="{ errors }">
               <b-form-group
                 id="discount"
                 label="Discount"
@@ -147,19 +146,18 @@
                   placeholder="Enter discount"
                   :state="errors[0] ? false : (valid ? true : null)"
                   oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                  @input="getVatAmount()"
+                  @input="getDiscount()"
                 ></b-form-input>
                 <div class="invalid-feedback">
                   {{ errors[0] }}
                 </div>
-                <div v-if="form.discount > form.grand_total" class="text-danger">
+                <!-- <div v-if="form.discount > form.grand_total" class="text-danger">
                   Discount must be less than grand total
-                </div>
+                </div> -->
               </b-form-group>
             </ValidationProvider>
           </b-col>
           <b-col lg="6" md="6" sm="6" xs="12">
-            <!-- <span>{{ getPayableAmount }}</span> -->
             <ValidationProvider name="Payable Amount" vid="payable_amount" rules="required" v-slot="{ errors }">
               <b-form-group
                 id="payable_amount"
@@ -352,29 +350,11 @@ export default {
     this.getActiveVatPercentage()
   },
   computed: {
-    paymentStatusList: function () {
-      const list = [
-        { value: 1, text: 'Pending' },
-        { value: 2, text: 'Successfull' },
-        { value: 3, text: 'Failed' },
-        { value: 4, text: 'Cancelled' }
-      ]
-      return list
-    }
     // getPayableAmount () {
     //   this.form.payable_amount = (this.form.grand_total + this.form.vat_amount) - this.form.discount
     //   const payableAmount = (this.form.grand_total + this.form.vat_amount) - this.form.discount
     //   return payableAmount
     // }
-  },
-  watch: {
-    'form.subcription_plan_id': function (subcriptionPlanId) {
-      // this.getSubscriptionPlanWiseTotal(subcriptionPlanId)
-      // console.log('subcriptionPlanId', subcriptionPlanId)
-      // console.log('this.form.vat_percent', this.form.vat_percent)
-      // console.log('this.form.grand_total', this.form.grand_total)
-      // this.form.vat_amount = parseFloat((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)
-    }
   },
   methods: {
     async submitData () {
@@ -448,36 +428,30 @@ export default {
       })
     },
     getActiveVatPercentage () {
+      this.loading = true
       RestApi.getData(baseURL, 'api/v1/admin/ajax/get_active_vat_percentage').then(response => {
         if (response.success) {
           this.form.vat_percent = response.vatPercent
+          this.loading = false
         } else {
-          this.subscriptionPlanList = []
+          this.form.vat_percent = []
         }
       })
     },
     getSubscriptionPlanWiseTotal (planId) {
       const subscriptionPlan = this.subscriptionPlanList.find(item => item.value === planId)
-
+      console.log('subscriptionPlan=======', subscriptionPlan)
       if (subscriptionPlan) {
-        this.form.grand_total = subscriptionPlan.plan_price
-        this.form.vat_amount = parseFloat((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)
+        this.form.grand_total = subscriptionPlan.price
+        this.form.vat_amount = parseInt((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)
+        this.form.payable_amount = this.form.grand_total + parseInt(this.form.vat_amount)
       }
-      // RestApi.getData(baseURL, 'api/v1/admin/ajax/get_subscription_plan_all_list', null).then(response => {
-      //   if (response.success) {
-      //     var planData = response.data.find(item => item.value === planId)
-      //     this.form.grand_total = planData.plan_price
-      //     this.form.vat_amount = parseFloat((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)
-      //   } else {
-      //     this.planData = []
-      //   }
-      // })
     },
-    getVatAmount () {
-      var grantTotal = parseInt(this.form.grand_total)
-      var vatAmount = parseInt(this.form.vat_amount)
+    getDiscount () {
+      // var grantTotal = parseInt(this.form.grand_total)
+      // var vatAmount = parseInt(this.form.vat_amount)
       var discount = parseInt(this.form.discount)
-      var totalPayableAmount = grantTotal + vatAmount
+      var totalPayableAmount = this.form.payable_amount
       this.form.payable_amount = totalPayableAmount - discount
     }
   }

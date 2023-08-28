@@ -211,8 +211,6 @@ export default {
       flatPickrConfig: {
         mode: 'range',
         maxDate: 'today',
-        // minDate: 'today',
-        // dateFormat: 'd.M.Y'
         dateFormat: 'Y-m-d'
       }
     }

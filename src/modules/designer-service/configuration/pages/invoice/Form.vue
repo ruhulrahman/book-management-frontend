@@ -159,6 +159,7 @@
             </ValidationProvider>
           </b-col>
           <b-col lg="6" md="6" sm="6" xs="12">
+            <!-- <span>{{ getPayableAmount }}</span> -->
             <ValidationProvider name="Payable Amount" vid="payable_amount" rules="required" v-slot="{ errors }">
               <b-form-group
                 id="payable_amount"
@@ -360,6 +361,11 @@ export default {
       ]
       return list
     }
+    // getPayableAmount () {
+    //   this.form.payable_amount = (this.form.grand_total + this.form.vat_amount) - this.form.discount
+    //   const payableAmount = (this.form.grand_total + this.form.vat_amount) - this.form.discount
+    //   return payableAmount
+    // }
   },
   watch: {
     'form.subcription_plan_id': function (subcriptionPlanId) {
@@ -423,7 +429,7 @@ export default {
           var data = response.data
           this.subscriptionPlanList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
             .map((obj, index) => {
-              return { value: obj.value, text: obj.text }
+              return { value: obj.value, text: obj.text, price: obj.plan_price }
             })
         } else {
           this.subscriptionPlanList = []
@@ -451,15 +457,21 @@ export default {
       })
     },
     getSubscriptionPlanWiseTotal (planId) {
-      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_subscription_plan_all_list', null).then(response => {
-        if (response.success) {
-          var planData = response.data.find(item => item.value === planId)
-          this.form.grand_total = planData.plan_price
-          this.form.vat_amount = parseFloat((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)
-        } else {
-          this.planData = []
-        }
-      })
+      const subscriptionPlan = this.subscriptionPlanList.find(item => item.value === planId)
+
+      if (subscriptionPlan) {
+        this.form.grand_total = subscriptionPlan.plan_price
+        this.form.vat_amount = parseFloat((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)
+      }
+      // RestApi.getData(baseURL, 'api/v1/admin/ajax/get_subscription_plan_all_list', null).then(response => {
+      //   if (response.success) {
+      //     var planData = response.data.find(item => item.value === planId)
+      //     this.form.grand_total = planData.plan_price
+      //     this.form.vat_amount = parseFloat((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)
+      //   } else {
+      //     this.planData = []
+      //   }
+      // })
     },
     getVatAmount () {
       var grantTotal = parseInt(this.form.grand_total)

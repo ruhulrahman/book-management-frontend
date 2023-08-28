@@ -276,9 +276,13 @@ import 'flatpickr/dist/flatpickr.css'
 import vSelect from 'vue-select'
 import 'vue-select/dist/vue-select.css'
 import RestApi, { baseURL } from '@/config'
+import helperMixin from 'src/mixins/global.js'
 
 export default {
   props: ['editItem'],
+  mixins: {
+    helperMixin
+  },
   components: {
     flatPickr, vSelect
   },
@@ -304,10 +308,10 @@ export default {
       subscriptionPlanList: [],
       paymentMediaList: [],
       flatPickrConfig: {
-        maxDate: 'today'
+        maxDate: 'today',
         // minDate: 'today',
         // dateFormat: 'd.M.Y'
-        // dateFormat: 'd-m-Y'
+        dateFormat: 'd-m-Y'
       }
     }
   },
@@ -336,6 +340,9 @@ export default {
     async submitData () {
       this.loading = true
       let result = ''
+      if (this.form.payment_date) {
+        // this.form.payment_date = dDate(this.form.payment_date)
+      }
       if (this.form.id) {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_invoice_data', this.form)
       } else {

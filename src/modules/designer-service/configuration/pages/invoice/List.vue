@@ -18,6 +18,7 @@
                     v-model="search.payment_date"
                     class="form-control"
                     placeholder="select Date"
+                    :config="flatPickrConfig"
                     />
                 </b-form-group>
               </b-col>
@@ -139,6 +140,7 @@
                     <th scope="col" class="text-center">SL</th>
                     <th scope="col" class="text-center">Payment Date</th>
                     <th scope="col" class="text-center">Invoice Id</th>
+                    <th scope="col" class="text-center">Transction ID</th>
                     <th scope="col" class="text-center">Subscription Plan</th>
                     <th scope="col" class="text-center">Grand Total</th>
                     <th scope="col" class="text-center">VAT Amount</th>
@@ -146,36 +148,41 @@
                     <th scope="col" class="text-center">Payable Amount</th>
                     <th scope="col" class="text-center">Payment Status</th>
                     <th scope="col" class="text-center">Payment Media</th>
-                    <th scope="col" class="text-center">Transction ID</th>
-                    <!-- <th scope="col" class="text-center">Active</th> -->
                     <th scope="col" class="text-center">Action</th>
                   </tr>
                 </thead>
-                <tbody v-for="(item, index) in listData" :key="index">
-                  <tr style="font-size: 11px;">
-                    <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                    <td class="text-center">{{ dDate(item.payment_date) }}</td>
-                    <td class="text-center">{{ item.invoice_id }}</td>
-                    <td class="text-center">{{ getSubscriptionPlanNameList(item.subcription_plan_id) }}</td>
-                    <td class="text-right">{{ item.grand_total }}</td>
-                    <td class="text-right">{{ item.vat_amount }}</td>
-                    <td class="text-right">{{ item.discount }}</td>
-                    <td class="text-right">{{ item.payable_amount }}</td>
-                    <td class="text-center">
-                      <template>
-                        <span class="badge badge-pill badge-info" v-if="item.payment_status_id === 1">Pending</span>
-                        <span class="badge badge-pill badge-success" v-if="item.payment_status_id === 2">Success</span>
-                        <span class="badge badge-pill badge-primary" v-if="item.payment_status_id === 3">Failed</span>
-                        <span class="badge badge-pill badge-danger" v-if="item.payment_status_id === 4">Cancelled</span>
-                      </template>
-                    </td>
-                    <td class="text-center">{{ getPaymentMediaNameList(item.payment_media_id) }}</td>
-                    <td class="text-center">{{ item.transction_id }}</td>
-                    <td class="text-center">
-                      <a v-tooltip="'Edit'" href="javascript:" style="width: 20px !important; height: 20px !important; font-size:10px" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
-                    </td>
-                  </tr>
-                </tbody>
+                <template v-if="listData.length > 0">
+                  <tbody v-for="(item, index) in listData" :key="index">
+                    <tr style="font-size: 11px;">
+                      <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
+                      <td class="text-center">{{ dDate(item.payment_date) }}</td>
+                      <td class="text-center">{{ item.invoice_id }}</td>
+                      <td class="text-center">{{ item.transction_id }}</td>
+                      <td class="text-center">{{ getSubscriptionPlanNameList(item.subcription_plan_id) }}</td>
+                      <td class="text-right">{{ item.grand_total }}</td>
+                      <td class="text-right">{{ item.vat_amount }}</td>
+                      <td class="text-right">{{ item.discount }}</td>
+                      <td class="text-right">{{ item.payable_amount }}</td>
+                      <td class="text-center">
+                        <template>
+                          <span class="badge badge-pill badge-info" v-if="item.payment_status_id === 1">Pending</span>
+                          <span class="badge badge-pill badge-success" v-if="item.payment_status_id === 2">Success</span>
+                          <span class="badge badge-pill badge-primary" v-if="item.payment_status_id === 3">Failed</span>
+                          <span class="badge badge-pill badge-danger" v-if="item.payment_status_id === 4">Cancelled</span>
+                        </template>
+                      </td>
+                      <td class="text-center">{{ getPaymentMediaNameList(item.payment_media_id) }}</td>
+                      <td class="text-center">
+                        <a v-tooltip="'Edit'" href="javascript:" style="width: 20px !important; height: 20px !important; font-size:10px" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                      </td>
+                    </tr>
+                  </tbody>
+                 </template>
+                 <template v-else>
+                    <tr>
+                       <td colspan="12" class="notFound">Data Not Found</td>
+                    </tr>
+                 </template>
               </table>
             </div>
           </b-card>
@@ -230,7 +237,11 @@ export default {
       loading: false,
       editItem: '',
       subscriptionPlanList: [],
-      paymentMediaList: []
+      paymentMediaList: [],
+      flatPickrConfig: {
+        maxDate: 'today',
+        dateFormat: 'd-m-y'
+      }
     }
   },
   created () {
@@ -327,3 +338,8 @@ export default {
   }
 }
 </script>
+<style>
+ .notFound {
+   text-align: center;
+ }
+</style>

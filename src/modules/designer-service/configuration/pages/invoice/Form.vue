@@ -276,12 +276,12 @@ import 'flatpickr/dist/flatpickr.css'
 import vSelect from 'vue-select'
 import 'vue-select/dist/vue-select.css'
 import RestApi, { baseURL } from '@/config'
-import helperMixin from 'src/mixins/global.js'
+//  import helperMixin from ''
 
 export default {
   props: ['editItem'],
   mixins: {
-    helperMixin
+    // helperMixin
   },
   components: {
     flatPickr, vSelect
@@ -341,7 +341,7 @@ export default {
       this.loading = true
       let result = ''
       if (this.form.payment_date) {
-        // this.form.payment_date = dDate(this.form.payment_date)
+        this.form.payment_date = this.dDate(this.form.payment_date, 'YYYY-MM-DD')
       }
       if (this.form.id) {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_invoice_data', this.form)

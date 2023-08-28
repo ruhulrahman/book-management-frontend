@@ -130,7 +130,7 @@
                     <th scope="col" class="text-center">Payment Status</th>
                     <th scope="col" class="text-center">Payment Media</th>
                     <th scope="col" class="text-center">Transction ID</th>
-                    <th scope="col" class="text-center">Active</th>
+                    <!-- <th scope="col" class="text-center">Active</th> -->
                     <th scope="col" class="text-center">Action</th>
                   </tr>
                 </thead>
@@ -143,13 +143,16 @@
                     <td class="text-right">{{ item.vat_amount }}</td>
                     <td class="text-right">{{ item.discount }}</td>
                     <td class="text-right">{{ item.payable_amount }}</td>
-                    <td class="text-center">{{ getPaymentStatusNameList(item.payment_status_id) }}</td>
+                    <td class="text-center">
+                      <template>
+                        <span class="badge badge-pill badge-info" v-if="item.payment_status_id === 1">Pending</span>
+                        <span class="badge badge-pill badge-success" v-if="item.payment_status_id === 2">Success</span>
+                        <span class="badge badge-pill badge-primary" v-if="item.payment_status_id === 3">Failed</span>
+                        <span class="badge badge-pill badge-danger" v-if="item.payment_status_id === 4">Cancelled</span>
+                      </template>
+                    </td>
                     <td class="text-center">{{ getPaymentMediaNameList(item.payment_media_id) }}</td>
                     <td class="text-center">{{ item.transction_id }}</td>
-                    <td class="text-center">
-                      <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
-                      </b-form-checkbox>
-                    </td>
                     <td class="text-center">
                       <a href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
                     </td>
@@ -223,8 +226,9 @@ export default {
     paymentStatusList: function () {
       const list = [
         { value: 1, text: 'Pending' },
-        { value: 2, text: 'Success' },
-        { value: 3, text: 'Failed' }
+        { value: 2, text: 'Successfull' },
+        { value: 3, text: 'Failed' },
+        { value: 4, text: 'Cancelled' }
       ]
       return list
     }
@@ -300,15 +304,6 @@ export default {
         return Obj.text
       } else {
         return ''
-      }
-    },
-    getPaymentStatusNameList (status) {
-      if (status === 1) {
-        return 'Pending'
-      } else if (status === 2) {
-        return 'Success'
-      } else if (status === 3) {
-        return 'Failed'
       }
     }
   }

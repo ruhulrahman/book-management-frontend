@@ -304,10 +304,10 @@ export default {
       subscriptionPlanList: [],
       paymentMediaList: [],
       flatPickrConfig: {
-        maxDate: 'today',
+        maxDate: 'today'
         // minDate: 'today',
         // dateFormat: 'd.M.Y'
-        dateFormat: 'd-m-Y'
+        // dateFormat: 'd-m-Y'
       }
     }
   },
@@ -325,8 +325,9 @@ export default {
     paymentStatusList: function () {
       const list = [
         { value: 1, text: 'Pending' },
-        { value: 2, text: 'Success' },
-        { value: 3, text: 'Failed' }
+        { value: 2, text: 'Successfull' },
+        { value: 3, text: 'Failed' },
+        { value: 4, text: 'Cancelled' }
       ]
       return list
     }
@@ -406,7 +407,6 @@ export default {
       var vatAmount = parseInt(this.form.vat_amount)
       var discount = parseInt(this.form.discount)
       var totalPayableAmount = grantTotal + vatAmount
-      // console.log('amount', totalPayableAmount)
       this.form.payable_amount = totalPayableAmount - discount
     }
   }

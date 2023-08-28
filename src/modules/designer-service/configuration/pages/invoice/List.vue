@@ -94,6 +94,22 @@
                 ></b-form-input>
               </b-form-group>
               </b-col>
+             <b-col lg="3" md="3" sm="3" xs="6">
+              <b-form-group
+                id="invoice_id"
+                label="Invoice Id"
+                label-for="invoice_id"
+              >
+              <template v-slot:label>
+                Invoice Id
+              </template>
+                <b-form-input
+                  id="invoice_id"
+                  v-model="search.invoice_id"
+                  placeholder="Enter Invoice Id"
+                ></b-form-input>
+              </b-form-group>
+              </b-col>
               <b-col sm="12" md="3">
                   <br>
                   <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>

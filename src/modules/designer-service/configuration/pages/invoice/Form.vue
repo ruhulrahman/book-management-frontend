@@ -307,17 +307,17 @@ export default {
       subscriptionPlanList: [],
       paymentMediaList: [],
       flatPickrConfig: {
-        maxDate: 'today'
+        maxDate: 'today',
         // minDate: 'today',
         // dateFormat: 'd.M.Y'
-        // dateFormat: 'd-m-Y'
+        dateFormat: 'd-m-Y'
       }
     }
   },
   created () {
     if (this.editItem) {
       this.form = this.editItem
-      this.form.payment_date = this.dDateReal(this.editItem.payment_date)
+      // this.form.payment_date = this.dDateReal(this.editItem.payment_date)
     }
   },
   mounted () {

@@ -137,7 +137,7 @@
                 <tbody v-for="(item, index) in listData" :key="index">
                   <tr style="font-size: 11px;">
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                    <td class="text-center">{{ item.payment_date }}</td>
+                    <td class="text-center">{{ dDate(item.payment_date) }}</td>
                     <td class="text-center">{{ getSubscriptionPlanNameList(item.subcription_plan_id) }}</td>
                     <td class="text-right">{{ item.grand_total }}</td>
                     <td class="text-right">{{ item.vat_amount }}</td>

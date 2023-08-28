@@ -318,6 +318,8 @@ export default {
   created () {
     if (this.editItem) {
       this.form = this.editItem
+      this.form.payment_date = this.dDateReal(this.editItem, 'd-m-Y')
+      console.log('this.editItem', this.editItem)
     }
   },
   mounted () {

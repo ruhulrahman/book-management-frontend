@@ -172,7 +172,7 @@
                     <td class="text-center">{{ getPaymentMediaNameList(item.payment_media_id) }}</td>
                     <td class="text-center">{{ item.transction_id }}</td>
                     <td class="text-center">
-                      <a href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                      <a v-tooltip="'Edit'" href="javascript:" style="width: 20px !important; height: 20px !important; font-size:10px" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
                     </td>
                   </tr>
                 </tbody>
@@ -257,7 +257,7 @@ export default {
       this.$refs.editModal.show()
     },
     editData (item) {
-      this.editItem = item
+      this.editItem = JSON.stringify(item)
       this.$refs.editModal.show()
     },
     searchData () {

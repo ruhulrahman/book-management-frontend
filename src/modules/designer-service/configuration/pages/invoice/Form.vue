@@ -316,8 +316,8 @@ export default {
   },
   created () {
     if (this.editItem) {
-      this.form = this.editItem
-      // this.form.payment_date = this.dDateReal(this.editItem.payment_date)
+      this.form = JSON.parse(this.editItem)
+      this.form.payment_date = this.dDateReal(this.editItem.payment_date)
     }
   },
   mounted () {

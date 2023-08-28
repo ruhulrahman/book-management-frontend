@@ -7,6 +7,9 @@ import './plugins'
 import i18n from './i18n'
 import listMixin from './mixins/list.js'
 import globalMixin from './mixins/global.js'
+import VTooltip from 'v-tooltip'
+
+Vue.use(VTooltip)
 
 Vue.mixin(listMixin)
 Vue.mixin(globalMixin)

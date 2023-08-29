@@ -440,7 +440,6 @@ export default {
     },
     getSubscriptionPlanWiseTotal (planId) {
       const subscriptionPlan = this.subscriptionPlanList.find(item => item.value === planId)
-      console.log('subscriptionPlan=======', subscriptionPlan)
       if (subscriptionPlan) {
         this.form.grand_total = subscriptionPlan.price
         this.form.vat_amount = parseInt((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)

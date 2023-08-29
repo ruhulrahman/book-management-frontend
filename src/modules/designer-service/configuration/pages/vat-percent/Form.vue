@@ -89,6 +89,7 @@
 import flatPickr from 'vue-flatpickr-component'
 import 'flatpickr/dist/flatpickr.css'
 import RestApi, { baseURL } from '@/config'
+import moment from 'moment'
 
 export default {
   props: ['editItem'],
@@ -120,11 +121,9 @@ export default {
   },
   created () {
     if (this.editItem) {
-      this.form = this.editItem
-      var startDate = JSON.stringify(this.editItem.start_date)
-      var endDate = JSON.stringify(this.editItem.end_date)
-      this.form.start_date = this.dDate(startDate)
-      this.form.end_date = this.dDate(endDate)
+      this.form = this.clone_object(this.editItem)
+      this.form.start_date = moment(this.form.start_date).format('DD-MM-YYYY')
+      this.form.end_date = moment(this.form.end_date).format('DD-MM-YYYY')
     }
   },
   methods: {

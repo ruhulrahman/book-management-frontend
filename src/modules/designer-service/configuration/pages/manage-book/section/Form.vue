@@ -118,7 +118,7 @@ export default {
     this.getSubSectionList()
     if (this.editItem) {
       this.formFiled = this.editItem
-      this.formFiled.access_type = this.formFiled.access_type === false ? 'Free' : 'Paid'
+      this.formFiled.access_type = Object.freeze(this.formFiled.access_type === false ? 'Free' : 'Paid')
     }
   },
   computed: {

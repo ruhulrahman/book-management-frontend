@@ -79,7 +79,13 @@
                     <tr style="font-size: 12px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                       <td class="text-left">{{ item.section_name }}</td>
-                      <td class="text-center">{{ item.access_type }}</td>
+                      <td class="text-center">
+                        <b-form-checkbox @change="toggleAccessTypeStatus(item)" v-model="item.access_type" name="check-button" switch>
+                          <span class="badge badge-pill badge-success" v-if="item.access_type">Paid</span>
+                          <span class="badge badge-pill badge-info" v-else>Free</span>
+                        </b-form-checkbox>
+                      <!-- {{ item.access_type }} -->
+                      </td>
                       <td class="text-center">
                         <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
                           <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
@@ -183,6 +189,15 @@ export default {
     async toggleActiveStatus (item) {
       this.loading = true
       var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_book_section_active_status', item)
+      if (result.success) {
+        this.$toast.success({ title: 'Success', message: result.message })
+        this.loadData()
+      }
+      this.loading = false
+    },
+    async toggleAccessTypeStatus (item) {
+      this.loading = true
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_book_section_access_type_active_status', item)
       if (result.success) {
         this.$toast.success({ title: 'Success', message: result.message })
         this.loadData()

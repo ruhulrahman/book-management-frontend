@@ -332,8 +332,6 @@ export default {
       paymentMediaList: [],
       flatPickrConfig: {
         maxDate: 'today',
-        // minDate: 'today',
-        // dateFormat: 'd.M.Y'
         dateFormat: 'd-m-Y'
       }
     }
@@ -352,11 +350,6 @@ export default {
     this.getStatusesWithGroups()
   },
   computed: {
-    // getPayableAmount () {
-    //   this.form.payable_amount = (this.form.grand_total + this.form.vat_amount) - this.form.discount
-    //   const payableAmount = (this.form.grand_total + this.form.vat_amount) - this.form.discount
-    //   return payableAmount
-    // }
   },
   methods: {
     async submitData () {

@@ -30,32 +30,6 @@
               </b-form-group>
             </ValidationProvider>
             </b-col>
-            <!-- <b-col lg="12" md="12" sm="12" xs="12">
-              <ValidationProvider name="Sub Section" vid="sub_parent_id">
-                <b-form-group
-                  label-for="sub_parent_id"
-                  slot-scope="{ valid, errors }"
-                >
-                <template v-slot:label>
-                  Sub Section
-                </template>
-                <b-form-select
-                  plain
-                  v-model="formFiled.sub_parent_id"
-                  :options="subsectionList"
-                  id="sub_parent_id"
-                  :state="errors[0] ? false : (valid ? true : null)"
-                  >
-                <template v-slot:first>
-                <b-form-select-option :value=0>Select</b-form-select-option>
-                </template>
-                </b-form-select>
-               <div class="invalid-feedback">
-                  {{ errors[0] }}
-                </div>
-              </b-form-group>
-            </ValidationProvider>
-            </b-col> -->
             <b-col lg="12" md="12" sm="12" xs="12">
               <ValidationProvider name="Section Name" vid="section_name" rules="required" v-slot="{ errors }">
                 <b-form-group
@@ -144,6 +118,7 @@ export default {
     this.getSubSectionList()
     if (this.editItem) {
       this.formFiled = this.editItem
+      this.formFiled.access_type = this.formFiled.access_type === false ? 'Free' : 'Paid'
     }
   },
   computed: {

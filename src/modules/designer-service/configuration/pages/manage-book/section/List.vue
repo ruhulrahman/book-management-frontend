@@ -158,6 +158,7 @@ export default {
     },
     editData (item) {
       this.editItem = item
+      console.log('item', item)
       this.$refs.editModal.show()
     },
     searchData () {

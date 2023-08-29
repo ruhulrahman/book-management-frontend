@@ -30,8 +30,8 @@
               </b-form-group>
             </ValidationProvider>
             </b-col>
-            <!-- <b-col lg="12" md="12" sm="12" xs="12">
-              <ValidationProvider name="Sub Section" vid="sub_parent_id">
+            <b-col v-if="bookSectionSubParentList.length" lg="12" md="12" sm="12" xs="12">
+              <ValidationProvider name="Sub Section">
                 <b-form-group
                   label-for="sub_parent_id"
                   slot-scope="{ valid, errors }"
@@ -42,7 +42,7 @@
                 <b-form-select
                   plain
                   v-model="formFiled.sub_parent_id"
-                  :options="subsectionList"
+                  :options="bookSectionSubParentList"
                   id="sub_parent_id"
                   :state="errors[0] ? false : (valid ? true : null)"
                   >
@@ -55,7 +55,59 @@
                 </div>
               </b-form-group>
             </ValidationProvider>
-            </b-col> -->
+            </b-col>
+            <b-col v-if="bookSectionSub2ParentList.length" lg="12" md="12" sm="12" xs="12">
+              <ValidationProvider name="Sub 2 Section">
+                <b-form-group
+                  label-for="sub_parent_id"
+                  slot-scope="{ valid, errors }"
+                >
+                <template v-slot:label>
+                  Sub 2 Section
+                </template>
+                <b-form-select
+                  plain
+                  v-model="formFiled.sub2_parent_id"
+                  :options="bookSectionSub2ParentList"
+                  id="sub_parent_id"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  >
+                <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+                </template>
+                </b-form-select>
+               <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+            </b-col>
+            <b-col v-if="bookSectionSub3ParentList.length" lg="12" md="12" sm="12" xs="12">
+              <ValidationProvider name="Sub 2 Section">
+                <b-form-group
+                  label-for="sub_parent_id"
+                  slot-scope="{ valid, errors }"
+                >
+                <template v-slot:label>
+                  Sub 3 Section
+                </template>
+                <b-form-select
+                  plain
+                  v-model="formFiled.sub3_parent_id"
+                  :options="bookSectionSub3ParentList"
+                  id="sub_parent_id"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  >
+                <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+                </template>
+                </b-form-select>
+               <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+            </b-col>
             <b-col lg="12" md="12" sm="12" xs="12">
               <ValidationProvider name="Section Name" vid="section_name" rules="required" v-slot="{ errors }">
                 <b-form-group
@@ -130,11 +182,16 @@ export default {
       formFiled: {
         section_name: '',
         parent_id: 0,
+        sub_parent_id: 0,
+        sub2_parent_id: 0,
+        sub3_parent_id: 0,
         access_type: 'Paid'
       },
       errors: [],
       valid: null,
       loading: false,
+      bookSectionFullList: [],
+      bookSectionTreeList: [],
       bookSectionParentList: [],
       subsectionList: []
     }
@@ -142,9 +199,8 @@ export default {
   created () {
     this.getBookParentListDropDown()
     this.getSubSectionList()
-    if (this.editItem) {
-      this.formFiled = this.editItem
-    }
+  },
+  mounted () {
   },
   computed: {
     accessTypeList: function () {
@@ -153,9 +209,41 @@ export default {
         { value: 'Paid', text: 'Paid' }
       ]
       return list
+    },
+    bookSectionSubParentList: function () {
+      if (this.formFiled.parent_id) {
+        return this.bookSectionFullList.filter(item => item.parent_id === this.formFiled.parent_id)
+      } else {
+        return []
+      }
+    },
+    bookSectionSub2ParentList: function () {
+      if (this.formFiled.sub_parent_id) {
+        return this.bookSectionFullList.filter(item => item.parent_id === this.formFiled.sub_parent_id)
+      } else {
+        return []
+      }
+    },
+    bookSectionSub3ParentList: function () {
+      if (this.formFiled.sub2_parent_id) {
+        return this.bookSectionFullList.filter(item => item.parent_id === this.formFiled.sub2_parent_id)
+      } else {
+        return []
+      }
     }
   },
   methods: {
+    getSubParentById (parentId) {
+      if (!parentId) {
+        return null
+      } else {
+        console.log('parentId', parentId)
+        // console.log('this.bookSectionFullList ===', this.bookSectionFullList)
+        const bookSectionObj = this.bookSectionFullList.find(item => item.value === parentId)
+        console.log('bookSectionObj', bookSectionObj)
+        return bookSectionObj ? bookSectionObj.value : null
+      }
+    },
     async submitData () {
       this.loading = true
       let result = ''
@@ -177,17 +265,48 @@ export default {
       }
     },
     getBookParentListDropDown () {
-      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_section_parent_list', null).then(response => {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_section_full_list', null).then(response => {
         if (response.success) {
-          var data = response.data
-          this.bookSectionParentList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
-            .map((obj, index) => {
-              return { value: obj.value, text: obj.text }
-            })
+          // console.log('response.data', response.data)
+          this.bookSectionFullList = response.data
+          this.bookSectionParentList = this.createNewDropdownList(response.data)
+          console.log('this.bookSectionFullList', this.bookSectionFullList)
+          if (this.editItem) {
+            // this.formFiled = this.editItem
+            // this.formFiled.sub_parent_id = this.getSubParentById(this.editItem.parent_id)
+            // this.formFiled.sub2_parent_id = this.getSubParentById(this.formFiled.sub_parent_id)
+            // this.formFiled.sub3_parent_id = this.getSubParentById(this.formFiled.sub2_parent_id)
+            // if (this.formFiled.sub3_parent_id) {
+
+            // }
+          }
+          console.log('this.formFiled', this.formFiled)
         } else {
-          this.bookSectionParentList = []
+          this.bookSectionFullList = []
         }
       })
+    },
+    createNewDropdownList (list, parentId = null) {
+      const bookSectionList = []
+
+      let mybookSectionList
+
+      if (parentId === null) {
+        mybookSectionList = list.filter(item => item.parent_id === undefined || item.parent_id === null)
+      } else {
+        mybookSectionList = list.filter(item => item.parent_id === parentId)
+      }
+
+      mybookSectionList.map(item => {
+        bookSectionList.push({
+          value: item.value,
+          text: item.text,
+          active: item.active,
+          parent_id: item.parent_id,
+          children: this.createNewDropdownList(list, item.value)
+        })
+      })
+      return bookSectionList
     },
     getSubSectionList () {
       RestApi.getData(baseURL, 'api/v1/admin/ajax/get_sub_section_list', null).then(response => {

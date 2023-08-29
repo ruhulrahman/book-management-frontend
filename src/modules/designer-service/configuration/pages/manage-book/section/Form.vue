@@ -119,6 +119,7 @@ export default {
     if (this.editItem) {
       this.formFiled = this.editItem
       this.formFiled.access_type = Object.freeze(this.formFiled.access_type === false ? 'Free' : 'Paid')
+      this.$emit('loadList', true)
     }
   },
   computed: {

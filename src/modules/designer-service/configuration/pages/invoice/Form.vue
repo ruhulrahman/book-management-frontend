@@ -95,7 +95,7 @@
               </template>
                 <b-form-input
                   id="vat_percent"
-                  v-model="form.vat_percent"
+                  v-model="form.vat_percentage"
                   placeholder="Enter Vat Amount"
                   :state="errors[0] ? false : (valid ? true : null)"
                   oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
@@ -119,6 +119,7 @@
               </template>
                 <b-form-input
                   id="vat_amount"
+                  disabled
                   v-model="form.vat_amount"
                   placeholder="Enter Vat Amount"
                   :state="errors[0] ? false : (valid ? true : null)"
@@ -143,10 +144,11 @@
                 <b-form-input
                   id="discount"
                   v-model="form.discount"
+                  min="0.1"
                   placeholder="Enter discount"
                   :state="errors[0] ? false : (valid ? true : null)"
                   oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
-                  @input="getDiscount()"
+                  @input="updatePayableAmount()"
                 ></b-form-input>
                 <div class="invalid-feedback">
                   {{ errors[0] }}
@@ -313,7 +315,7 @@ export default {
         subcription_plan_id: 0,
         grand_total: 0,
         payment_date: '',
-        vat_percent: 0,
+        vat_percentage: 0,
         vat_amount: 0,
         discount: 0,
         payable_amount: 0,
@@ -337,6 +339,7 @@ export default {
     }
   },
   created () {
+    this.getActiveVatPercentage()
     if (this.editItem) {
       this.form = JSON.parse(this.editItem)
       this.form.payment_date = this.dDateReal(this.editItem.payment_date)
@@ -347,7 +350,6 @@ export default {
     this.getSubscriptionPlanList()
     this.getPaymentMediaData()
     this.getStatusesWithGroups()
-    this.getActiveVatPercentage()
   },
   computed: {
     // getPayableAmount () {
@@ -427,31 +429,29 @@ export default {
         }
       })
     },
-    getActiveVatPercentage () {
+    async getActiveVatPercentage () {
       this.loading = true
-      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_active_vat_percentage').then(response => {
-        if (response.success) {
-          this.form.vat_percent = response.vatPercent
-          this.loading = false
-        } else {
-          this.form.vat_percent = []
-        }
-      })
+      const response = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_active_vat_percentage')
+      this.loading = false
+      if (response.success) {
+        this.form.vat_percentage = response.vatPercent
+      }
     },
     getSubscriptionPlanWiseTotal (planId) {
       const subscriptionPlan = this.subscriptionPlanList.find(item => item.value === planId)
       if (subscriptionPlan) {
         this.form.grand_total = subscriptionPlan.price
-        this.form.vat_amount = parseInt((this.form.grand_total * this.form.vat_percent) / 100).toFixed(2)
+        this.form.vat_amount = parseInt((this.form.grand_total * this.form.vat_percentage) / 100).toFixed(2)
         this.form.payable_amount = this.form.grand_total + parseInt(this.form.vat_amount)
       }
     },
-    getDiscount () {
+    updatePayableAmount () {
       // var grantTotal = parseInt(this.form.grand_total)
       // var vatAmount = parseInt(this.form.vat_amount)
-      var discount = parseInt(this.form.discount)
-      var totalPayableAmount = this.form.payable_amount
-      this.form.payable_amount = totalPayableAmount - discount
+      const discount = this.form.discount ? this.form.discount : 0
+      // var totalPayableAmount = this.form.payable_amount
+      // this.form.payable_amount = totalPayableAmount - discount
+      this.form.payable_amount = (parseFloat(this.form.grand_total) + parseFloat(this.form.vat_amount)) - parseFloat(discount)
     }
   }
 }

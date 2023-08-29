@@ -79,11 +79,11 @@
                   <tbody v-for="(item, index) in listData" :key="index">
                     <tr style="font-size: 11px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-center">{{ item.name }} <br> {{ item.email }} <br> {{ item.phone }}</td>
+                      <td class="text-left">{{ item.name }} <br> {{ item.email }} <br> {{ item.phone }}</td>
                       <td class="text-center">{{ dDate(item.created_at) }}</td>
-                      <td class="text-center">{{  }}</td>
-                      <td class="text-center">{{  }}</td>
-                      <td class="text-center">{{ }}</td>
+                      <td class="text-center">IOS</td>
+                      <td class="text-center">{{ getSubscriptionPlanNameList(item.subcription_plan_id) }}</td>
+                      <td class="text-center">{{ dDate(item.expire_at) }}</td>
                     </tr>
                   </tbody>
                  </template>

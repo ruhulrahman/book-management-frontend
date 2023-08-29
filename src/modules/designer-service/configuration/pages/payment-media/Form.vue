@@ -1,43 +1,43 @@
 <template>
   <b-overlay :show="loading">
     <div class="formBoder">
-    <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
-      <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
-        <b-row>
-          <b-col lg="8" md="8" sm="8" xs="12" offset="2">
-            <ValidationProvider name="Name" vid="name" rules="required" v-slot="{ errors }">
-              <b-form-group
-                class="row"
-                label-cols-sm="12"
-                id="name"
-                label-for="name"
-              >
-              <template v-slot:label>
-                Name
-              </template>
-                <b-form-input
+      <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
+        <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
+          <b-row>
+            <b-col lg="8" md="8" sm="8" xs="12" offset="2">
+              <ValidationProvider name="Name" vid="name" rules="required" v-slot="{ errors }">
+                <b-form-group
+                  class="row"
+                  label-cols-sm="12"
                   id="name"
-                  v-model="formFiled.name"
-                  placeholder="Enter Payment Media Name"
-                  :state="errors[0] ? false : (valid ? true : null)"
-                ></b-form-input>
-                <div class="invalid-feedback">
-                  {{ errors[0] }}
-                </div>
-              </b-form-group>
-            </ValidationProvider>
-          </b-col>
-        </b-row>
-      <div class="row mt-3">
-        <div class="col-sm-3"></div>
-        <div class="col text-right">
-            <b-button type="submit" variant="primary" class="mr-2">{{ SaveButton }}</b-button>
-            &nbsp;
-            <b-button variant="danger" class="mr-1" @click="$bvModal.hide('modal-1')">Cancel</b-button>
+                  label-for="name"
+                >
+                <template v-slot:label>
+                  Name
+                </template>
+                  <b-form-input
+                    id="name"
+                    v-model="formFiled.name"
+                    placeholder="Enter Payment Media Name"
+                    :state="errors[0] ? false : (valid ? true : null)"
+                  ></b-form-input>
+                  <div class="invalid-feedback">
+                    {{ errors[0] }}
+                  </div>
+                </b-form-group>
+              </ValidationProvider>
+            </b-col>
+          </b-row>
+        <div class="row mt-3">
+          <div class="col-sm-3"></div>
+          <div class="col text-right">
+              <b-button type="submit" variant="primary" class="mr-2">{{ SaveButton }}</b-button>
+              &nbsp;
+              <b-button variant="danger" class="mr-1" @click="$bvModal.hide('modal-1')">Cancel</b-button>
+          </div>
         </div>
-      </div>
-     </b-form>
-    </ValidationObserver>
+      </b-form>
+      </ValidationObserver>
     </div>
   </b-overlay>
 </template>

@@ -446,11 +446,7 @@ export default {
       }
     },
     updatePayableAmount () {
-      // var grantTotal = parseInt(this.form.grand_total)
-      // var vatAmount = parseInt(this.form.vat_amount)
       const discount = this.form.discount ? this.form.discount : 0
-      // var totalPayableAmount = this.form.payable_amount
-      // this.form.payable_amount = totalPayableAmount - discount
       this.form.payable_amount = (parseFloat(this.form.grand_total) + parseFloat(this.form.vat_amount)) - parseFloat(discount)
     }
   }

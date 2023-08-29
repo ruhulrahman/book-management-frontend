@@ -199,8 +199,11 @@ export default {
   created () {
     this.getBookParentListDropDown()
     this.getSubSectionList()
-  },
-  mounted () {
+    if (this.editItem) {
+      this.formFiled = this.editItem
+      this.formFiled.access_type = this.formFiled.access_type === false ? 'Free' : 'Paid'
+      this.$emit('loadList', true)
+    }
   },
   computed: {
     accessTypeList: function () {
@@ -273,9 +276,9 @@ export default {
           console.log('this.bookSectionFullList', this.bookSectionFullList)
           if (this.editItem) {
             // this.formFiled = this.editItem
-            // this.formFiled.sub_parent_id = this.getSubParentById(this.editItem.parent_id)
-            // this.formFiled.sub2_parent_id = this.getSubParentById(this.formFiled.sub_parent_id)
-            // this.formFiled.sub3_parent_id = this.getSubParentById(this.formFiled.sub2_parent_id)
+            this.formFiled.sub_parent_id = this.getSubParentById(this.editItem.parent_id)
+            this.formFiled.sub2_parent_id = this.getSubParentById(this.formFiled.sub_parent_id)
+            this.formFiled.sub3_parent_id = this.getSubParentById(this.formFiled.sub2_parent_id)
             // if (this.formFiled.sub3_parent_id) {
 
             // }

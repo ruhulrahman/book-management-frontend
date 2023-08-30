@@ -75,33 +75,36 @@
                       <th scope="col" class="text-center">Action</th>
                     </tr>
                   </thead>
-                  <tbody v-for="(item, index) in listData" :key="index">
-                    <tr style="font-size: 12px;">
-                      <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-left">
-                        <!-- <router-link :to="">{{ item.section_name }}</router-link> -->
-                        <!-- {{ item.section_name }} -->
-                      <!-- <router-link :to="`/designer-service/configuration/section-child/${item.id}`">{{ item.section_name }}</router-link> -->
-                      <span @click="nextRoute(item.id)">{{ item.section_name }}</span>
-                      </td>
-                      <td class="text-center">
-                        <b-form-checkbox @change="deleteConfirmation(item)" v-model="item.access_type" name="check-button" switch>
-                          <span class="badge badge-pill badge-success" v-if="item.access_type">Paid</span>
-                          <span class="badge badge-pill badge-info" v-else>Free</span>
-                        </b-form-checkbox>
-                      <!-- {{ item.access_type }} -->
-                      </td>
-                      <td class="text-center">
-                        <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
-                          <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
-                          <span class="badge badge-pill badge-danger" v-else>InActive</span> -->
-                        </b-form-checkbox>
-                      </td>
-                      <td class="text-center">
-                        <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
-                      </td>
+                  <template v-if="Object.keys(listData).length > 0">
+                    <tbody v-for="(item, index) in listData" :key="index">
+                      <tr style="font-size: 12px;">
+                        <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
+                        <td class="text-left">
+                        <!-- <router-link :to="`/designer-service/configuration/section-child/${item.id}`">{{ item.section_name }}</router-link> -->
+                        <!-- <router-link @click="nextSectionRoute(item.id)">{{ item.section_name }}</router-link> -->
+                        <a href="#" @click.prevent="nextSectionRoute(item.id)">{{ item.section_name }}</a>
+                        </td>
+                        <td class="text-center">
+                          <b-form-checkbox @change="deleteConfirmation(item)" v-model="item.access_type" name="check-button" switch>
+                            <span class="badge badge-pill badge-success" v-if="item.access_type">Paid</span>
+                            <span class="badge badge-pill badge-info" v-else>Free</span>
+                          </b-form-checkbox>
+                        </td>
+                        <td class="text-center">
+                          <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
+                          </b-form-checkbox>
+                        </td>
+                        <td class="text-center">
+                          <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </template>
+                  <template v-else>
+                    <tr>
+                       <td colspan="5" class="text-center">Data Not Found</td>
                     </tr>
-                  </tbody>
+                  </template>
                 </table>
               </div>
             </b-card>
@@ -129,6 +132,7 @@
 <script>
 import Form from './Form.vue'
 import RestApi, { baseURL } from '@/config'
+
 export default {
   components: {
     Form
@@ -167,14 +171,11 @@ export default {
     }
   },
   methods: {
-    nextRoute (id) {
-      // const params = { id: this.$route.params.id }
-      console.log('iddddd', this.$route.params.id)
+    nextSectionRoute (id) {
       this.$router.push({
         path: '/designer-service/configuration/section-child/' + id
       })
       this.loadData()
-      // this.$router.push('/designer-service/configuration/section-child/', params)
     },
     openAddNewModal () {
       this.editItem = ''

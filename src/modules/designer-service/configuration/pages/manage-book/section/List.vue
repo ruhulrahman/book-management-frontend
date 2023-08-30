@@ -186,8 +186,6 @@ export default {
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_section_list', params)
       if (result.success) {
         this.listData = result.data.data
-        // this.data = this.createNewDropdownList(result.data)
-        console.log('listData', this.listData)
         this.paginationData(result.data)
       }
       this.loading = false

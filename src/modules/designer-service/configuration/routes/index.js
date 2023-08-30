@@ -100,6 +100,12 @@ const childRoutes = (prop) => [
     name: prop + 'vat_percent',
     meta: { auth: true, name: 'Editable' },
     component: () => import('../pages/vat-percent/List.vue')
+  },
+  {
+    path: 'book-section',
+    name: prop + 'book_section',
+    meta: { auth: true, name: 'Editable' },
+    component: () => import('../pages/manage-book/section/List.vue')
   }
 ]
 const routes = [

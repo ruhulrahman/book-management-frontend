@@ -170,6 +170,11 @@
                     </a>
                     <ul class="sub-menu">
                         <li style="margin-left: 50px;">
+                            <router-link to="/designer-service/configuration/book-section">
+                               <p>Section</p>
+                            </router-link>
+                        </li>
+                        <li style="margin-left: 50px;">
                             <router-link to="/designer-service/configuration/chapters">
                                <p> Chapters</p>
                             </router-link>

@@ -34,7 +34,7 @@
       <b-card-title>
       <b-row>
         <b-col>
-          <h4 class="card-title mb-0 pl-0">Payment Media Lis</h4>
+          <h4 class="card-title mb-0 pl-0">Payment Media List</h4>
         </b-col>
         <b-col class="text-right">
           <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>

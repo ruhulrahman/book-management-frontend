@@ -78,7 +78,10 @@
                   <tbody v-for="(item, index) in listData" :key="index">
                     <tr style="font-size: 12px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-left">{{ item.section_name }}</td>
+                      <td class="text-left">
+                        <router-link :to="`/designer-service/configuration/section-child/${item.id}`">{{ item.section_name }}</router-link>
+                        <!-- {{ item.section_name }} -->
+                      </td>
                       <td class="text-center">
                         <b-form-checkbox @change="deleteConfirmation(item)" v-model="item.access_type" name="check-button" switch>
                           <span class="badge badge-pill badge-success" v-if="item.access_type">Paid</span>
@@ -183,6 +186,8 @@ export default {
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_section_list', params)
       if (result.success) {
         this.listData = result.data.data
+        // this.data = this.createNewDropdownList(result.data)
+        console.log('listData', this.listData)
         this.paginationData(result.data)
       }
       this.loading = false
@@ -229,6 +234,25 @@ export default {
         this.loadData()
       }
       this.loading = false
+    },
+    createNewDropdownList (list, parentId = null) {
+      const bookSectionList = []
+      let mybookSectionList
+      if (parentId === null) {
+        mybookSectionList = list.filter(item => item.parent_id === undefined || item.parent_id === null)
+      } else {
+        mybookSectionList = list.filter(item => item.parent_id === parentId)
+      }
+      mybookSectionList.map(item => {
+        bookSectionList.push({
+          value: item.value,
+          text: item.section_name,
+          active: item.active,
+          parent_id: item.parent_id,
+          children: this.createNewDropdownList(list, item.value)
+        })
+      })
+      return bookSectionList
     }
   }
 }

@@ -108,6 +108,58 @@
               </b-form-group>
             </ValidationProvider>
             </b-col>
+            <b-col v-if="bookSectionSub4ParentList.length" lg="12" md="12" sm="12" xs="12">
+              <ValidationProvider name="Sub 2 Section">
+                <b-form-group
+                  label-for="sub_parent_id"
+                  slot-scope="{ valid, errors }"
+                >
+                <template v-slot:label>
+                  Sub 4 Section
+                </template>
+                <b-form-select
+                  plain
+                  v-model="formFiled.sub4_parent_id"
+                  :options="bookSectionSub4ParentList"
+                  id="sub_parent_id"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  >
+                <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+                </template>
+                </b-form-select>
+               <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+            </b-col>
+            <b-col v-if="bookSectionSub5ParentList.length" lg="12" md="12" sm="12" xs="12">
+              <ValidationProvider name="Sub 2 Section">
+                <b-form-group
+                  label-for="sub_parent_id"
+                  slot-scope="{ valid, errors }"
+                >
+                <template v-slot:label>
+                  Sub 5 Section
+                </template>
+                <b-form-select
+                  plain
+                  v-model="formFiled.sub5_parent_id"
+                  :options="bookSectionSub5ParentList"
+                  id="sub_parent_id"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  >
+                <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+                </template>
+                </b-form-select>
+               <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+            </b-col>
             <b-col lg="12" md="12" sm="12" xs="12">
               <ValidationProvider name="Section Name" vid="section_name" rules="required" v-slot="{ errors }">
                 <b-form-group
@@ -185,6 +237,8 @@ export default {
         sub_parent_id: 0,
         sub2_parent_id: 0,
         sub3_parent_id: 0,
+        sub4_parent_id: 0,
+        sub5_parent_id: 0,
         access_type: 'Paid'
       },
       errors: [],
@@ -198,7 +252,6 @@ export default {
   },
   created () {
     this.getBookParentListDropDown()
-    this.getSubSectionList()
     if (this.editItem) {
       this.formFiled = this.editItem
       this.formFiled.access_type = this.formFiled.access_type === false ? 'Free' : 'Paid'
@@ -233,6 +286,20 @@ export default {
       } else {
         return []
       }
+    },
+    bookSectionSub4ParentList: function () {
+      if (this.formFiled.sub3_parent_id) {
+        return this.bookSectionFullList.filter(item => item.parent_id === this.formFiled.sub3_parent_id)
+      } else {
+        return []
+      }
+    },
+    bookSectionSub5ParentList: function () {
+      if (this.formFiled.sub4_parent_id) {
+        return this.bookSectionFullList.filter(item => item.parent_id === this.formFiled.sub4_parent_id)
+      } else {
+        return []
+      }
     }
   },
   methods: {
@@ -240,10 +307,7 @@ export default {
       if (!parentId) {
         return null
       } else {
-        console.log('parentId', parentId)
-        // console.log('this.bookSectionFullList ===', this.bookSectionFullList)
         const bookSectionObj = this.bookSectionFullList.find(item => item.value === parentId)
-        console.log('bookSectionObj', bookSectionObj)
         return bookSectionObj ? bookSectionObj.parent_id : null
       }
     },
@@ -270,14 +334,16 @@ export default {
     getBookParentListDropDown () {
       RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_section_full_list', null).then(response => {
         if (response.success) {
-          // console.log('response.data', response.data)
           this.bookSectionFullList = response.data
+          console.log('bookSectionFullList', this.bookSectionFullList)
           this.bookSectionParentList = this.createNewDropdownList(response.data)
-          // console.log('this.bookSectionFullList', this.bookSectionFullList)
           if (this.editItem) {
+            console.log('parentId', this.bookSectionParentList)
             this.formFiled.sub_parent_id = this.getSubParentById(this.editItem.parent_id)
             this.formFiled.sub2_parent_id = this.getSubParentById(this.formFiled.sub_parent_id)
             this.formFiled.sub3_parent_id = this.getSubParentById(this.formFiled.sub2_parent_id)
+            this.formFiled.sub4_parent_id = this.getSubParentById(this.formFiled.sub3_parent_id)
+            this.formFiled.sub5_parent_id = this.getSubParentById(this.formFiled.sub4_parent_id)
             if (this.formFiled.sub2_parent_id) {
               this.formFiled.parent_id = this.formFiled.sub2_parent_id
             } else if (this.formFiled.sub_parent_id) {
@@ -286,7 +352,6 @@ export default {
               this.formFiled.sub_parent_id = parentId
             }
           }
-          // console.log('this.formFiled', this.formFiled)
         } else {
           this.bookSectionFullList = []
         }
@@ -313,19 +378,6 @@ export default {
         })
       })
       return bookSectionList
-    },
-    getSubSectionList () {
-      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_sub_section_list', null).then(response => {
-        if (response.success) {
-          var data = response.data
-          this.subsectionList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
-            .map((obj, index) => {
-              return { value: obj.value, text: obj.text }
-            })
-        } else {
-          this.subsectionList = []
-        }
-      })
     }
   }
 }

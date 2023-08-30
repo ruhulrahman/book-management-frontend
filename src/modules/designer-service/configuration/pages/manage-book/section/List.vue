@@ -78,9 +78,12 @@
                   <tbody v-for="(item, index) in listData" :key="index">
                     <tr style="font-size: 12px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-left">{{ item.section_name }}</td>
+                      <td class="text-left">
+                        <router-link :to="`/designer-service/configuration/section-child/${item.id}`">{{ item.section_name }}</router-link>
+                        <!-- {{ item.section_name }} -->
+                      </td>
                       <td class="text-center">
-                        <b-form-checkbox @change="toggleAccessTypeStatus(item)" v-model="item.access_type" name="check-button" switch>
+                        <b-form-checkbox @change="deleteConfirmation(item)" v-model="item.access_type" name="check-button" switch>
                           <span class="badge badge-pill badge-success" v-if="item.access_type">Paid</span>
                           <span class="badge badge-pill badge-info" v-else>Free</span>
                         </b-form-checkbox>
@@ -183,6 +186,8 @@ export default {
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_section_list', params)
       if (result.success) {
         this.listData = result.data.data
+        // this.data = this.createNewDropdownList(result.data)
+        console.log('listData', this.listData)
         this.paginationData(result.data)
       }
       this.loading = false
@@ -196,7 +201,32 @@ export default {
       }
       this.loading = false
     },
-    async toggleAccessTypeStatus (item) {
+    deleteConfirmation (item) {
+      this.$swal({
+        title: 'Are you sure to change access type ?',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        focusConfirm: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // declare confirmed method to hit api
+          this.accessTypeStatus(item)
+        } else {
+          this.listData = this.listData.map(item2 => {
+            if (item2.id === item.id) {
+              if (item2.access_type && item.access_type) {
+                item2.access_type = false
+              } else {
+                item2.access_type = true
+              }
+            }
+            return item2
+          })
+        }
+      })
+    },
+    async accessTypeStatus (item) {
       this.loading = true
       var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_book_section_access_type_active_status', item)
       if (result.success) {
@@ -204,6 +234,25 @@ export default {
         this.loadData()
       }
       this.loading = false
+    },
+    createNewDropdownList (list, parentId = null) {
+      const bookSectionList = []
+      let mybookSectionList
+      if (parentId === null) {
+        mybookSectionList = list.filter(item => item.parent_id === undefined || item.parent_id === null)
+      } else {
+        mybookSectionList = list.filter(item => item.parent_id === parentId)
+      }
+      mybookSectionList.map(item => {
+        bookSectionList.push({
+          value: item.value,
+          text: item.section_name,
+          active: item.active,
+          parent_id: item.parent_id,
+          children: this.createNewDropdownList(list, item.value)
+        })
+      })
+      return bookSectionList
     }
   }
 }

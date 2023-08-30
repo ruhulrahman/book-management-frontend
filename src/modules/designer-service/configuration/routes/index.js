@@ -106,6 +106,12 @@ const childRoutes = (prop) => [
     name: prop + 'book_section',
     meta: { auth: true, name: 'Editable' },
     component: () => import('../pages/manage-book/section/List.vue')
+  },
+  {
+    path: 'section-child/:id',
+    name: prop + 'section_child',
+    meta: { auth: true, name: 'Editable' },
+    component: () => import('../pages/manage-book/section/sectionChild.vue')
   }
 ]
 const routes = [

@@ -244,7 +244,7 @@ export default {
         // console.log('this.bookSectionFullList ===', this.bookSectionFullList)
         const bookSectionObj = this.bookSectionFullList.find(item => item.value === parentId)
         console.log('bookSectionObj', bookSectionObj)
-        return bookSectionObj ? bookSectionObj.value : null
+        return bookSectionObj ? bookSectionObj.parent_id : null
       }
     },
     async submitData () {
@@ -273,17 +273,20 @@ export default {
           // console.log('response.data', response.data)
           this.bookSectionFullList = response.data
           this.bookSectionParentList = this.createNewDropdownList(response.data)
-          console.log('this.bookSectionFullList', this.bookSectionFullList)
+          // console.log('this.bookSectionFullList', this.bookSectionFullList)
           if (this.editItem) {
-            // this.formFiled = this.editItem
             this.formFiled.sub_parent_id = this.getSubParentById(this.editItem.parent_id)
             this.formFiled.sub2_parent_id = this.getSubParentById(this.formFiled.sub_parent_id)
             this.formFiled.sub3_parent_id = this.getSubParentById(this.formFiled.sub2_parent_id)
-            // if (this.formFiled.sub3_parent_id) {
-
-            // }
+            if (this.formFiled.sub2_parent_id) {
+              this.formFiled.parent_id = this.formFiled.sub2_parent_id
+            } else if (this.formFiled.sub_parent_id) {
+              const parentId = this.formFiled.parent_id
+              this.formFiled.parent_id = this.formFiled.sub_parent_id
+              this.formFiled.sub_parent_id = parentId
+            }
           }
-          console.log('this.formFiled', this.formFiled)
+          // console.log('this.formFiled', this.formFiled)
         } else {
           this.bookSectionFullList = []
         }

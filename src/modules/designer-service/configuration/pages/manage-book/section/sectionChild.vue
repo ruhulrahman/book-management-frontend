@@ -1,8 +1,8 @@
 <template>
   <div class="section-wrapper">
-    <!-- <div class="breadcrumb-wrapper">
+    <div class="breadcrumb-wrapper">
       <b-breadcrumb class="custom-bread"></b-breadcrumb>
-    </div> -->
+    </div>
       <div class="form-wrapper">
       <b-card title="Book Section Search">
           <b-card-text>

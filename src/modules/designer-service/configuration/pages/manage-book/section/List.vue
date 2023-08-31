@@ -1,8 +1,13 @@
 <template>
   <div class="section-wrapper">
-    <div class="breadcrumb-wrapper">
-      <b-breadcrumb class="custom-bread"></b-breadcrumb>
-    </div>
+    <b-breadcrumb>
+      <b-breadcrumb-item to="/designer-service/configuration/dashboard">
+        <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
+        Dashboard
+      </b-breadcrumb-item>
+      <b-breadcrumb-item to="/designer-service/configuration/book-section">Manage Book</b-breadcrumb-item>
+      <b-breadcrumb-item active>Section</b-breadcrumb-item>
+    </b-breadcrumb>
     <!-- <template>
       <b-breadcrumb :items="breadcrumbs"></b-breadcrumb>
      </template> -->

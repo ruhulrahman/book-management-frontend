@@ -1,8 +1,14 @@
 <template>
   <div class="section-wrapper">
-    <div class="breadcrumb-wrapper">
-      <b-breadcrumb class="custom-bread"></b-breadcrumb>
-    </div>
+    <b-breadcrumb>
+      <b-breadcrumb-item to="/designer-service/configuration/dashboard">
+        <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
+        Dashboard
+      </b-breadcrumb-item>
+      <b-breadcrumb-item to="/designer-service/configuration/book-section">Manage Book</b-breadcrumb-item>
+      <b-breadcrumb-item to="/designer-service/configuration/book-section">Section</b-breadcrumb-item>
+      <b-breadcrumb-item active>Child Section</b-breadcrumb-item>
+    </b-breadcrumb>
       <div class="form-wrapper">
       <b-card title="Book Section Search">
           <b-card-text>

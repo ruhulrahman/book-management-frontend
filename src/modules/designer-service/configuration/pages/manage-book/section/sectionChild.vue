@@ -7,6 +7,8 @@
       </b-breadcrumb-item>
       <b-breadcrumb-item to="/designer-service/configuration/book-section">Manage Book</b-breadcrumb-item>
       <b-breadcrumb-item to="/designer-service/configuration/book-section">Section</b-breadcrumb-item>
+      <b-breadcrumb-item to="/designer-service/configuration/book-section" v-if="breadcrumb.parent">{{ cn(breadcrumb, 'parent.section_name') }}</b-breadcrumb-item>
+      <b-breadcrumb-item @click="gotoCurrentSection(breadcrumb)">{{ cn(breadcrumb, 'section_name') }}</b-breadcrumb-item>
       <b-breadcrumb-item active>Child Section</b-breadcrumb-item>
     </b-breadcrumb>
       <div class="form-wrapper">
@@ -76,6 +78,7 @@
                     <tr style="font-size: 13px;">
                       <th scope="col" class="text-center">SL</th>
                       <th scope="col" class="text-center">Section Name</th>
+                      <th scope="col" class="text-center">Parent</th>
                       <th scope="col" class="text-center">Access Type</th>
                       <th scope="col" class="text-center">Active</th>
                       <th scope="col" class="text-center">Action</th>
@@ -89,6 +92,9 @@
                         <!-- <router-link :to="`/designer-service/configuration/section-child/${item.id}`">{{ item.section_name }}</router-link> -->
                         <!-- <router-link @click="nextSectionRoute(item.id)">{{ item.section_name }}</router-link> -->
                         <a href="#" @click.prevent="nextSectionRoute(item.id)">{{ item.section_name }}</a>
+                        </td>
+                        <td class="text-left">
+                          {{ item.parent.section_name }}
                         </td>
                         <td class="text-center">
                           <b-form-checkbox @change="deleteConfirmation(item)" v-model="item.access_type" name="check-button" switch>
@@ -156,6 +162,7 @@ export default {
       },
       value: '',
       listData: [],
+      breadcrumb: '',
       loading: false,
       editItem: ''
     }
@@ -177,6 +184,20 @@ export default {
     }
   },
   methods: {
+    gotoCurrentSection (breadcrumb) {
+      if (breadcrumb.parent_id) {
+        const router = this.$router.resolve(`/designer-service/configuration/section-child/${breadcrumb.parent_id}`)
+        window.location.assign(router.href)
+      } else {
+        this.$router.push('/designer-service/configuration/book-section')
+      }
+      this.loadData()
+    },
+    gotoParentSection (breadcrumb) {
+      const router = this.$router.resolve(`/designer-service/configuration/section-child/${breadcrumb.parent_id}`)
+      window.location.assign(router.href)
+      this.loadData()
+    },
     nextSectionRoute (id) {
       this.$router.push({
         path: '/designer-service/configuration/section-child/' + id
@@ -210,6 +231,7 @@ export default {
       // console.log('params', params)
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_category_wise_subcategory_list', params)
       if (result.success) {
+        this.breadcrumb = result.breadcrumb
         this.listData = result.data.data
         // this.data = this.createNewDropdownList(result.data)
         console.log('listData', this.listData)

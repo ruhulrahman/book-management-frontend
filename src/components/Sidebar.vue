@@ -175,6 +175,11 @@
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
+                            <router-link to="/designer-service/configuration/book-page">
+                               <p>Book Page</p>
+                            </router-link>
+                        </li>
+                        <li style="margin-left: 50px;">
                             <router-link to="/designer-service/configuration/chapters">
                                <p> Chapters</p>
                             </router-link>

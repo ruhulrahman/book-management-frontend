@@ -80,6 +80,7 @@
                       <th scope="col" class="text-center">SL</th>
                       <th scope="col" class="text-center">Page No</th>
                       <th scope="col" class="text-center">Page Type</th>
+                      <th scope="col" class="text-center">Content</th>
                       <th scope="col" class="text-center">Active</th>
                       <th scope="col" class="text-center">Action</th>
                     </tr>
@@ -97,6 +98,11 @@
                         </template>
                         <template v-if="item.page_type === 'table_of_contents'">
                           Table Of Contents
+                        </template>
+                      </td>
+                      <td class="text-center">
+                        <template v-if="item.page_type === 'main_body'">
+                          <button><router-link to="/designer-service/configuration/book-content-upload"><i class="ri-add-line"></i></router-link></button>
                         </template>
                       </td>
                       <td class="text-center">
@@ -195,6 +201,7 @@ export default {
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_page_no_list', params)
       if (result.success) {
         this.listData = result.data.data
+        console.log('listData', this.listData)
         this.paginationData(result.data)
       }
       this.loading = false

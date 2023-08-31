@@ -180,6 +180,11 @@
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
+                            <router-link to="/designer-service/configuration/section-note">
+                               <p>Section Note</p>
+                            </router-link>
+                        </li>
+                        <li style="margin-left: 50px;">
                             <router-link to="/designer-service/configuration/chapters">
                                <p> Chapters</p>
                             </router-link>

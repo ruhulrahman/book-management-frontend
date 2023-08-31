@@ -127,6 +127,24 @@ const childRoutes = (prop) => [
       name: 'Editable'
     },
     component: () => import('../pages/manage-book/book-page/List.vue')
+  },
+  {
+    path: 'book-content-upload',
+    name: prop + 'book_content_upload',
+    meta: {
+      auth: true,
+      name: 'Editable'
+    },
+    component: () => import('../pages/manage-book/book-page/Content.vue')
+  },
+  {
+    path: 'section-note',
+    name: prop + 'section-note',
+    meta: {
+      auth: true,
+      name: 'Editable'
+    },
+    component: () => import('../pages/manage-book/section-notes/List.vue')
   }
 ]
 const routes = [

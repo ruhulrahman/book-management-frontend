@@ -141,7 +141,7 @@ export default {
       // form data
       search: {
         page_no: '',
-        page_type: ''
+        page_type: 0
       },
       value: '',
       listData: [],
@@ -177,7 +177,7 @@ export default {
     clearData () {
       this.search = {
         page_no: '',
-        page_type: ''
+        page_type: 0
       }
       this.loadData()
     },

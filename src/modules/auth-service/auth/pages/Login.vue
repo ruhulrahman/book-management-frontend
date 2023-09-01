@@ -83,6 +83,11 @@ export default {
     }
   },
   created () {
+    var apiToken = localStorage.getItem('access_token')
+
+    if (apiToken) {
+      this.$router.replace('/designer-service/configuration/dashboard')
+    }
   },
   methods: {
     async loginData () {
@@ -92,6 +97,7 @@ export default {
       if (result.success) {
         this.$toast.success({ title: 'Success', message: 'You logedin successfully' })
         localStorage.setItem('access_token', result.access_token)
+        localStorage.setItem('api_token', result.access_token)
         this.$store.dispatch('Auth/setAccessToken', result.access_token)
         this.$router.push('/designer-service/configuration/dashboard')
       }

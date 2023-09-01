@@ -115,4 +115,16 @@ const router = new VueRouter({
   routes
 })
 
+router.beforeEach((to, from, next) => {
+  var apiToken = localStorage.getItem('access_token')
+
+  if (to.matched.some(record => record.meta.auth) && !apiToken) {
+    sessionStorage.setItem('redirectPath', to.path)
+    next('/')
+    // next({ name: 'account-signin', query: { next: to.fullPath } })
+  } else {
+    next()
+  }
+})
+
 export default router

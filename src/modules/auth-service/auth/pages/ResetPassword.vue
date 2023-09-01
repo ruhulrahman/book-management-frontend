@@ -91,6 +91,13 @@ export default {
   // created () {
   //   this.tokenWiseEmailGet()
   // },
+  created () {
+    var apiToken = localStorage.getItem('access_token')
+
+    if (apiToken) {
+      this.$router.replace('/designer-service/configuration/dashboard')
+    }
+  },
   mounted () {
     this.tokenWiseEmailGet()
   },

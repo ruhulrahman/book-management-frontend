@@ -65,6 +65,13 @@ export default {
       valid: null
     }
   },
+  created () {
+    var apiToken = localStorage.getItem('access_token')
+
+    if (apiToken) {
+      this.$router.replace('/designer-service/configuration/dashboard')
+    }
+  },
   methods: {
     async forgotPassword () {
       this.loading = true

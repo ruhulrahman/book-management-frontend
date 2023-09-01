@@ -6,6 +6,9 @@
           <b-col>
             <h4 class="card-title mb-0 pl-0">Content Upload</h4>
           </b-col>
+          <b-col>
+             <p>Added content on page - {{ pageNo }}</p>
+          </b-col>
           <b-col class="text-right">
             <b-button size="sm" variant="info" @click="previousRouter()"><i class="ri-arrow-left-line"></i>back</b-button>
           </b-col>
@@ -68,9 +71,8 @@
                       id="checkbox-1"
                       v-model="form.section_continuation"
                       name="checkbox-1"
-                      value="accepted"
-                      unchecked-value="not_accepted"
-                      @input="addMoreSectionContiunation()"
+                      value="A"
+                      unchecked-value="Null"
                     >
                       Continue to Next Page
                     </b-form-checkbox>
@@ -140,9 +142,8 @@
                         id="checkbox-1"
                         v-model="info.section_continuation"
                         name="checkbox-1"
-                        value="accepted"
-                        unchecked-value="not_accepted"
-                        @input="addMoreSectionContiunation()"
+                        value="A"
+                        unchecked-value="Null"
                       >
                         Continue to Next Page
                       </b-form-checkbox>
@@ -155,7 +156,7 @@
             <b-row class="text-right">
               <b-col>
                 <b-button type="submit" variant="success" class="mr-2 btn-sm">Complete & Save</b-button>
-                <b-button @click="addMore()" variant="info" class="mr-2 btn-sm"><i class="ri-add-circle-line"></i> Add More</b-button>
+                <b-button @click="addMore()" v-if="form.section_continuation !== 'A'" variant="info" class="mr-2 btn-sm"><i class="ri-add-circle-line"></i> Add More</b-button>
                 <!-- <b-button @click="goToComp()" variant="danger" class="mr-2 btn-sm">Cancel</b-button> -->
               </b-col>
             </b-row>
@@ -196,7 +197,8 @@ export default {
         { value: 5, text: 'chapter-5' }
       ],
       sectionParentList: [],
-      value: null
+      value: null,
+      pageNo: null
       // options: [{
       //   id: 'a',
       //   label: 'a1',
@@ -218,6 +220,8 @@ export default {
   },
   created () {
     this.getBookParentListDropDown()
+    this.pageNo = this.$route.params.id
+    console.log('pageNo', this.pageNo)
   },
   computed: {
   },
@@ -225,7 +229,8 @@ export default {
     addMore () {
       const tmpData = {
         page_content: '',
-        section_id: ''
+        section_id: null,
+        page_no_id: this.pageNo
       }
       if (tmpData) {
         this.form.addMoreDetails.push(tmpData)
@@ -237,10 +242,11 @@ export default {
     async submitData () {
       this.loading = true
       let result = ''
+      const params = Object.assign({}, this.form, { page_no_id: this.$route.params.id })
       if (this.form.id) {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_book_page_no_data', this.form)
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_book_page_no_data', params)
       } else {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_page_no_data', this.form)
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_content_data', params)
       }
       if (result.success) {
         this.$emit('loadList', true)
@@ -248,8 +254,12 @@ export default {
           title: 'Success',
           message: result.message
         })
-        this.$bvModal.hide('modal-1')
-        this.loading = false
+        if (this.form.section_continuation === 'A') {
+          this.$bvModal.hide('modal-1')
+          this.loading = false
+        } else {
+          this.$router.push('/book-page')
+        }
       } else {
         this.$refs.form.setErrors(result.errors)
       }

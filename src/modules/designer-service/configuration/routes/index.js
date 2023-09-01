@@ -135,7 +135,8 @@ const childRoutes = (prop) => [
       auth: true,
       name: 'Editable'
     },
-    component: () => import('../pages/manage-book/book-page/Content.vue')
+    component: () => import('../pages/manage-book/book-page/Content.vue'),
+    props: true
   },
   {
     path: 'section-note',

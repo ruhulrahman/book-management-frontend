@@ -1,15 +1,15 @@
 const childRoutes = (prop) => [
   {
-    path: 'template-one',
-    name: prop + 'template_one',
-    meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/template-one/List.vue')
-  },
-  {
     path: 'dashboard',
     name: prop + 'dashboard',
     meta: { auth: true, name: 'Editable' },
     component: () => import('../pages/Dashboard.vue')
+  },
+  {
+    path: 'template-one',
+    name: prop + 'template_one',
+    meta: { auth: true, name: 'Editable' },
+    component: () => import('../pages/template-one/List.vue')
   },
   {
     path: 'user',

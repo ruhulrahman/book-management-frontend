@@ -10,7 +10,7 @@
             <CollapseMenu :items="items" :open="true" :horizontal="horizontal" :sidebarGroupTitle="sidebarGroupTitle"/>
             <ul>
                 <li>
-                    <router-link to="/designer-service/configuration/dashboard">
+                    <router-link to="/dashboard">
                         <a href="">
                             <div>
                                 <svg id="Layer_1" data-name="Layer 1"
@@ -24,7 +24,7 @@
                     </router-link>
                 </li>
                 <!-- <li>
-                    <router-link to="/designer-service/configuration/manage-book">
+                    <router-link to="/manage-book">
                         <a href="">
                             <div>
                                 <svg id="Layer_1" data-name="Layer 1"
@@ -49,19 +49,19 @@
                     </a>
                     <ul class="sub-menu">
                         <li style="margin-left: 50px;">
-                            <router-link to="/designer-service/configuration/permission">
+                            <router-link to="/permission">
                                <p>Permission</p>
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
-                            <router-link to="/designer-service/configuration/role">
+                            <router-link to="/role">
                                 <p>Role</p>
                             </router-link>
                         </li>
                     </ul>
                 </li>
                 <li>
-                    <router-link to="/designer-service/configuration/subscription-plan">
+                    <router-link to="/subscription-plan">
                         <a href="">
                             <div>
                                 <svg id="Layer_1" data-name="Layer 1"
@@ -75,7 +75,7 @@
                     </router-link>
                 </li>
                 <li>
-                  <router-link to="/designer-service/configuration/faq">
+                  <router-link to="/faq">
                     <a href="">
                         <div>
                             <svg id="Layer_1" data-name="Layer 1"
@@ -89,7 +89,7 @@
                   </router-link>
                 </li>
                 <li>
-                  <router-link to="/designer-service/configuration/page">
+                  <router-link to="/page">
                     <a href="">
                         <div>
                             <svg id="Layer_1" data-name="Layer 1"
@@ -103,7 +103,7 @@
                   </router-link>
                 </li>
                 <li>
-                  <router-link to="/designer-service/configuration/payment-media">
+                  <router-link to="/payment-media">
                     <a href="">
                         <div>
                             <svg id="Layer_1" data-name="Layer 1"
@@ -117,7 +117,7 @@
                   </router-link>
                 </li>
                 <li>
-                  <router-link to="/designer-service/configuration/vat-percent">
+                  <router-link to="/vat-percent">
                     <a href="">
                         <div>
                             <svg id="Layer_1" data-name="Layer 1"
@@ -131,7 +131,7 @@
                   </router-link>
                 </li>
                 <li>
-                  <router-link to="/designer-service/configuration/invoice">
+                  <router-link to="/invoice">
                     <a href="">
                         <div>
                             <svg id="Layer_1" data-name="Layer 1"
@@ -145,7 +145,7 @@
                   </router-link>
                 </li>
                 <li>
-                  <router-link to="/designer-service/configuration/user">
+                  <router-link to="/user">
                     <a href="">
                         <div>
                             <svg id="Layer_1" data-name="Layer 1"
@@ -170,34 +170,34 @@
                     </a>
                     <ul class="sub-menu">
                         <li style="margin-left: 50px;">
-                            <router-link to="/designer-service/configuration/book-section">
+                            <router-link to="/book-section">
                                <p>Section</p>
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
-                            <router-link to="/designer-service/configuration/book-page">
+                            <router-link to="/book-page">
                                <p>Book Page</p>
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
-                            <router-link to="/designer-service/configuration/section-note">
+                            <router-link to="/section-note">
                                <p>Section Note</p>
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
-                            <router-link to="/designer-service/configuration/chapters">
+                            <router-link to="/chapters">
                                <p> Chapters</p>
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
-                            <router-link to="/designer-service/configuration/sub-chapters">
+                            <router-link to="/sub-chapters">
                                 <p>Subchapters</p>
                             </router-link>
                         </li>
                     </ul>
                 </li>
                 <li>
-                    <router-link to="/designer-service/configuration/admin">
+                    <router-link to="/admin">
                         <a href="">
                             <div>
                                 <svg id="Layer_1" data-name="Layer 1"
@@ -211,7 +211,7 @@
                     </router-link>
                 </li>
                 <li>
-                    <router-link to="/designer-service/configuration/payment">
+                    <router-link to="/payment">
                         <a href="">
                             <div>
                                 <svg id="Layer_1" data-name="Layer 1"
@@ -225,7 +225,7 @@
                     </router-link>
                 </li>
                 <li>
-                    <router-link to="/designer-service/configuration/cart">
+                    <router-link to="/cart">
                         <a href="">
                             <div>
                                 <svg id="Layer_1" data-name="Layer 1"

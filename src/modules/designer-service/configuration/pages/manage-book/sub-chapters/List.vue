@@ -53,7 +53,7 @@
                   <td class="text-center">Test-1</td>
                   <td class="text-center">1-5</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -65,7 +65,7 @@
                   <td class="text-center">Test-2</td>
                   <td class="text-center">5-10</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -77,7 +77,7 @@
                   <td class="text-center">Test Data</td>
                   <td class="text-center">15-25</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -89,7 +89,7 @@
                   <td class="text-center">Test Data-4</td>
                   <td class="text-center">30-35</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -101,7 +101,7 @@
                   <td class="text-center">Test Data-4</td>
                   <td class="text-center">30-35</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -113,7 +113,7 @@
                   <td class="text-center">Test Data-4</td>
                   <td class="text-center">30-35</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -225,7 +225,7 @@
                   <td class="text-center">Test Data-4</td>
                   <td class="text-center">30-35</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -237,7 +237,7 @@
                   <td class="text-center">Test Data-4</td>
                   <td class="text-center">30-35</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -349,7 +349,7 @@
                   <td class="text-center">Test Data-4</td>
                   <td class="text-center">30-35</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>
@@ -361,7 +361,7 @@
                   <td class="text-center">Test Data-4</td>
                   <td class="text-center">30-35</td>
                   <td class="text-center">
-                    <router-link to="/designer-service/configuration/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
+                    <router-link to="/sub-chapters-form" class="action-btn edit"><i class="ri-pencil-fill"></i></router-link>
                     <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
                     <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a>
                   </td>

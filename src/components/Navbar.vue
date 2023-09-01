@@ -130,7 +130,8 @@ export default {
       EventBus.$emit('toggleNav', this.toggle)
     },
     goToLoginPage () {
-      this.$router.push('/auth-service/auth/login')
+      localStorage.removeItem('access_token')
+      this.$router.push('/login')
     }
   }
 }

@@ -4,11 +4,11 @@
       <b-breadcrumb class="custom-bread"></b-breadcrumb>
     </div> -->
     <b-breadcrumb>
-      <b-breadcrumb-item to="/designer-service/configuration/dashboard">
+      <b-breadcrumb-item to="/dashboard">
         <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
         Dashboard
       </b-breadcrumb-item>
-      <b-breadcrumb-item to="/designer-service/configuration/book-page">Manage Book</b-breadcrumb-item>
+      <b-breadcrumb-item to="/book-page">Manage Book</b-breadcrumb-item>
       <b-breadcrumb-item active>Book Page</b-breadcrumb-item>
     </b-breadcrumb>
       <div class="form-wrapper">
@@ -102,7 +102,7 @@
                       </td>
                       <td class="text-center">
                         <template v-if="item.page_type === 'main_body'">
-                          <button><router-link to="/designer-service/configuration/book-content-upload"><i class="ri-add-line"></i></router-link></button>
+                          <button><router-link to="/book-content-upload"><i class="ri-add-line"></i></router-link></button>
                         </template>
                       </td>
                       <td class="text-center">

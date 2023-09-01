@@ -149,11 +149,11 @@ const childRoutes = (prop) => [
 ]
 const routes = [
   {
-    path: '/designer-service/configuration',
+    path: '/',
     name: 'designer_service.configuration',
     component: () => import('@/layouts/DesignerLayout.vue'),
     // meta: { auth: true },
-    children: childRoutes('designer_service.configuration')
+    children: childRoutes('')
   }
 ]
 

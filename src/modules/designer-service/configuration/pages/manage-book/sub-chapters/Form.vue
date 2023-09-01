@@ -162,7 +162,7 @@ export default {
   },
   methods: {
     goToComp () {
-      this.$router.push('/designer-service/configuration/sub-chapters')
+      this.$router.push('/sub-chapters')
     }
   }
 }

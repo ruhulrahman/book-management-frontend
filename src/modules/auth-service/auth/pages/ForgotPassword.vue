@@ -39,9 +39,9 @@
                         </b-col>
                       </b-row>
                       <b-button block type="submit" class="my-4" variant="primary">Send Reset Link</b-button>
-                      <h6 style="text-align: center;"><router-link to="/auth-service/auth/login">Back to Login</router-link></h6>
+                      <h6 style="text-align: center;"><router-link to="/login">Back to Login</router-link></h6>
                       <br>
-                      <p>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></p>
+                      <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p>
                     </b-form>
                   </ValidationObserver>
                 </b-card>
@@ -69,7 +69,7 @@ export default {
     var apiToken = localStorage.getItem('access_token')
 
     if (apiToken) {
-      this.$router.replace('/designer-service/configuration/dashboard')
+      this.$router.replace('/dashboard')
     }
   },
   methods: {
@@ -83,7 +83,7 @@ export default {
           message: 'Forgot Password completed successfully',
           color: '#D6E09B'
         })
-        this.$router.push('/auth-service/auth/forgot-password')
+        this.$router.push('/forgot-password')
       } else {
         this.$refs.form.setErrors(result.errors)
         this.$toast.error({

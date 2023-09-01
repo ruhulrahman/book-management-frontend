@@ -130,7 +130,7 @@
                   </b-col>
                   </b-row>
                   <b-button block type="submit" class="mb-2" variant="primary">SignUp</b-button>
-                  <small class="text-light">Already have an account?<router-link to="/auth-service/auth/login" class="text-light"> Sign in instead</router-link></small>
+                  <small class="text-light">Already have an account?<router-link to="/login" class="text-light"> Sign in instead</router-link></small>
                   </b-form>
                 </ValidationObserver>
               </b-card>
@@ -169,7 +169,7 @@ export default {
     var apiToken = localStorage.getItem('access_token')
 
     if (apiToken) {
-      this.$router.replace('/designer-service/configuration/dashboard')
+      this.$router.replace('/dashboard')
     }
   },
   methods: {
@@ -180,7 +180,7 @@ export default {
       this.loading = false
       if (result.success) {
         ref.$toast.success({ title: 'Success', message: result.message })
-        ref.$router.push('/auth-service/auth/login')
+        ref.$router.push('/login')
       }
     }
   }

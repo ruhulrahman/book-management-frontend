@@ -62,7 +62,7 @@
                       </b-form-group>
                     </ValidationProvider>
                     <b-button block type="submit" class="my-4" variant="primary">Back To Login</b-button>
-                    <p>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></p>
+                    <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p>
                   </b-form>
                 </ValidationObserver>
               </b-overlay>
@@ -95,7 +95,7 @@ export default {
     var apiToken = localStorage.getItem('access_token')
 
     if (apiToken) {
-      this.$router.replace('/designer-service/configuration/dashboard')
+      this.$router.replace('/dashboard')
     }
   },
   mounted () {
@@ -112,7 +112,7 @@ export default {
           message: 'Reset completed successfully',
           color: '#D6E09B'
         })
-        this.$router.push('/auth-service/auth/login')
+        this.$router.push('/login')
         // this.loading = false
       } else {
         this.$refs.form.setErrors(result.errors)

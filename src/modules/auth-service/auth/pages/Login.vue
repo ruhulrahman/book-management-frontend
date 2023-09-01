@@ -52,9 +52,9 @@
                         </b-form-group>
                       </ValidationProvider>
                     </b-col>
-                    <p class="forgot-text"><i class="ri-key-2-fill"></i><router-link to="/auth-service/auth/forgot-password">Forgot Password?</router-link></p>
+                    <p class="forgot-text"><i class="ri-key-2-fill"></i><router-link to="/forgot-password">Forgot Password?</router-link></p>
                     <b-button block type="submit" class="my-4" variant="primary">Sign In</b-button>
-                    <p>Don’t have an account?<router-link to="/auth-service/auth/sign-up"> Create an account</router-link></p>
+                    <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p>
                 </b-form>
                 </ValidationObserver>
               </b-card>
@@ -86,7 +86,8 @@ export default {
     var apiToken = localStorage.getItem('access_token')
 
     if (apiToken) {
-      this.$router.replace('/designer-service/configuration/dashboard')
+      this.$router.replace('/dashboard')
+      // this.$router.replace('/dashboard')
     }
   },
   methods: {
@@ -99,7 +100,8 @@ export default {
         localStorage.setItem('access_token', result.access_token)
         localStorage.setItem('api_token', result.access_token)
         this.$store.dispatch('Auth/setAccessToken', result.access_token)
-        this.$router.push('/designer-service/configuration/dashboard')
+        this.$router.replace(sessionStorage.getItem('redirectPath') || '/dashboard')
+        sessionStorage.removeItem('redirectPath')
       }
     }
   }

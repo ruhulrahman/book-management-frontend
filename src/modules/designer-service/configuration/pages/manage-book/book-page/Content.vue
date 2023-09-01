@@ -255,10 +255,10 @@ export default {
       }
     },
     previousRouter () {
-      this.$router.push('/designer-service/configuration/book-page')
+      this.$router.push('/book-page')
     },
     goToComp () {
-      this.$router.push('/designer-service/configuration/book-page')
+      this.$router.push('/book-page')
     },
     getBookParentListDropDown () {
       RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_section_full_list', null).then(response => {

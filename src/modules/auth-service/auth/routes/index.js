@@ -26,11 +26,13 @@ const childRoutes = (prop) => [
 ]
 const routes = [
   {
-    path: '/auth-service/auth',
+    // path: '/auth-service/auth',
+    path: '/',
     name: 'auth_service.auth',
     component: () => import('@/layouts/AuthLayout.vue'),
-    // meta: { auth: false },
-    children: childRoutes('auth_service.auth')
+    meta: { auth: false },
+    // children: childRoutes('auth_service.auth')
+    children: childRoutes('')
   }
 ]
 

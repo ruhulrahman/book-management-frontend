@@ -16,6 +16,19 @@ Vue.mixin(globalMixin)
 
 Vue.config.productionTip = false
 
+router.beforeEach((to, from, next) => {
+  console.log('to.path', to.path)
+  var apiToken = localStorage.getItem('access_token')
+
+  if (to.matched.some(record => record.meta.auth) && !apiToken) {
+    sessionStorage.setItem('redirectPath', to.path)
+    next('/')
+    // next({ name: 'account-signin', query: { next: to.fullPath } })
+  } else {
+    next()
+  }
+})
+
 const vm = new Vue({
   router,
   store,

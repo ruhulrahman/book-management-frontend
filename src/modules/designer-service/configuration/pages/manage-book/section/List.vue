@@ -1,11 +1,11 @@
 <template>
   <div class="section-wrapper">
     <b-breadcrumb>
-      <b-breadcrumb-item to="/designer-service/configuration/dashboard">
+      <b-breadcrumb-item to="/dashboard">
         <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
         Dashboard
       </b-breadcrumb-item>
-      <b-breadcrumb-item to="/designer-service/configuration/book-section">Manage Book</b-breadcrumb-item>
+      <b-breadcrumb-item to="/book-section">Manage Book</b-breadcrumb-item>
       <b-breadcrumb-item active>Section</b-breadcrumb-item>
     </b-breadcrumb>
       <div class="form-wrapper">
@@ -84,7 +84,7 @@
                     <tr style="font-size: 12px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                       <td class="text-left">
-                        <router-link :to="`/designer-service/configuration/section-child/${item.id}`">{{ item.section_name }}</router-link>
+                        <router-link :to="`/section-child/${item.id}`">{{ item.section_name }}</router-link>
                         <!-- {{ item.section_name }} -->
                       </td>
                       <td class="text-center">

@@ -59,7 +59,7 @@ export default {
   },
   methods: {
     goToDashboard () {
-      this.$router.push('/designer-service/configuration/dashboard')
+      this.$router.push('/dashboard')
     }
   }
 }

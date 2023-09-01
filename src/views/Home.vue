@@ -34,7 +34,7 @@ export default {
   },
   methods: {
     goToComp () {
-      this.$router.push('/designer-service/configuration/dashboard')
+      this.$router.push('/dashboard')
     }
   }
 }

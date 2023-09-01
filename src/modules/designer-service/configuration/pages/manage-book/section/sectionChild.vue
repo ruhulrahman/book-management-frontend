@@ -1,13 +1,13 @@
 <template>
   <div class="section-wrapper">
     <b-breadcrumb>
-      <b-breadcrumb-item to="/designer-service/configuration/dashboard">
+      <b-breadcrumb-item to="/dashboard">
         <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
         Dashboard
       </b-breadcrumb-item>
-      <b-breadcrumb-item to="/designer-service/configuration/book-section">Manage Book</b-breadcrumb-item>
-      <b-breadcrumb-item to="/designer-service/configuration/book-section">Section</b-breadcrumb-item>
-      <b-breadcrumb-item to="/designer-service/configuration/book-section" v-if="breadcrumb.parent">{{ cn(breadcrumb, 'parent.section_name') }}</b-breadcrumb-item>
+      <b-breadcrumb-item to="/book-section">Manage Book</b-breadcrumb-item>
+      <b-breadcrumb-item to="/book-section">Section</b-breadcrumb-item>
+      <b-breadcrumb-item to="/book-section" v-if="breadcrumb.parent">{{ cn(breadcrumb, 'parent.section_name') }}</b-breadcrumb-item>
       <b-breadcrumb-item @click="gotoCurrentSection(breadcrumb)">{{ cn(breadcrumb, 'section_name') }}</b-breadcrumb-item>
       <b-breadcrumb-item active>Child Section</b-breadcrumb-item>
     </b-breadcrumb>
@@ -89,7 +89,7 @@
                       <tr style="font-size: 12px;">
                         <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                         <td class="text-left">
-                        <!-- <router-link :to="`/designer-service/configuration/section-child/${item.id}`">{{ item.section_name }}</router-link> -->
+                        <!-- <router-link :to="`/section-child/${item.id}`">{{ item.section_name }}</router-link> -->
                         <!-- <router-link @click="nextSectionRoute(item.id)">{{ item.section_name }}</router-link> -->
                         <a href="#" @click.prevent="nextSectionRoute(item.id)">{{ item.section_name }}</a>
                         </td>
@@ -171,7 +171,6 @@ export default {
     // this.loadData()
   },
   mounted () {
-    console.log('mmmm')
     this.loadData()
   },
   computed: {
@@ -186,21 +185,21 @@ export default {
   methods: {
     gotoCurrentSection (breadcrumb) {
       if (breadcrumb.parent_id) {
-        const router = this.$router.resolve(`/designer-service/configuration/section-child/${breadcrumb.parent_id}`)
+        const router = this.$router.resolve(`/section-child/${breadcrumb.parent_id}`)
         window.location.assign(router.href)
       } else {
-        this.$router.push('/designer-service/configuration/book-section')
+        this.$router.push('/book-section')
       }
       this.loadData()
     },
     gotoParentSection (breadcrumb) {
-      const router = this.$router.resolve(`/designer-service/configuration/section-child/${breadcrumb.parent_id}`)
+      const router = this.$router.resolve(`/section-child/${breadcrumb.parent_id}`)
       window.location.assign(router.href)
       this.loadData()
     },
     nextSectionRoute (id) {
       this.$router.push({
-        path: '/designer-service/configuration/section-child/' + id
+        path: '/section-child/' + id
       })
       this.loadData()
     },

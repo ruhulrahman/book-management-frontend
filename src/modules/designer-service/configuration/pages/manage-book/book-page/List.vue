@@ -1,8 +1,16 @@
 <template>
   <div class="section-wrapper">
-    <div class="breadcrumb-wrapper">
+    <!-- <div class="breadcrumb-wrapper">
       <b-breadcrumb class="custom-bread"></b-breadcrumb>
-    </div>
+    </div> -->
+    <b-breadcrumb>
+      <b-breadcrumb-item to="/designer-service/configuration/dashboard">
+        <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
+        Dashboard
+      </b-breadcrumb-item>
+      <b-breadcrumb-item to="/designer-service/configuration/book-page">Manage Book</b-breadcrumb-item>
+      <b-breadcrumb-item active>Book Page</b-breadcrumb-item>
+    </b-breadcrumb>
       <div class="form-wrapper">
       <b-card title="Book Page Search">
           <b-card-text>
@@ -72,6 +80,7 @@
                       <th scope="col" class="text-center">SL</th>
                       <th scope="col" class="text-center">Page No</th>
                       <th scope="col" class="text-center">Page Type</th>
+                      <th scope="col" class="text-center">Content</th>
                       <th scope="col" class="text-center">Active</th>
                       <th scope="col" class="text-center">Action</th>
                     </tr>
@@ -89,6 +98,11 @@
                         </template>
                         <template v-if="item.page_type === 'table_of_contents'">
                           Table Of Contents
+                        </template>
+                      </td>
+                      <td class="text-center">
+                        <template v-if="item.page_type === 'main_body'">
+                          <button><router-link to="/designer-service/configuration/book-content-upload"><i class="ri-add-line"></i></router-link></button>
                         </template>
                       </td>
                       <td class="text-center">
@@ -141,7 +155,7 @@ export default {
       // form data
       search: {
         page_no: '',
-        page_type: ''
+        page_type: 0
       },
       value: '',
       listData: [],
@@ -177,7 +191,7 @@ export default {
     clearData () {
       this.search = {
         page_no: '',
-        page_type: ''
+        page_type: 0
       }
       this.loadData()
     },
@@ -187,6 +201,7 @@ export default {
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_page_no_list', params)
       if (result.success) {
         this.listData = result.data.data
+        console.log('listData', this.listData)
         this.paginationData(result.data)
       }
       this.loading = false

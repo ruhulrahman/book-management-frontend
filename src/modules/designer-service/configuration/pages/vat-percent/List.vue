@@ -1,8 +1,16 @@
 <template>
   <div class="section-wrapper">
-    <div class="breadcrumb-wrapper">
+    <!-- <div class="breadcrumb-wrapper">
       <b-breadcrumb class="custom-bread"></b-breadcrumb>
-    </div>
+    </div> -->
+    <b-breadcrumb>
+      <b-breadcrumb-item to="/designer-service/configuration/dashboard">
+        <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
+        Dashboard
+      </b-breadcrumb-item>
+      <!-- <b-breadcrumb-item to="/designer-service/configuration/user">Manage Book</b-breadcrumb-item> -->
+      <b-breadcrumb-item active>VAT Percent</b-breadcrumb-item>
+    </b-breadcrumb>
       <div class="form-wrapper">
       <b-card title="VAT Percent Search">
           <b-card-text>

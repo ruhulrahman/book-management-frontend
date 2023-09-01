@@ -8,9 +8,6 @@
       <b-breadcrumb-item to="/designer-service/configuration/book-section">Manage Book</b-breadcrumb-item>
       <b-breadcrumb-item active>Section</b-breadcrumb-item>
     </b-breadcrumb>
-    <!-- <template>
-      <b-breadcrumb :items="breadcrumbs"></b-breadcrumb>
-     </template> -->
       <div class="form-wrapper">
       <b-card title="Book Section Search">
           <b-card-text>
@@ -153,11 +150,7 @@ export default {
       value: '',
       listData: [],
       loading: false,
-      editItem: '',
-      currentBread: {
-        title: 'section',
-        route: '/designer-service/configuration/book-section'
-      }
+      editItem: ''
     }
   },
   created () {
@@ -171,20 +164,6 @@ export default {
       ]
       return list
     }
-    // breadcrumbs () {
-    //   const breadcrumbs = [
-    //     {
-    //       text: 'child-section',
-    //       href: '/section/child-section'
-    //     },
-    //     {
-    //       text: this.currentBread.title,
-    //       href: this.currentBread.route,
-    //       active: true
-    //     }
-    //   ]
-    //   return breadcrumbs
-    // }
   },
   methods: {
     openAddNewModal () {

@@ -114,7 +114,7 @@
                   </template>
                   <template v-else>
                     <tr>
-                       <td colspan="5" class="text-center">Data Not Found</td>
+                       <td colspan="6" class="text-center">Data Not Found</td>
                     </tr>
                   </template>
                 </table>
@@ -227,13 +227,10 @@ export default {
       this.loading = true
       const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, id: this.$route.params.id })
       console.log('id', this.$route.params.id)
-      // const params = this.$route.params.id
-      // console.log('params', params)
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_category_wise_subcategory_list', params)
       if (result.success) {
         this.breadcrumb = result.breadcrumb
         this.listData = result.data.data
-        // this.data = this.createNewDropdownList(result.data)
         console.log('listData', this.listData)
         this.paginationData(result.data)
       }

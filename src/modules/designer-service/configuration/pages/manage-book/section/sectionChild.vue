@@ -209,7 +209,6 @@ export default {
     },
     editData (item) {
       this.editItem = item
-      console.log('item', item)
       this.$refs.editModal.show()
     },
     searchData () {
@@ -225,12 +224,10 @@ export default {
     async loadData () {
       this.loading = true
       const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage, id: this.$route.params.id })
-      console.log('id', this.$route.params.id)
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_category_wise_subcategory_list', params)
       if (result.success) {
         this.breadcrumb = result.breadcrumb
         this.listData = result.data.data
-        console.log('listData', this.listData)
         this.paginationData(result.data)
       }
       this.loading = false

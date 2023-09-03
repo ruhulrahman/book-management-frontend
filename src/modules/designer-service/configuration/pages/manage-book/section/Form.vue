@@ -335,10 +335,8 @@ export default {
       RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_section_full_list', null).then(response => {
         if (response.success) {
           this.bookSectionFullList = response.data
-          console.log('bookSectionFullList', this.bookSectionFullList)
           this.bookSectionParentList = this.createNewDropdownList(response.data)
           if (this.editItem) {
-            console.log('parentId', this.bookSectionParentList)
             this.formFiled.sub_parent_id = this.getSubParentById(this.editItem.parent_id)
             this.formFiled.sub2_parent_id = this.getSubParentById(this.formFiled.sub_parent_id)
             this.formFiled.sub3_parent_id = this.getSubParentById(this.formFiled.sub2_parent_id)

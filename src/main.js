@@ -17,7 +17,6 @@ Vue.mixin(globalMixin)
 Vue.config.productionTip = false
 
 router.beforeEach((to, from, next) => {
-  console.log('to.path', to.path)
   var apiToken = localStorage.getItem('access_token')
 
   if (to.matched.some(record => record.meta.auth) && !apiToken) {

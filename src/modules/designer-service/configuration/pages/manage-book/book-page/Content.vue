@@ -7,10 +7,10 @@
             <h4 class="card-title mb-0 pl-0">Content Upload</h4>
           </b-col>
           <b-col>
-             <p>Added content on page - {{ pageNo }}</p>
+             <p>Added Content on page - {{ pageNo }}</p>
           </b-col>
           <b-col class="text-right">
-            <b-button size="sm" variant="info" @click="previousRouter()"><i class="ri-arrow-left-line"></i>back</b-button>
+            <b-button size="sm" variant="info" @click="previousRouter()"><i class="ri-arrow-left-line"></i>Back</b-button>
           </b-col>
         </b-row>
       </b-card-title>
@@ -164,7 +164,7 @@
        </ValidationObserver>
       </b-card-text>
     </b-card>
-    <pre>{{  form }}</pre>
+    <!-- <pre>{{  form }}</pre> -->
   </div>
 </template>
 <script>
@@ -220,8 +220,12 @@ export default {
   },
   created () {
     this.getBookParentListDropDown()
+    // this.pageNo = this.hash_id(this.$route.params.id, false)[0]
     this.pageNo = this.$route.params.id
-    console.log('pageNo', this.pageNo)
+    // this.pageNo = this.$route.query.id
+    // console.log('this.$route.params.id', this.$route.params.id)
+    // this.this.hash_id(this.pageNo, false)
+    // console.log('pageNo', this.hash_id(this.pageNo, false))
   },
   computed: {
   },

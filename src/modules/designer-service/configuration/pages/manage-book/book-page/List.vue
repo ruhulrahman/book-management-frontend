@@ -104,7 +104,6 @@
                         <template v-if="item.page_type === 'main_body'">
                           <!-- <button><router-link :to="{path: '/book-content-upload', query: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button> -->
                           <button><router-link :to="{ name: 'book_content_upload', params: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button>
-                          <!-- <router-link :to="{ path: '/user', query: { id: 123 } }">User Profile</router-link> -->
                         </template>
                       </td>
                       <td class="text-center">

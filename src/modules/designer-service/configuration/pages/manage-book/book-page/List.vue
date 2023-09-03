@@ -105,9 +105,10 @@
                           <!-- <button><router-link :to="{path: '/book-content-upload', query: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button> -->
                           <button v-if="!item.page_no_id"><router-link :to="{ name: 'book_content_upload', params: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button>
                         </template>
+                        &nbsp;
                         <template v-if="item.page_type === 'main_body'">
                           <!-- <button><router-link :to="`/book-content-upload-edit/${item.page_no}`"><i class="ri-edit-line"></i></router-link></button> -->
-                          <button v-if="item.page_no_id"><router-link :to="{ name: 'book_content_upload', params: { id: item.page_content_id }}"><i class="ri-edit-line"></i></router-link></button>
+                          <button v-if="item.page_no_id"><router-link :to="{ name: 'book_content_upload', params: { page_content_id: item.page_content_id }}"><i class="ri-edit-line"></i></router-link></button>
                         </template>
                       </td>
                       <td class="text-center">

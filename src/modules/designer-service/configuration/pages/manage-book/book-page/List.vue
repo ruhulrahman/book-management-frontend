@@ -103,12 +103,13 @@
                       <td class="text-center">
                         <template v-if="item.page_type === 'main_body'">
                           <!-- <button><router-link :to="{path: '/book-content-upload', query: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button> -->
-                          <button v-if="!item.page_no_id"><router-link :to="{ name: 'book_content_upload', params: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button>
+                          <button v-if="item.book_content.length"><router-link :to="{ name: 'book_content_upload', params: { page_content_id: item.book_content.id, id: item.page_no }}"><i class="ri-edit-line"></i></router-link></button>
+                          <button v-else><router-link :to="{ name: 'book_content_upload', params: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button>
                         </template>
-                        <template v-if="item.page_type === 'main_body'">
-                          <!-- <button><router-link :to="`/book-content-upload-edit/${item.page_no}`"><i class="ri-edit-line"></i></router-link></button> -->
-                          <button v-if="item.page_no_id"><router-link :to="{ name: 'book_content_upload', params: { page_content_id: item.page_content_id, id: item.page_no }}"><i class="ri-edit-line"></i></router-link></button>
-                        </template>
+                        <!-- <template v-if="item.page_type === 'main_body'">
+                          <button><router-link :to="`/book-content-upload-edit/${item.page_no}`"><i class="ri-edit-line"></i></router-link></button>
+                          <button v-if="item.book_content"><router-link :to="{ name: 'book_content_upload', params: { page_content_id: item.page_content_id, id: item.page_no }}"><i class="ri-edit-line"></i></router-link></button>
+                        </template> -->
                       </td>
                       <td class="text-center">
                         <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>

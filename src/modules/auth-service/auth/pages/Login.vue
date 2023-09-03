@@ -54,7 +54,7 @@
                     </b-col>
                     <p class="forgot-text"><i class="ri-key-2-fill"></i><router-link to="/forgot-password">Forgot Password?</router-link></p>
                     <b-button block type="submit" class="my-4" variant="primary">Sign In</b-button>
-                    <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p>
+                    <!-- <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p> -->
                 </b-form>
                 </ValidationObserver>
               </b-card>

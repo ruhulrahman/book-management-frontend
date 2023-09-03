@@ -163,6 +163,7 @@
           </b-form>
        </ValidationObserver>
       </b-card-text>
+      <pre>{{ form }}</pre>
     </b-card>
     <!-- <pre>{{  form }}</pre> -->
   </div>
@@ -199,29 +200,16 @@ export default {
       sectionParentList: [],
       value: null,
       pageNo: null
-      // options: [{
-      //   id: 'a',
-      //   label: 'a1',
-      //   children: [{
-      //     id: 'aa',
-      //     label: 'aa1'
-      //   }, {
-      //     id: 'ab',
-      //     label: 'ab1'
-      //   }]
-      // }, {
-      //   id: 'b',
-      //   label: 'b1'
-      // }, {
-      //   id: 'c',
-      //   label: 'c1'
-      // }]
     }
   },
   created () {
     this.getBookParentListDropDown()
     // this.pageNo = this.hash_id(this.$route.params.id, false)[0]
     this.pageNo = this.$route.params.id
+    this.page_content_id = this.$route.params.page_content_id
+    if (this.page_content_id) {
+      this.getBookEditContentList()
+    }
     // this.pageNo = this.$route.query.id
     // console.log('this.$route.params.id', this.$route.params.id)
     // this.this.hash_id(this.pageNo, false)
@@ -246,11 +234,11 @@ export default {
     async submitData () {
       this.loading = true
       let result = ''
-      const params = Object.assign({}, this.form, { page_no_id: this.$route.params.id })
+      const params = Object.assign({}, this.form, { page_content_id: this.$route.params.page_content_id })
       if (this.form.id) {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_book_page_no_data', params)
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_book_content_data', params)
       } else {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_content_data', params)
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_content_data', this.form)
       }
       if (result.success) {
         this.$emit('loadList', true)
@@ -279,7 +267,6 @@ export default {
         if (response.success) {
           // this.sectionParentList = response.data
           this.sectionParentList = this.createNewDropdownList(response.data)
-          console.log('sectionParentList', this.sectionParentList)
         } else {
           this.sectionParentList = []
         }
@@ -303,6 +290,16 @@ export default {
         })
       })
       return bookSectionList
+    },
+    getBookEditContentList () {
+      const params = Object.assign({}, { page_content_id: this.$route.params.page_content_id })
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_page_no_wise_book_content_list', params).then(response => {
+        if (response.success) {
+          this.form = response.data[0]
+        } else {
+          this.form = []
+        }
+      })
     }
   }
 }

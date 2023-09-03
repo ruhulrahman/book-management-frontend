@@ -6,6 +6,7 @@ import CxltToastr from 'cxlt-vue2-toastr'
 import 'cxlt-vue2-toastr/dist/css/cxlt-vue2-toastr.css'
 
 export const baseURL = 'http://book-management-api.local/'
+// export const baseURL = 'https://bm.studypress.org/'
 
 // Toastr config
 // const toastrConfigs = {

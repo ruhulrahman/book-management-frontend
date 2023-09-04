@@ -235,7 +235,7 @@ export default {
       this.loading = true
       let result = ''
       const params = Object.assign({}, this.form, { page_no_id: this.$route.params.id, page_content_id: this.$route.params.page_content_id })
-      if (this.form.page_content_id) {
+      if (this.form.id) {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_book_content_data', params)
       } else {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_content_data', params)

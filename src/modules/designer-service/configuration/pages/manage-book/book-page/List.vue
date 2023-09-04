@@ -103,7 +103,8 @@
                       <td class="text-center">
                         <template v-if="item.page_type === 'main_body'">
                           <!-- <button><router-link :to="{path: '/book-content-upload', query: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button> -->
-                          <button v-if="!item.page_no_id"><router-link :to="{ name: 'book_content_upload', params: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button>
+                          <button v-if="!item.page_no_id"><router-link :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-add-line"></i></router-link></button>
+                          <!-- <button v-if="!item.page_no_id"><router-link :to="{ path: 'book_content_upload', params: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button> -->
                         </template>
                         &nbsp;
                         <template v-if="item.page_type === 'main_body'">

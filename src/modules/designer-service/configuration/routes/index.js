@@ -129,14 +129,14 @@ const childRoutes = (prop) => [
     component: () => import('../pages/manage-book/book-page/List.vue')
   },
   {
-    path: 'book-content-upload',
+    path: 'book-content-upload/:page_no',
     name: prop + 'book_content_upload',
     meta: {
       auth: true,
       name: 'Editable'
     },
-    component: () => import('../pages/manage-book/book-page/Content.vue'),
-    props: true
+    component: () => import('../pages/manage-book/book-page/Content.vue')
+    // props: true
   },
   {
     path: 'section-note',

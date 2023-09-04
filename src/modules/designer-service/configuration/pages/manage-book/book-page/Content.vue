@@ -72,7 +72,8 @@
                       v-model="form.section_continuation"
                       name="checkbox-1"
                       value="1"
-                      unchecked-value="Null"
+                      unchecked-value="null"
+                      @change="createContinueNexPage()"
                     >
                       Continue to Next Page
                     </b-form-checkbox>
@@ -134,23 +135,6 @@
                 </ValidationProvider>
                 </b-col>
               </b-row>
-              <b-row class="text-left">
-                <b-col>
-                  <template>
-                    <div>
-                      <b-form-checkbox
-                        id="checkbox-1"
-                        v-model="info.section_continuation"
-                        name="checkbox-1"
-                        value="1"
-                        unchecked-value="Null"
-                      >
-                        Continue to Next Page
-                      </b-form-checkbox>
-                    </div>
-                  </template>
-                </b-col>
-              </b-row>
             </span>
             <!--Add more details end-->
             <b-row class="text-right">
@@ -204,8 +188,7 @@ export default {
   },
   created () {
     this.getBookParentListDropDown()
-    // this.pageNo = this.hash_id(this.$route.params.id, false)[0]
-    this.pageNo = this.$route.params.id
+    this.pageNo = this.hash_id(this.$route.params.page_no, false)[0]
     this.page_content_id = this.$route.params.page_content_id
     if (this.page_content_id) {
       this.getBookEditContentList()
@@ -230,6 +213,27 @@ export default {
     },
     remove (key) {
       this.form.addMoreDetails.splice(key, 1)
+    },
+    async createContinueNexPage () {
+      this.loading = true
+      let result = ''
+      const params = Object.assign({}, this.form, { page_no_id: this.$route.params.id, page_content_id: this.$route.params.page_content_id })
+      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_content_data', params)
+      if (result.success) {
+        this.$emit('loadList', true)
+        this.$toast.success({
+          title: 'Success',
+          message: result.message
+        })
+        if (this.form.section_continuation === 1) {
+          this.$bvModal.hide('modal-1')
+          this.loading = false
+        } else {
+          this.$router.push('/book-page')
+        }
+      } else {
+        this.$refs.form.setErrors(result.errors)
+      }
     },
     async submitData () {
       this.loading = true

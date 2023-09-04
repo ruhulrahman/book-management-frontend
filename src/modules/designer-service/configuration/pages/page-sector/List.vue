@@ -9,10 +9,10 @@
         Dashboard
       </b-breadcrumb-item>
       <!-- <b-breadcrumb-item to="/user">Manage Book</b-breadcrumb-item> -->
-      <b-breadcrumb-item active>Page</b-breadcrumb-item>
+      <b-breadcrumb-item active>Terms & Conditions Pages</b-breadcrumb-item>
     </b-breadcrumb>
       <div class="form-wrapper">
-      <b-card title="Page Search">
+      <b-card title="Search">
           <b-card-text>
               <b-row style="font-size: 13px;">
                 <b-col sm="12" md="3">
@@ -57,7 +57,7 @@
       <b-card-title>
         <b-row>
           <b-col>
-            <h4 class="card-title mb-0 pl-0">Pages List</h4>
+            <h4 class="card-title mb-0 pl-0">Terms & Conditions Pages List</h4>
           </b-col>
           <b-col class="text-right">
             <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>

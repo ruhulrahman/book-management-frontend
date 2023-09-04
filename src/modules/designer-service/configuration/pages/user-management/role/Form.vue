@@ -69,7 +69,6 @@
                 type="text"
                 placeholder="Enter Code"
                 :state="errors[0] ? false : (valid ? true : null)"
-                oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
               ></b-form-input>
               <div class="invalid-feedback">
                 {{ errors[0] }}
@@ -100,14 +99,21 @@ export default {
     return {
       SaveButton: this.editItem ? 'Update' : 'Save',
       form: {
-        name: null,
+        name: '',
         type: null,
-        code: null
+        code: ''
       },
       errors: [],
       valid: null,
       loading: false,
       parentList: []
+    }
+  },
+  watch: {
+    'form.name': function (name) {
+      const nameLowerCase = name.toLowerCase()
+      const roleCode = nameLowerCase.replaceAll(' ', '_')
+      this.form.code = roleCode
     }
   },
   created () {

@@ -12,10 +12,10 @@ const childRoutes = (prop) => [
     component: () => import('../pages/template-one/List.vue')
   },
   {
-    path: 'user',
-    name: prop + 'user',
+    path: 'subscriber',
+    name: prop + 'subscriber',
     meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/user/List.vue')
+    component: () => import('../pages/subscriber/List.vue')
   },
   {
     path: 'admin',
@@ -64,6 +64,12 @@ const childRoutes = (prop) => [
     name: prop + 'role',
     meta: { auth: true, name: 'Editable' },
     component: () => import('../pages/user-management/role/List.vue')
+  },
+  {
+    path: 'user',
+    name: prop + 'user',
+    meta: { auth: true, name: 'Editable' },
+    component: () => import('../pages/user-management/user-entry/List.vue')
   },
   {
     path: 'subscription-plan',

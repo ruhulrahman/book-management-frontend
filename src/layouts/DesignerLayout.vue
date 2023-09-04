@@ -39,3 +39,11 @@ export default {
   }
 }
 </script>
+<style>
+.main-wrapper .sidebar-section .sidebar-wrapper .sidebar-navigation ul li a {
+    padding: 10px 0 10px 12px!important;
+}
+.main-wrapper .sidebar-section .sidebar-wrapper .sidebar-navigation > ul {
+    margin-bottom: 0px!important;
+}
+</style>

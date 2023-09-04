@@ -59,8 +59,8 @@
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
-                            <router-link to="/admin">
-                                <p>Users</p>
+                            <router-link to="/user">
+                                <p>User</p>
                             </router-link>
                         </li>
                     </ul>
@@ -150,7 +150,7 @@
                   </router-link>
                 </li>
                 <li>
-                  <router-link to="/user">
+                  <router-link to="/subscriber">
                     <a href="">
                         <div>
                             <svg id="Layer_1" data-name="Layer 1"

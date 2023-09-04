@@ -110,6 +110,7 @@
                     </td>
                     <td class="text-center">
                       <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                      <a v-tooltip="'Delete'" @click="deleteConfirmation(item)" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn delete"><i class="ri-delete-bin-2-line"></i></a>
                     </td>
                   </tr>
                 </tbody>
@@ -201,6 +202,32 @@ export default {
     async toggleActiveStatus (item) {
       this.loading = true
       var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_role_active_status', item)
+      if (result.success) {
+        this.$toast.success({
+          title: 'Success',
+          message: result.message
+        })
+        this.loadData()
+      }
+      this.loading = false
+    },
+    deleteConfirmation (item) {
+      this.$swal({
+        title: 'Are you sure to delete?',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        focusConfirm: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // declare confirmed method to hit api
+          this.deleteRole(item)
+        }
+      })
+    },
+    async deleteRole (item) {
+      this.loading = true
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/delete_role_data', item)
       if (result.success) {
         this.$toast.success({
           title: 'Success',

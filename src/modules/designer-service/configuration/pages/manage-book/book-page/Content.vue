@@ -7,7 +7,7 @@
             <h4 class="card-title mb-0 pl-0">Content Upload</h4>
           </b-col>
           <b-col>
-             <p>Added Content on page - {{ pageNo }}</p>
+             <p>Add Content on page - {{ pageNo }}</p>
           </b-col>
           <b-col class="text-right">
             <b-button size="sm" variant="info" @click="previousRouter()"><i class="ri-arrow-left-line"></i>Back</b-button>

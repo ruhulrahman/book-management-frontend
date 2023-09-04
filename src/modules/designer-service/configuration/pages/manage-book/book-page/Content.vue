@@ -17,7 +17,7 @@
       <b-card-text>
         <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
           <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
-            <b-row>
+            <!-- <b-row>
               <b-col lg="12" md="12" sm="12" xs="12">
                 <ValidationProvider name="Section" vid="section_id" rules="required|min_value:1">
                   <b-form-group
@@ -62,32 +62,14 @@
                 </b-form-group>
               </ValidationProvider>
               </b-col>
-            </b-row>
-            <b-row class="text-left">
-              <b-col>
-                <template>
-                  <div>
-                    <b-form-checkbox
-                      id="checkbox-1"
-                      v-model="form.section_continuation"
-                      name="checkbox-1"
-                      value="1"
-                      unchecked-value="null"
-                      @change="createContinueNexPage()"
-                    >
-                      Continue to Next Page
-                    </b-form-checkbox>
-                  </div>
-                </template>
-              </b-col>
-            </b-row>
+            </b-row> -->
             <!--Add more details start-->
-            <span v-for="(info, index) in form.addMoreDetails" :key="index">
+            <span v-for="(info, index) in form.bookContents" :key="index">
               <b-row>
                 <b-col lg="6" md="6" sm="6" xs="12">
                 </b-col>
                 <b-col lg="6" md="6" sm="6" xs="12" class="text-right">
-                  <b-button variant="danger" size="sm" @click="remove(index)"><i class="ri-delete-bin-line m-0"></i></b-button>
+                  <b-button v-if="form.bookContents.length > 1" variant="danger" size="sm" @click="deleteBookContent(info, index)"><i class="ri-delete-bin-line m-0"></i></b-button>
                 </b-col>
               </b-row>
               <b-row>
@@ -135,19 +117,35 @@
                 </ValidationProvider>
                 </b-col>
               </b-row>
+
+              <b-row v-if="(form.bookContents.length - 1) == index">
+                <b-col>
+                  <template>
+                    <div>
+                      <b-form-checkbox
+                        id="checkbox-1"
+                        v-model="info.section_continuation"
+                        name="checkbox-1"
+                        value="1"
+                        unchecked-value="null"
+                        @change="createContinueNexPage()"
+                      >
+                        Continue to Next Page
+                      </b-form-checkbox>
+                    </div>
+                  </template>
+                </b-col>
+                <b-col class="text-right">
+                  <b-button type="submit" variant="success" class="mr-2 btn-sm">Complete & Save</b-button>
+                  <b-button @click="addMoreBookContent(index)" v-if="form.section_continuation !== 1" variant="info" class="mr-2 btn-sm"><i class="ri-add-circle-line"></i> Add More</b-button>
+                  <!-- <b-button @click="goToComp()" variant="danger" class="mr-2 btn-sm">Cancel</b-button> -->
+                </b-col>
+              </b-row>
             </span>
             <!--Add more details end-->
-            <b-row class="text-right">
-              <b-col>
-                <b-button type="submit" variant="success" class="mr-2 btn-sm">Complete & Save</b-button>
-                <b-button @click="addMore()" v-if="form.section_continuation !== 1" variant="info" class="mr-2 btn-sm"><i class="ri-add-circle-line"></i> Add More</b-button>
-                <!-- <b-button @click="goToComp()" variant="danger" class="mr-2 btn-sm">Cancel</b-button> -->
-              </b-col>
-            </b-row>
           </b-form>
        </ValidationObserver>
       </b-card-text>
-      <pre>{{ form }}</pre>
     </b-card>
     <!-- <pre>{{  form }}</pre> -->
   </div>
@@ -169,10 +167,14 @@ export default {
   data () {
     return {
       form: {
-        page_content: '',
-        section_id: null,
-        section_continuation: '',
-        addMoreDetails: []
+        bookContents: [
+          {
+            id: '',
+            page_content: '',
+            section_id: null,
+            section_continuation: ''
+          }
+        ]
       },
       ChapterList: [
         { value: 1, text: 'chapter- 1' },
@@ -189,48 +191,91 @@ export default {
   created () {
     this.getBookParentListDropDown()
     this.pageNo = this.hash_id(this.$route.params.page_no, false)[0]
-    this.page_content_id = this.$route.params.page_content_id
+    // this.page_content_id = this.$route.params.page_content_id
     // this.page_content_id = this.hash_id(this.$route.params.page_content_id, false)[0]
-    if (this.page_content_id) {
-      this.getBookEditContentList()
-    }
+    // if (this.page_content_id) {
+    //   this.getBookEditContentList()
+    // }
     // this.pageNo = this.$route.query.id
     // console.log('this.$route.params.id', this.$route.params.id)
     // this.this.hash_id(this.pageNo, false)
     // console.log('pageNo', this.hash_id(this.pageNo, false))
   },
+  mounted () {
+    if (this.pageNo) {
+      this.getBookContentByPageNo(this.pageNo)
+    }
+  },
   computed: {
   },
   methods: {
-    addMore () {
+    addMoreBookContent: function (index) {
+      const bookContentObj = this.form.bookContents.find((item, localIndex) => localIndex === index)
+
       const tmpData = {
+        id: '',
         page_content: '',
-        section_id: null,
-        page_no_id: this.pageNo
+        section_id: bookContentObj ? bookContentObj.section_id : null,
+        page_no_id: this.pageNo,
+        section_continuation: ''
       }
-      if (tmpData) {
-        this.form.addMoreDetails.push(tmpData)
+      this.form.bookContents.push(tmpData)
+    },
+    deleteBookContent (item, index) {
+      if (item.id) {
+        this.$swal({
+          title: 'Confirmation!',
+          text: 'Are you sure to delete?',
+          showCancelButton: true,
+          confirmButtonText: 'Yes',
+          cancelButtonText: 'No',
+          focusConfirm: false
+        }).then((result) => {
+          if (result.isConfirmed) {
+            this.deleteBookContentConfirmed(item, index)
+          }
+        })
+      } else {
+        this.form.bookContents.splice(index, 1)
       }
     },
-    remove (key) {
-      this.form.addMoreDetails.splice(key, 1)
-    },
-    async createContinueNexPage () {
+    deleteBookContentConfirmed: async function (item, index) {
       this.loading = true
-      let result = ''
-      const params = Object.assign({}, this.form, { page_no_id: this.$route.params.id, page_content_id: this.$route.params.page_content_id })
-      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_content_data', params)
+      const result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/delete_book_content_data', item)
       if (result.success) {
-        this.$emit('loadList', true)
+        this.form.bookContents.splice(index, 1)
         this.$toast.success({
           title: 'Success',
           message: result.message
         })
-        if (this.form.section_continuation === 1) {
-          this.$bvModal.hide('modal-1')
-          this.loading = false
-        } else {
-          this.$router.push('/book-page')
+        this.getBookContentByPageNo(this.pageNo)
+      } else {
+        if (result.message) {
+          this.$toast.danger({ title: 'Failed', message: result.message })
+        }
+        this.$refs.form.setErrors(result.errors)
+      }
+    },
+    async createContinueNexPage () {
+      this.loading = true
+      let result = ''
+      const lastIndexOfBookContent = this.form.bookContents.length - 1
+      this.form.bookContents[lastIndexOfBookContent].section_continuation = 1
+      const params = Object.assign({}, this.form, { page_no: this.pageNo })
+      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_update_book_content_data', params)
+      if (result.success) {
+        if (result.section_id) {
+          this.form.bookContents = []
+          const tmpData = {
+            section_id: result.section_id,
+            section_continuation: '',
+            page_no_id: result.new_created_page_no,
+            page_content: ''
+          }
+          this.form.bookContents.push(tmpData)
+        }
+        if (result.new_created_page_no) {
+          this.pageNo = result.new_created_page_no
         }
       } else {
         this.$refs.form.setErrors(result.errors)
@@ -239,14 +284,9 @@ export default {
     async submitData () {
       this.loading = true
       let result = ''
-      const params = Object.assign({}, this.form, { page_no_id: this.$route.params.id, page_content_id: this.$route.params.page_content_id })
-      if (this.form.id) {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_book_content_data', params)
-      } else {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_content_data', params)
-      }
+      const params = Object.assign({}, this.form, { page_no: this.pageNo })
+      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_update_book_content_data', params)
       if (result.success) {
-        this.$emit('loadList', true)
         this.$toast.success({
           title: 'Success',
           message: result.message
@@ -296,13 +336,13 @@ export default {
       })
       return bookSectionList
     },
-    getBookEditContentList () {
-      const params = Object.assign({}, { page_content_id: this.$route.params.page_content_id })
-      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_page_no_wise_book_content_list', params).then(response => {
+    getBookContentByPageNo (pageNo) {
+      const params = Object.assign({}, { page_no: pageNo })
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_contents_by_page_no', params).then(response => {
         if (response.success) {
-          this.form = response.data[0]
-        } else {
-          this.form = []
+          if (response.data.length) {
+            this.form.bookContents = response.data
+          }
         }
       })
     }

@@ -184,11 +184,11 @@
                                <p>Book Page</p>
                             </router-link>
                         </li>
-                        <li style="margin-left: 50px;">
+                        <!-- <li style="margin-left: 50px;">
                             <router-link to="/section-note">
                                <p>Section Note</p>
                             </router-link>
-                        </li>
+                        </li> -->
                         <!-- <li style="margin-left: 50px;">
                             <router-link to="/chapters">
                                <p> Chapters</p>

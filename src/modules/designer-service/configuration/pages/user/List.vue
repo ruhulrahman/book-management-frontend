@@ -9,10 +9,10 @@
         Dashboard
       </b-breadcrumb-item>
       <!-- <b-breadcrumb-item to="/user">Manage Book</b-breadcrumb-item> -->
-      <b-breadcrumb-item active>User List</b-breadcrumb-item>
+      <b-breadcrumb-item active>Subscriber List</b-breadcrumb-item>
     </b-breadcrumb>
       <div class="form-wrapper">
-      <b-card title="User Search">
+      <b-card title="Search">
           <b-card-text>
               <b-row style="font-size: 13px;">
                 <b-col lg="3" md="3" sm="3" xs="6">
@@ -63,7 +63,7 @@
     <b-card-title>
       <b-row>
         <b-col>
-          <h4 class="card-title mb-0 pl-0">User List</h4>
+          <h4 class="card-title mb-0 pl-0">Subscriber List</h4>
         </b-col>
       </b-row>
     </b-card-title>
@@ -97,7 +97,7 @@
                  </template>
                  <template v-else>
                     <tr>
-                       <td colspan="12" class="notFound">Data Not Found</td>
+                      <td colspan="12" class="notFound">Data Not Found</td>
                     </tr>
                  </template>
               </table>

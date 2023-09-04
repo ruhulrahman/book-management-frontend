@@ -190,6 +190,7 @@ export default {
     this.getBookParentListDropDown()
     this.pageNo = this.hash_id(this.$route.params.page_no, false)[0]
     this.page_content_id = this.$route.params.page_content_id
+    // this.page_content_id = this.hash_id(this.$route.params.page_content_id, false)[0]
     if (this.page_content_id) {
       this.getBookEditContentList()
     }

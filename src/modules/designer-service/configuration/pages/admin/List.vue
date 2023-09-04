@@ -4,7 +4,7 @@
       <b-breadcrumb class="custom-bread"></b-breadcrumb>
     </div>
       <div class="form-wrapper">
-      <b-card title="Admin Search">
+      <b-card title="Search">
           <b-card-text>
               <b-row style="font-size: 13px;">
                 <b-col sm="12" md="3">
@@ -104,7 +104,7 @@
           </b-card-text>
       </b-card>
   </div>
-  <b-card class="mt-3" title="Admin List">
+  <b-card class="mt-3" title="Users List">
     <b-row>
       <b-col>
         <div class="table-wrapper table-responsive">

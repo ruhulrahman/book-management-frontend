@@ -71,7 +71,7 @@
                       id="checkbox-1"
                       v-model="form.section_continuation"
                       name="checkbox-1"
-                      value="A"
+                      value="1"
                       unchecked-value="Null"
                     >
                       Continue to Next Page
@@ -142,7 +142,7 @@
                         id="checkbox-1"
                         v-model="info.section_continuation"
                         name="checkbox-1"
-                        value="A"
+                        value="1"
                         unchecked-value="Null"
                       >
                         Continue to Next Page
@@ -156,7 +156,7 @@
             <b-row class="text-right">
               <b-col>
                 <b-button type="submit" variant="success" class="mr-2 btn-sm">Complete & Save</b-button>
-                <b-button @click="addMore()" v-if="form.section_continuation !== 'A'" variant="info" class="mr-2 btn-sm"><i class="ri-add-circle-line"></i> Add More</b-button>
+                <b-button @click="addMore()" v-if="form.section_continuation !== 1" variant="info" class="mr-2 btn-sm"><i class="ri-add-circle-line"></i> Add More</b-button>
                 <!-- <b-button @click="goToComp()" variant="danger" class="mr-2 btn-sm">Cancel</b-button> -->
               </b-col>
             </b-row>
@@ -235,7 +235,7 @@ export default {
       this.loading = true
       let result = ''
       const params = Object.assign({}, this.form, { page_no_id: this.$route.params.id, page_content_id: this.$route.params.page_content_id })
-      if (this.form.id) {
+      if (this.form.page_content_id) {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_book_content_data', params)
       } else {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_content_data', params)
@@ -246,7 +246,7 @@ export default {
           title: 'Success',
           message: result.message
         })
-        if (this.form.section_continuation === 'A') {
+        if (this.form.section_continuation === 1) {
           this.$bvModal.hide('modal-1')
           this.loading = false
         } else {

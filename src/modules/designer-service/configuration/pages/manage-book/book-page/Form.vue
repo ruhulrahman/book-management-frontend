@@ -109,6 +109,7 @@ export default {
       } else {
         result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_book_page_no_data', this.form)
       }
+      this.loading = false
       if (result.success) {
         this.$emit('loadList', true)
         this.$toast.success({
@@ -116,7 +117,6 @@ export default {
           message: result.message
         })
         this.$bvModal.hide('modal-1')
-        this.loading = false
       } else {
         this.$refs.form.setErrors(result.errors)
       }

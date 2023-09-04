@@ -108,7 +108,7 @@
                         &nbsp;
                         <template v-if="item.page_type === 'main_body'">
                           <!-- <button><router-link :to="`/book-content-upload-edit/${item.page_no}`"><i class="ri-edit-line"></i></router-link></button> -->
-                          <button v-if="item.page_no_id"><router-link :to="{ name: 'book_content_upload', params: { page_content_id: item.page_content_id }}"><i class="ri-edit-line"></i></router-link></button>
+                          <button v-if="item.page_no_id"><router-link :to="{ name: 'book_content_upload', params: { page_content_id: item.page_content_id, id: item.page_no  }}"><i class="ri-edit-line"></i></router-link></button>
                         </template>
                       </td>
                       <td class="text-center">

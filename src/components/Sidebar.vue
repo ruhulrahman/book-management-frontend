@@ -58,6 +58,11 @@
                                 <p>Role</p>
                             </router-link>
                         </li>
+                        <li style="margin-left: 50px;">
+                            <router-link to="/admin">
+                                <p>Users</p>
+                            </router-link>
+                        </li>
                     </ul>
                 </li>
                 <li>
@@ -184,7 +189,7 @@
                                <p>Section Note</p>
                             </router-link>
                         </li>
-                        <li style="margin-left: 50px;">
+                        <!-- <li style="margin-left: 50px;">
                             <router-link to="/chapters">
                                <p> Chapters</p>
                             </router-link>
@@ -193,10 +198,10 @@
                             <router-link to="/sub-chapters">
                                 <p>Subchapters</p>
                             </router-link>
-                        </li>
+                        </li> -->
                     </ul>
                 </li>
-                <li>
+                <!-- <li>
                     <router-link to="/admin">
                         <a href="">
                             <div>
@@ -206,10 +211,10 @@
                                 </svg>
                             </div>
                         Admin
-                            <!-- <i class="ri-arrow-down-s-line cus-arrow"></i> -->
+                            <i class="ri-arrow-down-s-line cus-arrow"></i>
                         </a>
                     </router-link>
-                </li>
+                </li> -->
                 <li>
                     <router-link to="/payment">
                         <a href="">

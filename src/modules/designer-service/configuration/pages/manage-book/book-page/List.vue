@@ -102,14 +102,10 @@
                       </td>
                       <td class="text-center">
                         <template v-if="item.page_type === 'main_body'">
+                          <router-link class="btn btn-info btn-sm" v-if="item.book_contents.length" :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-edit-line"></i></router-link>
+                          <router-link class="btn btn-primary btn-sm" v-else :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-add-line"></i></router-link>
                           <!-- <button><router-link :to="{path: '/book-content-upload', query: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button> -->
-                          <router-link class="btn btn-info btn-sm" v-if="!item.page_no_id" :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-add-line"></i></router-link>
                           <!-- <button v-if="!item.page_no_id"><router-link :to="{ path: 'book_content_upload', params: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button> -->
-                        </template>
-                        <!-- &nbsp; -->
-                        <template v-if="item.page_type === 'main_body'">
-                          <!-- <router-link class="btn btn-info btn-sm" v-if="item.page_no_id" :to="`/book-content-upload/${hash_id(item.page_content_id)}`"><i class="ri-edit-line"></i></router-link> -->
-                          <button v-if="item.page_no_id"><router-link :to="{ name: 'book_content_upload', params: { page_content_id: item.page_content_id, id: item.page_no  }}"><i class="ri-edit-line"></i></router-link></button>
                         </template>
                       </td>
                       <td class="text-center">

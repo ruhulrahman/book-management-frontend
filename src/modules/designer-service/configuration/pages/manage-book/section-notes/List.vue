@@ -84,8 +84,8 @@
                   <tbody v-for="(item, index) in listData" :key="index">
                     <tr style="font-size: 12px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-center">{{ item.section_name }}</td>
-                      <td class="text-center">{{ item.section_keyword }}</td>
+                      <td class="text-left">{{ item.section_name }}</td>
+                      <td class="text-left">{{ item.section_keyword }}</td>
                       <td class="text-center">
                         <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
                         <a v-tooltip="'Delete'" @click="deleteConfirmation(item)" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn delete"><i class="ri-delete-bin-2-line"></i></a>

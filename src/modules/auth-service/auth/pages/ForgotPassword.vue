@@ -41,7 +41,7 @@
                       <b-button block type="submit" class="my-4" variant="primary">Send Reset Link</b-button>
                       <h6 style="text-align: center;"><router-link to="/login">Back to Login</router-link></h6>
                       <br>
-                      <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p>
+                      <!-- <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p> -->
                     </b-form>
                   </ValidationObserver>
                 </b-card>

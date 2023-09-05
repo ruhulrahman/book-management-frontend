@@ -62,7 +62,7 @@
                       </b-form-group>
                     </ValidationProvider>
                     <b-button block type="submit" class="my-4" variant="primary">Back To Login</b-button>
-                    <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p>
+                    <!-- <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p> -->
                   </b-form>
                 </ValidationObserver>
               </b-overlay>

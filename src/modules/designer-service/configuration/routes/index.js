@@ -69,7 +69,7 @@ const childRoutes = (prop) => [
     path: 'user',
     name: prop + 'user',
     meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/user-management/user-entry/List.vue')
+    component: () => import('../pages/user-management/user/List.vue')
   },
   {
     path: 'subscription-plan',

@@ -74,14 +74,14 @@
           </ValidationProvider>
         </b-col>
         <b-col lg="6" md="6" sm="6" xs="12">
-          <ValidationProvider name="password" vid="password" rules="required|min_value:6" v-slot="{ errors }">
+          <ValidationProvider name="password" vid="password" v-slot="{ errors }">
             <b-form-group
               id="password"
               label="Password"
               label-for="password"
             >
             <template v-slot:label>
-              Password <span>*</span>
+              Password <span></span>
             </template>
               <b-form-input
                 id="password"
@@ -97,14 +97,14 @@
           </ValidationProvider>
         </b-col>
         <b-col lg="6" md="6" sm="6" xs="12">
-          <ValidationProvider name="Password" vid="c_password" rules="required|min_value:6" v-slot="{ errors }">
+          <ValidationProvider name="Password" vid="c_password" v-slot="{ errors }">
             <b-form-group
               id="c_password"
               label="Confirm Password"
               label-for="c_password"
             >
             <template v-slot:label>
-              Confirm Password <span>*</span>
+              Confirm Password <span></span>
             </template>
               <b-form-input
                 type="password"

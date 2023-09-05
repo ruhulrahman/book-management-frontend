@@ -236,6 +236,29 @@
               </ValidationProvider>
             </b-col>
             <b-col lg="12" md="12" sm="12" xs="12">
+              <ValidationProvider name="Section Code" vid="section_code" v-slot="{ errors }">
+                <b-form-group
+                  class="row"
+                  label-cols-sm="12"
+                  id="section_code"
+                  label-for="name"
+                >
+                <template v-slot:label>
+                  Section Code
+                </template>
+                  <b-form-input
+                    id="section_code"
+                    v-model="formFiled.section_code"
+                    placeholder="Enter Section Code"
+                    :state="errors[0] ? false : (valid ? true : null)"
+                  ></b-form-input>
+                  <div class="invalid-feedback">
+                    {{ errors[0] }}
+                  </div>
+                </b-form-group>
+              </ValidationProvider>
+            </b-col>
+            <b-col lg="12" md="12" sm="12" xs="12">
               <ValidationProvider name="Access Type" vid="access_type" rules="required">
                 <b-form-group
                   label-for="access_type"
@@ -293,6 +316,7 @@ export default {
         sub5_parent_id: 0,
         sub6_parent_id: 0,
         sub7_parent_id: 0,
+        section_code: '',
         access_type: 'Paid'
       },
       errors: [],

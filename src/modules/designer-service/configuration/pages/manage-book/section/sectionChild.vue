@@ -78,6 +78,7 @@
                     <tr style="font-size: 13px;">
                       <th scope="col" class="text-center">SL</th>
                       <th scope="col" class="text-center">Section Name</th>
+                      <th scope="col" class="text-center">Section Code</th>
                       <th scope="col" class="text-center">Parent</th>
                       <th scope="col" class="text-center">Access Type</th>
                       <th scope="col" class="text-center">Active</th>
@@ -92,6 +93,9 @@
                         <!-- <router-link :to="`/section-child/${item.id}`">{{ item.section_name }}</router-link> -->
                         <!-- <router-link @click="nextSectionRoute(item.id)">{{ item.section_name }}</router-link> -->
                         <a href="#" @click.prevent="nextSectionRoute(item.id)">{{ item.section_name }}</a>
+                        </td>
+                        <td class="text-left">
+                          {{ item.section_code }}
                         </td>
                         <td class="text-left">
                           {{ item.parent.section_name }}

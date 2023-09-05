@@ -12,43 +12,41 @@
       <b-breadcrumb-item active>Section Note</b-breadcrumb-item>
     </b-breadcrumb>
       <div class="form-wrapper">
-      <b-card title="Section Note Search">
+      <b-card title="Search">
           <b-card-text>
               <b-row style="font-size: 13px;">
-                <b-col sm="12" md="3">
-                  <b-form-group
-                      id="page_no"
-                      label="Page No"
-                      label-for="Page No"
+                <b-col lg="3" md="3" sm="3" xs="6">
+                <b-form-group
+                  label-for="section_id"
                   >
-                      <b-form-input
-                      id="page_no"
-                      v-model="search.page_no"
-                      type="text"
-                      placeholder="Enter Page no"
-                      required
-                      ></b-form-input>
+                  <template v-slot:label>
+                    Select Section
+                  </template>
+                  <treeselect
+                    id="section_id"
+                    :options="sectionList"
+                    placeholder="Select Section"
+                    v-model="search.section_id"
+                    />
+                  <template v-slot:first>
+                    <b-form-select-option :id=0>Select</b-form-select-option>
+                  </template>
+                </b-form-group>
+              </b-col>
+              <b-col lg="4" md="4" sm="4" xs="6">
+                  <b-form-group
+                      id="section_keyword"
+                      label="Section Keyword"
+                      label-for="Section Keyword"
+                  >
+                    <b-form-input
+                    id="section_keyword"
+                    v-model="search.section_keyword"
+                    type="text"
+                    placeholder="Enter Section Keyword"
+                    ></b-form-input>
                   </b-form-group>
                 </b-col>
-              <b-col lg="3" md="3" sm="3" xs="6">
-                <b-form-group
-                 label-for="page_type"
-                >
-                <template v-slot:label>
-                 Page Type
-                </template>
-                <b-form-select
-                    plain
-                    v-model="search.page_type"
-                    :options="pageTypeList"
-                    id="page_type"
-                   >
-                  <template v-slot:first>
-                   <b-form-select-option :value=0>Select</b-form-select-option>
-                 </template>
-                </b-form-select>
-              </b-form-group>
-            </b-col>
                 <b-col sm="12" md="3">
                   <br>
                   <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
@@ -78,33 +76,19 @@
                   <thead>
                     <tr style="font-size: 13px;">
                       <th scope="col" class="text-center">SL</th>
-                      <th scope="col" class="text-center">Page No</th>
-                      <th scope="col" class="text-center">Page Type</th>
-                      <th scope="col" class="text-center">Active</th>
+                      <th scope="col" class="text-center">Section</th>
+                      <th scope="col" class="text-center">Section Keyword</th>
                       <th scope="col" class="text-center">Action</th>
                     </tr>
                   </thead>
                   <tbody v-for="(item, index) in listData" :key="index">
                     <tr style="font-size: 12px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-center">{{ item.page_no }}</td>
-                      <td class="text-center">
-                        <template v-if="item.page_type === 'preface'">
-                          Preface
-                        </template>
-                        <template v-if="item.page_type === 'main_body'">
-                          Main Body
-                        </template>
-                        <template v-if="item.page_type === 'table_of_contents'">
-                          Table Of Contents
-                        </template>
-                      </td>
-                      <td class="text-center">
-                        <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
-                        </b-form-checkbox>
-                      </td>
+                      <td class="text-center">{{ item.section_name }}</td>
+                      <td class="text-center">{{ item.section_keyword }}</td>
                       <td class="text-center">
                         <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                        <a v-tooltip="'Delete'" @click="deleteConfirmation(item)" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn delete"><i class="ri-delete-bin-2-line"></i></a>
                       </td>
                     </tr>
                   </tbody>
@@ -136,9 +120,13 @@
 import Form from './Form.vue'
 import RestApi, { baseURL } from '@/config'
 // import { permissionList } from '../../../api/routes'
+// import the component
+import Treeselect from '@riophae/vue-treeselect'
+// import the styles
+import '@riophae/vue-treeselect/dist/vue-treeselect.css'
 export default {
   components: {
-    Form
+    Form, Treeselect
   },
 
   data () {
@@ -148,17 +136,19 @@ export default {
       currentPage: 1,
       // form data
       search: {
-        page_no: '',
-        page_type: 0
+        section_id: null,
+        section_keyword: ''
       },
       value: '',
       listData: [],
       loading: false,
-      editItem: ''
+      editItem: '',
+      sectionList: []
     }
   },
   created () {
     this.loadData()
+    this.getBookParentListDropDown()
   },
   computed: {
     pageTypeList: function () {
@@ -192,7 +182,7 @@ export default {
     async loadData () {
       this.loading = true
       const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
-      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_page_no_list', params)
+      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_section_note_list', params)
       if (result.success) {
         this.listData = result.data.data
         this.paginationData(result.data)
@@ -204,6 +194,60 @@ export default {
       var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_book_page_no_active_status', item)
       if (result.success) {
         this.$toast.success({ title: 'Success', message: result.message })
+        this.loadData()
+      }
+      this.loading = false
+    },
+    getBookParentListDropDown () {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_section_full_list', null).then(response => {
+        if (response.success) {
+          this.sectionList = this.createNewDropdownList(response.data)
+        } else {
+          this.sectionList = []
+        }
+      })
+    },
+    createNewDropdownList (list, parentId = null) {
+      const bookSectionList = []
+      let mybookSectionList
+      if (parentId === null) {
+        mybookSectionList = list.filter(item => item.parent_id === undefined || item.parent_id === null)
+      } else {
+        mybookSectionList = list.filter(item => item.parent_id === parentId)
+      }
+      mybookSectionList.map(item => {
+        bookSectionList.push({
+          id: item.value,
+          label: item.text,
+          active: item.active,
+          parent_id: item.parent_id,
+          children: this.createNewDropdownList(list, item.value)
+        })
+      })
+      return bookSectionList
+    },
+    deleteConfirmation (item) {
+      this.$swal({
+        title: 'Are you sure to delete?',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        focusConfirm: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // declare confirmed method to hit api
+          this.deleteSectionNote(item)
+        }
+      })
+    },
+    async deleteSectionNote (item) {
+      this.loading = true
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/delete_section_note_data', item)
+      if (result.success) {
+        this.$toast.success({
+          title: 'Success',
+          message: result.message
+        })
         this.loadData()
       }
       this.loading = false

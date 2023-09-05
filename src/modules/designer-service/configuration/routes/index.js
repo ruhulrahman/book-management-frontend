@@ -36,24 +36,6 @@ const childRoutes = (prop) => [
     component: () => import('../pages/cart/List.vue')
   },
   {
-    path: 'chapters',
-    name: prop + 'chapters',
-    meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/manage-book/chapters/List.vue')
-  },
-  {
-    path: 'sub-chapters',
-    name: prop + 'sub_chapters',
-    meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/manage-book/sub-chapters/List.vue')
-  },
-  {
-    path: 'sub-chapters-form',
-    name: prop + 'sub_chapters-form',
-    meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/manage-book/sub-chapters/Form.vue')
-  },
-  {
     path: 'permission',
     name: prop + 'permission',
     meta: { auth: true, name: 'Editable' },

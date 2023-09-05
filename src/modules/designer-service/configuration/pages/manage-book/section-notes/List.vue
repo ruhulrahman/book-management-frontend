@@ -174,8 +174,8 @@ export default {
     },
     clearData () {
       this.search = {
-        page_no: '',
-        page_type: 0
+        section_id: null,
+        section_keyword: ''
       }
       this.loadData()
     },

@@ -75,6 +75,7 @@
                     <tr style="font-size: 13px;">
                       <th scope="col" class="text-center">SL</th>
                       <th scope="col" class="text-center">Section Name</th>
+                      <th scope="col" class="text-center">Section Title</th>
                       <th scope="col" class="text-center">Access Type</th>
                       <th scope="col" class="text-center">Active</th>
                       <th scope="col" class="text-center">Action</th>
@@ -86,6 +87,9 @@
                       <td class="text-left">
                         <router-link :to="`/section-child/${item.id}`">{{ item.section_name }}</router-link>
                         <!-- {{ item.section_name }} -->
+                      </td>
+                      <td class="text-left">
+                        {{ item.section_title }}
                       </td>
                       <td class="text-center">
                         <b-form-checkbox @change="deleteConfirmation(item)" v-model="item.access_type" name="check-button" switch>

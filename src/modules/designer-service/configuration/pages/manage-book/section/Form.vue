@@ -160,6 +160,58 @@
               </b-form-group>
             </ValidationProvider>
             </b-col>
+            <b-col v-if="bookSectionSub6ParentList.length" lg="12" md="12" sm="12" xs="12">
+              <ValidationProvider name="Sub 2 Section">
+                <b-form-group
+                  label-for="sub_parent_id"
+                  slot-scope="{ valid, errors }"
+                >
+                <template v-slot:label>
+                  Sub 6 Section
+                </template>
+                <b-form-select
+                  plain
+                  v-model="formFiled.sub6_parent_id"
+                  :options="bookSectionSub6ParentList"
+                  id="sub_parent_id"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  >
+                <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+                </template>
+                </b-form-select>
+               <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+            </b-col>
+            <b-col v-if="bookSectionSub7ParentList.length" lg="12" md="12" sm="12" xs="12">
+              <ValidationProvider name="Sub 7 Section">
+                <b-form-group
+                  label-for="sub_parent_id"
+                  slot-scope="{ valid, errors }"
+                >
+                <template v-slot:label>
+                  Sub 7 Section
+                </template>
+                <b-form-select
+                  plain
+                  v-model="formFiled.sub7_parent_id"
+                  :options="bookSectionSub7ParentList"
+                  id="sub_parent_id"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                  >
+                <template v-slot:first>
+                <b-form-select-option :value=0>Select</b-form-select-option>
+                </template>
+                </b-form-select>
+               <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+            </b-col>
             <b-col lg="12" md="12" sm="12" xs="12">
               <ValidationProvider name="Section Name" vid="section_name" rules="required" v-slot="{ errors }">
                 <b-form-group
@@ -239,6 +291,8 @@ export default {
         sub3_parent_id: 0,
         sub4_parent_id: 0,
         sub5_parent_id: 0,
+        sub6_parent_id: 0,
+        sub7_parent_id: 0,
         access_type: 'Paid'
       },
       errors: [],
@@ -300,6 +354,20 @@ export default {
       } else {
         return []
       }
+    },
+    bookSectionSub6ParentList: function () {
+      if (this.formFiled.sub5_parent_id) {
+        return this.bookSectionFullList.filter(item => item.parent_id === this.formFiled.sub5_parent_id)
+      } else {
+        return []
+      }
+    },
+    bookSectionSub7ParentList: function () {
+      if (this.formFiled.sub6_parent_id) {
+        return this.bookSectionFullList.filter(item => item.parent_id === this.formFiled.sub6_parent_id)
+      } else {
+        return []
+      }
     }
   },
   methods: {
@@ -342,6 +410,8 @@ export default {
             this.formFiled.sub3_parent_id = this.getSubParentById(this.formFiled.sub2_parent_id)
             this.formFiled.sub4_parent_id = this.getSubParentById(this.formFiled.sub3_parent_id)
             this.formFiled.sub5_parent_id = this.getSubParentById(this.formFiled.sub4_parent_id)
+            this.formFiled.sub6_parent_id = this.getSubParentById(this.formFiled.sub5_parent_id)
+            this.formFiled.sub7_parent_id = this.getSubParentById(this.formFiled.sub6_parent_id)
             if (this.formFiled.sub2_parent_id) {
               this.formFiled.parent_id = this.formFiled.sub2_parent_id
             } else if (this.formFiled.sub_parent_id) {

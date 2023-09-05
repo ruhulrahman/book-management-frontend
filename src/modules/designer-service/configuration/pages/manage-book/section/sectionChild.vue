@@ -89,7 +89,7 @@
                     <tbody v-for="(item, index) in listData" :key="index">
                       <tr style="font-size: 12px;">
                         <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                        <td class="text-left">
+                        <td class="text-left" @click="nextSectionRoute(item.id)" style="cursor: pointer;">
                         <!-- <router-link :to="`/section-child/${item.id}`">{{ item.section_name }}</router-link> -->
                         <!-- <router-link @click="nextSectionRoute(item.id)">{{ item.section_name }}</router-link> -->
                         <a href="#" @click.prevent="nextSectionRoute(item.id)">{{ item.section_name }}</a>

@@ -84,7 +84,7 @@
                   <tbody v-for="(item, index) in listData" :key="index">
                     <tr style="font-size: 12px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-left">
+                      <td class="text-left" @click="gotoChildSectionPage(item.id)" style="cursor: pointer;">
                         <router-link :to="`/section-child/${item.id}`">{{ item.section_name }}</router-link>
                         <!-- {{ item.section_name }} -->
                       </td>
@@ -170,6 +170,9 @@ export default {
     }
   },
   methods: {
+    gotoChildSectionPage (id) {
+      this.$router.push(`/section-child/${id}`)
+    },
     openAddNewModal () {
       this.editItem = ''
       this.$refs.editModal.show()

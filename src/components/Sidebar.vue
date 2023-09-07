@@ -3,7 +3,7 @@
         <a href="javascript:" class="logo-route">
             <div class="logo-wrapper">
                 <!-- <img src="../assets/images/book.png" class="logo-img" alt=""> -->
-                <h2 class="title">ABC</h2>
+                <h2 class="title">TAX EBOOK</h2>
             </div>
         </a>
         <div class="sidebar-navigation">

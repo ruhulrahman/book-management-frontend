@@ -4,7 +4,8 @@ import { mutations } from './mutations'
 
 const state = {
   isLoggedIn: false,
-  accessToken: null
+  accessToken: null,
+  authUser: ''
 }
 
 export default {

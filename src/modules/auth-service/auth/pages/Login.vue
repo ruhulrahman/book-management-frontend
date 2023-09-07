@@ -100,6 +100,7 @@ export default {
         localStorage.setItem('access_token', result.access_token)
         localStorage.setItem('api_token', result.access_token)
         this.$store.dispatch('Auth/setAccessToken', result.access_token)
+        this.$store.dispatch('Auth/setAuthUser', result.user)
         this.$router.replace(sessionStorage.getItem('redirectPath') || '/dashboard')
         sessionStorage.removeItem('redirectPath')
       }

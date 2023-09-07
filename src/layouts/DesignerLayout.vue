@@ -13,6 +13,7 @@
   </div>
 </template>
 <script>
+import RestApi, { baseURL } from '@/config'
 import Sidebar from '../components/Sidebar.vue'
 import Header from '../components/Header.vue'
 // import Footer from '../components/Footer.vue'
@@ -26,6 +27,7 @@ export default {
   },
   created () {
     EventBus.$on('toggleNav', this.checkSidebarToggleValue)
+    this.getAuthUserData()
   },
   components: {
     Sidebar,
@@ -35,6 +37,14 @@ export default {
   methods: {
     checkSidebarToggleValue (param) {
       this.closeSidebar = param
+    },
+    async getAuthUserData () {
+      this.loading = true
+      const result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_auth_user')
+      this.loading = false
+      if (result.success) {
+        this.$store.dispatch('Auth/updateAuthUser', result.auth_user)
+      }
     }
   }
 }

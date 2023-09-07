@@ -9,7 +9,7 @@
         </b-navbar-brand>
         <b-navbar-brand href="javascript:" class="logo-wrapper">
           <img v-if="layout === 'Home'" src="../assets/images/book.png" class="mr-2" width="42" alt="">
-          <span>ABC<span class="sub-brand"></span></span>
+          <span>Welcome to Tax Ebook Admin Panel<span class="sub-brand"></span></span>
         </b-navbar-brand>
 
         <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
@@ -17,7 +17,7 @@
         <b-collapse id="nav-collapse" is-nav>
           <b-navbar-nav class="ml-auto">
             <!-- <LangButton /> -->
-            <b-nav-item-dropdown class="notification-wrapper" right>
+            <!-- <b-nav-item-dropdown class="notification-wrapper" right>
               <template #button-content>
                 <div>
                   <i class="ri-notification-3-fill"></i>
@@ -80,21 +80,21 @@
                 </div>
               </b-dropdown-item>
               <b-dropdown-item href="#" class="see-more-btn">See More</b-dropdown-item>
-            </b-nav-item-dropdown>
+            </b-nav-item-dropdown> -->
 
             <b-nav-item-dropdown right>
               <template #button-content>
                 <div class="user-dropdown-wrapper">
                   <img src="../assets/images/user.jpg" class="profile-img" alt="">
                   <div class="user-name-wrapper">
-                    <p class="user-name">Md. Arif</p>
-                    <span class="user-role">Arif</span>
+                    <p class="user-name">{{ cn(authUser, 'name') }}</p>
+                    <small class="user-role text-white">{{ cn(authUser, 'role.name', 'Admin') }}</small>
                   </div>
                 </div>
               </template>
-              <p class="user-disc">Md. Arif</p>
-              <b-dropdown-item href="#"><i class="ri-user-3-line"></i> User Profile</b-dropdown-item>
-              <b-dropdown-item href="#"><i class="ri-tools-fill"></i> Settings</b-dropdown-item>
+              <!-- <p class="user-disc">{{ cn(authUser, 'name') }}</p> -->
+              <!-- <b-dropdown-item href="#"><i class="ri-user-3-line"></i> User Profile</b-dropdown-item> -->
+              <!-- <b-dropdown-item href="#"><i class="ri-tools-fill"></i> Settings</b-dropdown-item> -->
               <b-dropdown-item href="#"><i class="ri-lock-password-line"></i> Change Password</b-dropdown-item>
               <!-- <router-link  @click="goToLoginPage()"><b-dropdown-item href="#" class="log-out-btn"><i class="ri-logout-circle-r-line"></i> Log Out</b-dropdown-item></router-link> -->
               <b-dropdown-item href="#" @click="goToLoginPage()" class="log-out-btn"><i class="ri-logout-circle-r-line"></i> Log Out</b-dropdown-item>
@@ -124,6 +124,11 @@ export default {
   components: {
     Sidebar
   },
+  computed: {
+    authUser: function () {
+      return this.$store.state.Auth.authUser
+    }
+  },
   methods: {
     toggleNav () {
       this.toggle = !this.toggle
@@ -131,6 +136,7 @@ export default {
     },
     goToLoginPage () {
       localStorage.removeItem('access_token')
+      this.$store.dispatch('Auth/setAuthUser', '')
       this.$router.push('/login')
     }
   }

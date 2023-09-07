@@ -1,8 +1,5 @@
 <template>
   <div class="section-wrapper">
-    <!-- <div class="breadcrumb-wrapper">
-      <b-breadcrumb class="custom-bread"></b-breadcrumb>
-    </div> -->
     <b-breadcrumb>
       <b-breadcrumb-item to="/dashboard">
         <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
@@ -41,23 +38,25 @@
                       v-model="search.code"
                       type="text"
                       placeholder="Enter Code"
-                      required
                       ></b-form-input>
                   </b-form-group>
                 </b-col>
                 <b-col sm="12" md="3">
                   <b-form-group
                       id="type"
-                      label="type"
+                      label="Type"
                       label-for="Type"
                   >
-                      <b-form-input
+                      <b-form-select
                       id="type"
                       v-model="search.type"
-                      type="text"
+                      :options="typeList"
                       placeholder="Enter Type"
-                      required
-                      ></b-form-input>
+                      >
+                      <template v-slot:first>
+                        <b-form-select-option :value=null>Select</b-form-select-option>
+                      </template>
+                    </b-form-select>
                   </b-form-group>
                 </b-col>
                 <b-col sm="12" md="3">
@@ -76,7 +75,7 @@
             <h4 class="card-title mb-0 pl-0">Permission List</h4>
           </b-col>
           <b-col class="text-right">
-            <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
+            <b-button size="sm" variant="info" @click="openAddNewModal()"><i class="ri-add-fill"></i>Add New Permission</b-button>
           </b-col>
         </b-row>
       </b-card-title>
@@ -89,35 +88,42 @@
                   <thead>
                     <tr style="font-size: 13px;">
                       <th scope="col" class="text-center">SL</th>
+                      <th scope="col" class="text-center">Type</th>
                       <th scope="col" class="text-center">Name</th>
                       <th scope="col" class="text-center">Code</th>
-                      <th scope="col" class="text-center">Type</th>
+                      <th scope="col" class="text-center">Parent</th>
                       <th scope="col" class="text-center">Active</th>
                       <th scope="col" class="text-center">Action</th>
                     </tr>
                   </thead>
-                  <tbody v-for="(item, index) in listData" :key="index">
-                    <tr style="font-size: 12px;">
-                      <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-center">{{ item.name }}</td>
-                      <td class="text-center">{{ item.code }}</td>
-                      <td class="text-center" style="text-transform:capitalize">{{ item.type }}</td>
-                      <td class="text-center">
-                        <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
-                          <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
-                          <span class="badge badge-pill badge-danger" v-else>InActive</span> -->
-                        </b-form-checkbox>
-                      </td>
-                      <td class="text-center">
-                        <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
-                        <!-- <router-link class="action-btn edit"  v-b-modal.modal-1 :title="edit" :to="{ params: { id: info.id }}" size="sm">
-                        <i class="ri-pencil-fill"></i>
-                        </router-link> -->
-                        <!-- <a href="javascript:" class="action-btn status"><i class="ri-eye-fill"></i></a>
-                        <a href="javascript:" class="action-btn active"><i class="ri-check-fill"></i></a> -->
-                      </td>
-                    </tr>
-                  </tbody>
+                  <template v-if="listData.length">
+                    <tbody v-for="(item, index) in listData" :key="index">
+                      <tr style="font-size: 12px;">
+                        <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
+                        <td class="text-center" style="text-transform:capitalize">{{ item.type }}</td>
+                        <td class="text-center">{{ item.name }}</td>
+                        <td class="text-center">{{ item.code }}</td>
+                        <td class="text-center">
+                          <b-badge pill variant="success" v-if="item.parent_id"> {{ getParentName(item.parent_id) }}</b-badge>
+                        </td>
+                        <td class="text-center">
+                          <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
+                            <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
+                            <span class="badge badge-pill badge-danger" v-else>InActive</span> -->
+                          </b-form-checkbox>
+                        </td>
+                        <td class="text-center">
+                          <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                          <a v-tooltip="'Delete'" @click="deleteConfirmation(item)" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn delete"><i class="ri-delete-bin-2-line"></i></a>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </template>
+                  <template v-else>
+                      <tr>
+                        <td colspan="12" class="notFound">Data Not Found</td>
+                      </tr>
+                  </template>
                 </table>
               </div>
             </b-card>
@@ -125,7 +131,7 @@
         </b-col>
      </b-row>
   </b-card>
-    <b-modal id="modal-1" ref="editModal" size="lg" title="Permission Entry" :hide-footer="true">
+    <b-modal id="modal-1" ref="editModal" size="md" title="Permission Form" :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
     </b-modal>
     <!-- pagination -->
@@ -160,16 +166,27 @@ export default {
       search: {
         name: '',
         code: '',
-        type: ''
+        type: null
       },
       value: '',
       listData: [],
       loading: false,
-      editItem: ''
+      editItem: '',
+      parentList: []
     }
   },
   created () {
+    this.parentListDropDown()
     this.loadData()
+  },
+  computed: {
+    typeList: function () {
+      const list = [
+        { value: 'Page', text: 'Page' },
+        { value: 'Feature', text: 'Feature' }
+      ]
+      return list
+    }
   },
   methods: {
     openAddNewModal () {
@@ -209,7 +226,59 @@ export default {
         this.loadData()
       }
       this.loading = false
+    },
+    parentListDropDown () {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/parent_List', null).then(response => {
+        if (response.success) {
+          var data = response.data
+          this.parentList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
+            .map((obj, index) => {
+              return { value: obj.value, text: obj.text }
+            })
+        } else {
+          this.parentList = []
+        }
+      })
+    },
+    getParentName (id) {
+      const Obj = this.parentList.find(el => el.value === id)
+      if (Obj !== undefined) {
+        return Obj.text
+      } else {
+        return ''
+      }
+    },
+    deleteConfirmation (item) {
+      this.$swal({
+        title: 'Are you sure to delete?',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        focusConfirm: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // declare confirmed method to hit api
+          this.deletePermission(item)
+        }
+      })
+    },
+    async deletePermission (item) {
+      this.loading = true
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/delete_permission_data', item)
+      if (result.success) {
+        this.$toast.success({
+          title: 'Success',
+          message: result.message
+        })
+        this.loadData()
+      }
+      this.loading = false
     }
   }
 }
 </script>
+<style>
+ .notFound {
+   text-align: center;
+ }
+</style>

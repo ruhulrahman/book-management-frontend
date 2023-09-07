@@ -5,99 +5,72 @@
         <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
         Dashboard
       </b-breadcrumb-item>
-      <!-- <b-breadcrumb-item to="/user">Manage Book</b-breadcrumb-item> -->
       <b-breadcrumb-item to="/role">Role</b-breadcrumb-item>
       <b-breadcrumb-item active>Add New Role</b-breadcrumb-item>
     </b-breadcrumb>
-    <div class="formBoder">
-      <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
-        <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
-        <hr class="text-light">
-        <b-row>
-          <b-col lg="6" md="6" sm="6" xs="12">
-            <ValidationProvider name="Type" vid="type" rules="required">
-              <b-form-group
-                  label-for="type"
-                  slot-scope="{ valid, errors }"
-              >
-              <template v-slot:label>
-                Type <span>*</span>
-              </template>
-              <b-form-select
-                  plain
-                  v-model="form.type"
-                  :options="typeList"
-                  id="type"
-                  :state="errors[0] ? false : (valid ? true : null)"
-              >
-                  <template v-slot:first>
-                  <b-form-select-option :value=null>Select</b-form-select-option>
-                  </template>
-              </b-form-select>
-              <div class="invalid-feedback">
-                  {{ errors[0] }}
-              </div>
-              </b-form-group>
-          </ValidationProvider>
-          </b-col>
-          <b-col lg="6" md="6" sm="6" xs="12">
-            <ValidationProvider name="Name" vid="name" rules="required" v-slot="{ errors }">
-              <b-form-group
-                id="name"
-                label="Name"
-                label-for="name"
-              >
-              <template v-slot:label>
-                Name <span>*</span>
-              </template>
-                <b-form-input
+    <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
+      <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
+        <b-card>
+          <h4 class="header">Add Role</h4>
+          <hr class="text-light">
+          <b-row>
+            <b-col lg="6" md="6" sm="6" xs="12">
+              <ValidationProvider name="Name" vid="name" rules="required" v-slot="{ errors }">
+                <b-form-group
                   id="name"
-                  v-model="form.name"
-                  type="text"
-                  placeholder="Enter Name"
-                  :state="errors[0] ? false : (valid ? true : null)"
-                ></b-form-input>
-                <div class="invalid-feedback">
-                  {{ errors[0] }}
+                  label="Name"
+                  label-for="name"
+                >
+                <template v-slot:label>
+                  Role Name <span>*</span>
+                </template>
+                  <b-form-input
+                    id="name"
+                    v-model="form.name"
+                    type="text"
+                    placeholder="Enter role name"
+                    :state="errors[0] ? false : (valid ? true : null)"
+                  ></b-form-input>
+                  <div class="invalid-feedback">
+                    {{ errors[0] }}
+                  </div>
+                </b-form-group>
+              </ValidationProvider>
+            </b-col>
+          </b-row>
+        </b-card>
+        <b-card>
+          <b-row>
+            <b-col>
+              <!-- <h4 class="select">Add Role</h4> -->
+            </b-col>
+            <b-col class="text-right">
+              <template>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
                 </div>
-              </b-form-group>
-            </ValidationProvider>
-          </b-col>
-          <b-col lg="6" md="6" sm="6" xs="12">
-            <ValidationProvider name="Code" vid="code" rules="required" v-slot="{ errors }">
-              <b-form-group
-                id="name"
-                label="Name"
-                label-for="name"
-              >
-              <template v-slot:label>
-                Code <span>*</span>
               </template>
-                <b-form-input
-                  id="code"
-                  v-model="form.code"
-                  type="text"
-                  placeholder="Enter Code"
-                  :state="errors[0] ? false : (valid ? true : null)"
-                ></b-form-input>
-                <div class="invalid-feedback">
-                  {{ errors[0] }}
-                </div>
-              </b-form-group>
-            </ValidationProvider>
-          </b-col>
-        </b-row>
+            </b-col>
+          </b-row>
+        </b-card>
         <div class="row mt-3">
           <div class="col-sm-3"></div>
           <div class="col text-right">
-              <b-button type="submit" variant="primary" class="mr-2">{{ SaveButton }}</b-button>
+              <b-button type="submit" variant="primary" class="mr-2">Submit</b-button>
               &nbsp;
               <b-button variant="danger" class="mr-1" @click="$bvModal.hide('modal-1')">Cancel</b-button>
           </div>
         </div>
       </b-form>
-      </ValidationObserver>
-    </div>
+    </ValidationObserver>
   </b-overlay>
 </template>
 <script>
@@ -170,5 +143,15 @@ export default {
     margin: 5px;
     padding: 35px;
     font-size: 13px
+ }
+ .header {
+    font-family: auto;
+    font-size: 19px;
+    margin: -8px 0px -8px 0px;
+ }
+ .select {
+    font-family: auto;
+    font-size: 15px;
+    margin: -8px 0px -8px 0px;
  }
 </style>

@@ -95,7 +95,7 @@
               <!-- <p class="user-disc">{{ cn(authUser, 'name') }}</p> -->
               <!-- <b-dropdown-item href="#"><i class="ri-user-3-line"></i> User Profile</b-dropdown-item> -->
               <!-- <b-dropdown-item href="#"><i class="ri-tools-fill"></i> Settings</b-dropdown-item> -->
-              <b-dropdown-item href="#"><i class="ri-lock-password-line"></i> Change Password</b-dropdown-item>
+              <b-dropdown-item href="#" to="/change-password"><i class="ri-lock-password-line"></i> Change Password</b-dropdown-item>
               <!-- <router-link  @click="goToLoginPage()"><b-dropdown-item href="#" class="log-out-btn"><i class="ri-logout-circle-r-line"></i> Log Out</b-dropdown-item></router-link> -->
               <b-dropdown-item href="#" @click="goToLoginPage()" class="log-out-btn"><i class="ri-logout-circle-r-line"></i> Log Out</b-dropdown-item>
             </b-nav-item-dropdown>

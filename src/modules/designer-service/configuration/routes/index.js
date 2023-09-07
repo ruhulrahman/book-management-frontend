@@ -140,6 +140,15 @@ const childRoutes = (prop) => [
       name: 'Editable'
     },
     component: () => import('../pages/manage-book/section-notes/List.vue')
+  },
+  {
+    path: 'change-password',
+    name: prop + 'change_password',
+    meta: {
+      auth: true,
+      name: 'Editable'
+    },
+    component: () => import('../pages/security/ChangePassword.vue')
   }
 ]
 const routes = [

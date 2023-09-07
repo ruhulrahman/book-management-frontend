@@ -76,7 +76,8 @@
             <h4 class="card-title mb-0 pl-0">Role List</h4>
           </b-col>
           <b-col class="text-right">
-            <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button>
+            <!-- <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button> -->
+            <b-button size="sm" variant="info" to="/add-new-role">Add New<i class="ri-add-fill"></i></b-button>
           </b-col>
         </b-row>
       </b-card-title>

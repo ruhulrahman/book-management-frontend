@@ -1,12 +1,20 @@
 <template>
   <div class="section-wrapper">
+    <b-breadcrumb>
+    <b-breadcrumb-item to="/dashboard">
+      <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
+      Dashboard
+    </b-breadcrumb-item>
+    <b-breadcrumb-item to="/book-page">Book Page</b-breadcrumb-item>
+    <b-breadcrumb-item active>Add New Content</b-breadcrumb-item>
+  </b-breadcrumb>
     <b-card>
-      <b-card-title class="mt-2">
+      <b-card-title>
         <b-row>
           <b-col>
             <h4 class="card-title mb-0 pl-0">Content Upload</h4>
           </b-col>
-          <b-col>
+          <b-col class="mt-1">
              <p>Add Content on page - {{ pageNo }}</p>
           </b-col>
           <b-col class="text-right">

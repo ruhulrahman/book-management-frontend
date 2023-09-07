@@ -48,6 +48,12 @@ const childRoutes = (prop) => [
     component: () => import('../pages/user-management/role/List.vue')
   },
   {
+    path: 'add-new-role',
+    name: prop + 'add_new_role',
+    meta: { auth: true, name: 'Editable' },
+    component: () => import('../pages/user-management/role/Form.vue')
+  },
+  {
     path: 'user',
     name: prop + 'user',
     meta: { auth: true, name: 'Editable' },

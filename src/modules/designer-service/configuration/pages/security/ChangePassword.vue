@@ -8,15 +8,16 @@
     <b-breadcrumb-item active>Change Password</b-breadcrumb-item>
   </b-breadcrumb>
   <div class="formBoder">
-    <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
-      <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
+    <ValidationObserver ref="form" v-slot="{ handleSubmit }">
+      <b-form @submit.prevent="handleSubmit(submitData)">
       <b-row>
         <b-col lg="6" md="6" sm="6" xs="12" offset="2">
-          <ValidationProvider name="Old Password" vid="old_password" rules="required|min:6" v-slot="{ errors }">
+          <ValidationProvider name="Old Password" vid="old_password" rules="required|min:6">
             <b-form-group
               id="old_password"
               label="Password"
               label-for="password"
+              slot-scope="{ valid, errors }"
             >
             <template v-slot:label>
               Old Password <span></span>
@@ -37,11 +38,12 @@
       </b-row>
       <b-row>
         <b-col lg="6" md="6" sm="6" xs="12" offset="2">
-          <ValidationProvider name="New Password" vid="new_password" rules="required|min:6" v-slot="{ errors }">
+          <ValidationProvider name="New Password" vid="new_password" rules="required|min:6">
             <b-form-group
               id="new_password"
               label="new_password"
               label-for="new_password"
+              slot-scope="{ valid, errors }"
             >
             <template v-slot:label>
               New Password <span></span>
@@ -62,11 +64,12 @@
       </b-row>
       <b-row>
         <b-col lg="6" md="6" sm="6" xs="12"  offset="2">
-          <ValidationProvider name="Confirm Password" vid="confirm_password" rules="required|min_value:1" v-slot="{ errors }">
+          <ValidationProvider name="Confirm Password" vid="confirm_password" rules="required|min_value:6">
             <b-form-group
               id="confirm_password"
               label="confirm_password"
               label-for="confirm_password"
+              slot-scope="{ valid, errors }"
             >
             <template v-slot:label>
               Confirm Password <span></span>
@@ -90,7 +93,7 @@
         <div class="col text-right">
             <b-button type="submit" variant="primary" class="mr-2">Submit</b-button>
             &nbsp;
-            <b-button variant="danger" class="mr-1" type="reset" @click="resetForm()">Reset</b-button>
+            <b-button variant="danger" class="mr-1" @click="resetForm">Reset</b-button>
         </div>
       </div>
      </b-form>
@@ -100,7 +103,6 @@
 </template>
 <script>
 import RestApi, { baseURL } from '@/config'
-// import { permissionStore } from '../../../api/routes'
 
 export default {
   props: ['editItem'],
@@ -113,8 +115,7 @@ export default {
       },
       errors: [],
       valid: null,
-      loading: false,
-      roleList: []
+      loading: false
     }
   },
   created () {
@@ -128,7 +129,6 @@ export default {
     async submitData () {
       this.loading = true
       let result = ''
-      // const formData = Object.assign(this.form, { user_type: this.authUser.user_type, user_id: this.authUser.user_id })
       result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/change_password_data', this.form)
       this.loading = false
       if (result.success) {
@@ -136,19 +136,33 @@ export default {
           title: 'Success',
           message: result.message
         })
-        this.resetForm()
+        // this.$router.push('/change-password')
+        // this.resetForm()
+        // this.resetForm()
+        // this.$refs.form.reset()
+        this.form = {
+          old_password: '',
+          new_password: '',
+          confirm_password: ''
+        }
+        // this.form.old_password = ''
+        // this.form.new_password = ''
+        // this.form.confirm_password = ''
       } else {
         this.$refs.form.setErrors(result.errors)
       }
     },
     resetForm () {
+      // this.$nextTick(() => {
+      //   this.$refs.form.reset()
+      // })
       this.form = {
         old_password: '',
         new_password: '',
         confirm_password: ''
       }
       // this.$refs.form.reset()
-      // this.form.old_password = this.form.new_password = this.form.repeat_new_password = ''
+      // this.form.old_password = ''
     }
   }
 }

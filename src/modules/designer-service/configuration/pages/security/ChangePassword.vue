@@ -29,7 +29,7 @@
                 placeholder="Enter old password"
                 :state="errors[0] ? false : (valid ? true : null)"
               ></b-form-input>
-              <div class="invalid-feedback">
+              <div class="invalid-feedback" v-if="errorShow">
                 {{ errors[0] }}
               </div>
             </b-form-group>
@@ -55,7 +55,7 @@
                 placeholder="Enter new password"
                 :state="errors[0] ? false : (valid ? true : null)"
               ></b-form-input>
-              <div class="invalid-feedback">
+              <div class="invalid-feedback" v-if="errorShow">
                 {{ errors[0] }}
               </div>
             </b-form-group>
@@ -81,7 +81,7 @@
                 placeholder="Enter confirm password"
                 :state="errors[0] ? false : (valid ? true : null)"
               ></b-form-input>
-              <div class="invalid-feedback">
+              <div class="invalid-feedback" v-if="errorShow">
                 {{ errors[0] }}
               </div>
             </b-form-group>
@@ -115,7 +115,8 @@ export default {
       },
       errors: [],
       valid: null,
-      loading: false
+      loading: false,
+      errorShow: true
     }
   },
   created () {
@@ -136,33 +137,23 @@ export default {
           title: 'Success',
           message: result.message
         })
-        // this.$router.push('/change-password')
-        // this.resetForm()
-        // this.resetForm()
-        // this.$refs.form.reset()
+        this.errorShow = false
         this.form = {
           old_password: '',
           new_password: '',
           confirm_password: ''
         }
-        // this.form.old_password = ''
-        // this.form.new_password = ''
-        // this.form.confirm_password = ''
       } else {
         this.$refs.form.setErrors(result.errors)
       }
     },
     resetForm () {
-      // this.$nextTick(() => {
-      //   this.$refs.form.reset()
-      // })
       this.form = {
         old_password: '',
         new_password: '',
         confirm_password: ''
       }
-      // this.$refs.form.reset()
-      // this.form.old_password = ''
+      this.errorShow = false
     }
   }
 }

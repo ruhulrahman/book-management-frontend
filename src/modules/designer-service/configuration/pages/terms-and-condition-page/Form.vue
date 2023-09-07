@@ -106,6 +106,13 @@ export default {
       parentList: []
     }
   },
+  watch: {
+    'form.page_name': function (newVal) {
+      const nameLowerCase = newVal.toLowerCase()
+      const pageSlug = nameLowerCase.replaceAll(' ', '-')
+      this.form.page_slug = pageSlug
+    }
+  },
   created () {
     if (this.editItem) {
       this.form = this.editItem

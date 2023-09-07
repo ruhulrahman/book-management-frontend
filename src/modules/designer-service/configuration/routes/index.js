@@ -75,7 +75,7 @@ const childRoutes = (prop) => [
     path: 'page',
     name: prop + 'page',
     meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/page-sector/List.vue')
+    component: () => import('../pages/terms-and-condition-page/List.vue')
   },
   {
     path: 'invoice',

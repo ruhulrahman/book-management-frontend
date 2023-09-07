@@ -1,11 +1,11 @@
 <template>
   <b-overlay :show="loading">
    <b-breadcrumb>
-    <b-breadcrumb-item to="/dashboard">
+    <!-- <b-breadcrumb-item to="/dashboard">
       <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
       Dashboard
-    </b-breadcrumb-item>
-    <b-breadcrumb-item active>Change Password</b-breadcrumb-item>
+    </b-breadcrumb-item> -->
+    <!-- <b-breadcrumb-item active>Change Password</b-breadcrumb-item> -->
   </b-breadcrumb>
   <div class="formBoder">
     <ValidationObserver ref="form" v-slot="{ handleSubmit }">
@@ -29,7 +29,7 @@
                 placeholder="Enter old password"
                 :state="errors[0] ? false : (valid ? true : null)"
               ></b-form-input>
-              <div class="invalid-feedback" v-if="errorShow">
+              <div class="invalid-feedback">
                 {{ errors[0] }}
               </div>
             </b-form-group>
@@ -55,7 +55,7 @@
                 placeholder="Enter new password"
                 :state="errors[0] ? false : (valid ? true : null)"
               ></b-form-input>
-              <div class="invalid-feedback" v-if="errorShow">
+              <div class="invalid-feedback">
                 {{ errors[0] }}
               </div>
             </b-form-group>
@@ -81,7 +81,7 @@
                 placeholder="Enter confirm password"
                 :state="errors[0] ? false : (valid ? true : null)"
               ></b-form-input>
-              <div class="invalid-feedback" v-if="errorShow">
+              <div class="invalid-feedback">
                 {{ errors[0] }}
               </div>
             </b-form-group>
@@ -115,8 +115,7 @@ export default {
       },
       errors: [],
       valid: null,
-      loading: false,
-      errorShow: true
+      loading: false
     }
   },
   created () {
@@ -137,7 +136,7 @@ export default {
           title: 'Success',
           message: result.message
         })
-        this.errorShow = false
+        this.$bvModal.hide('modal-1')
         this.form = {
           old_password: '',
           new_password: '',
@@ -153,7 +152,6 @@ export default {
         new_password: '',
         confirm_password: ''
       }
-      this.errorShow = false
     }
   }
 }
@@ -161,7 +159,7 @@ export default {
 <style>
 .formBoder {
     border: 1px solid;
-    margin: 22px 203px 9px;
+    margin: 0px;
     padding: 35px;
     font-size: 13px
  }

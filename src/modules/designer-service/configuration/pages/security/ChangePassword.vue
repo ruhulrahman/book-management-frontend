@@ -136,15 +136,17 @@ export default {
           title: 'Success',
           message: result.message
         })
-        this.$bvModal.hide('modal-1')
+        this.resetForm()
       } else {
         this.$refs.form.setErrors(result.errors)
       }
     },
     resetForm () {
-      this.$nextTick(() => {
-        this.$refs.form.reset()
-      })
+      this.form = {
+        old_password: '',
+        new_password: '',
+        confirm_password: ''
+      }
       // this.$refs.form.reset()
       // this.form.old_password = this.form.new_password = this.form.repeat_new_password = ''
     }

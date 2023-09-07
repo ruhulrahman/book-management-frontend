@@ -349,7 +349,17 @@ export default {
       RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_contents_by_page_no', params).then(response => {
         if (response.success) {
           if (response.data.length) {
-            this.form.bookContents = response.data
+            this.form.bookContents = response.data.map(item => {
+              // const customizeItem = {
+              //   id: item.id,
+              //   page_content: item.page_content,
+              //   section_id: item.section_id,
+              //   page_no_id: item.page_no_id,
+              //   section_continuation: ''
+              // }
+              item.section_continuation = ''
+              return Object.assign(item)
+            })
           }
         }
       })

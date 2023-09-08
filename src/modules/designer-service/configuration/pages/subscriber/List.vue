@@ -168,6 +168,8 @@ export default {
       if (result.success) {
         this.listData = result.data.data
         this.paginationData(result.data)
+      } else {
+        this.listData = []
       }
       this.loading = false
     },

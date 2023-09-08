@@ -1,7 +1,5 @@
 <template>
   <b-overlay :show="loading">
-   <b-breadcrumb>
-  </b-breadcrumb>
   <div class="formBoder">
     <ValidationObserver ref="form" v-slot="{ handleSubmit, reset }">
       <b-form @submit.prevent="handleSubmit(updateData)" @reset.prevent="reset" autocomplete="off">
@@ -34,23 +32,42 @@
         <b-col lg="6" md="6" sm="6" xs="12">
           <div class="profile">
             <h5>Name:
-              <b-form-input
-                id="name"
-                v-model="form.name"
-              ></b-form-input>
+              <ValidationProvider name="Name" vid="name" rules="required" v-slot="{ errors }">
+                <b-form-input
+                  id="name"
+                  v-model="form.name"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                ></b-form-input>
+                <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+            </ValidationProvider>
             </h5>
             <h5>Email:
+              <ValidationProvider name="Email" vid="email" rules="required" v-slot="{ errors }">
               <b-form-input
               id="email"
                 type="email"
                 v-model="form.email"
+                :state="errors[0] ? false : (valid ? true : null)"
               ></b-form-input>
+              <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+            </ValidationProvider>
             </h5>
             <h5>Phone:
+              <ValidationProvider name="Phone" vid="phone" rules="required" v-slot="{ errors }">
               <b-form-input
                id="phone"
                 v-model="form.phone"
-              ></b-form-input></h5>
+                :state="errors[0] ? false : (valid ? true : null)"
+              ></b-form-input>
+              <div class="invalid-feedback">
+                {{ errors[0] }}
+              </div>
+            </ValidationProvider>
+            </h5>
           </div>
         </b-col>
       </b-row>
@@ -143,10 +160,11 @@ export default {
       }
     },
     getProfileList () {
+      this.loading = true
       RestApi.getData(baseURL, 'api/v1/admin/ajax/get_current_profile_list', null).then(response => {
         if (response.success) {
           this.form = response.data
-          console.log('this.form', this.form)
+          this.loading = false
         } else {
           this.form = []
         }

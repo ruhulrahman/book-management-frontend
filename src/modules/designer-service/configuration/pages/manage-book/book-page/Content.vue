@@ -270,18 +270,23 @@ export default {
       const lastIndexOfBookContent = this.form.bookContents.length - 1
       this.form.bookContents[lastIndexOfBookContent].section_continuation = 1
       const params = Object.assign({}, this.form, { page_no: this.pageNo })
-      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_update_book_content_data', params)
+      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_continue_to_next_page_book_content_data', params)
       if (result.success) {
-        if (result.section_id) {
-          this.form.bookContents = []
-          const tmpData = {
-            section_id: result.section_id,
-            section_continuation: '',
-            page_no_id: result.new_created_page_no,
-            page_content: ''
-          }
-          this.form.bookContents.push(tmpData)
-        }
+        this.$router.push(`/book-content-upload/${this.hash_id(result.new_created_page_no)}`)
+        this.$router.go()
+        // const router = this.$route.resolve(`/book-content-upload/${this.hash_id(result.new_created_page_no)}`)
+        // window.location.href = router
+        // if (result.newBookContent) {
+        //   this.form.bookContents = []
+        //   const tmpData = {
+        //     id: result.newBookContent.id,
+        //     section_id: result.newBookContent.section_id,
+        //     section_continuation: '',
+        //     page_no_id: result.newBookContent.new_created_page_no,
+        //     page_content: result.newBookContent.page_content
+        //   }
+        //   this.form.bookContents.push(tmpData)
+        // }
         if (result.new_created_page_no) {
           this.pageNo = result.new_created_page_no
         }
@@ -293,7 +298,7 @@ export default {
       this.loading = true
       let result = ''
       const params = Object.assign({}, this.form, { page_no: this.pageNo })
-      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_update_book_content_data', params)
+      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_and_update_book_content_data', params)
       if (result.success) {
         this.$toast.success({
           title: 'Success',
@@ -363,6 +368,7 @@ export default {
           }
         }
       })
+      console.log('this.form.bookContents', this.form.bookContents)
     }
   }
 }

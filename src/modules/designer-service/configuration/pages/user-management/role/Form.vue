@@ -39,6 +39,7 @@
             </b-col>
           </b-row>
         </b-card>
+        <tempalte v-for="(item, index) in permissionData" :key="'item' + index">
         <b-card class="mt-4">
           <b-row>
             <b-col>
@@ -51,7 +52,8 @@
                     value="accepted"
                     unchecked-value="not_accepted"
                   >
-                 Settings
+                 <!-- Settings -->
+                 {{ item.parent_id }}
                   </b-form-checkbox>
                 </div>
               </template>
@@ -266,6 +268,7 @@
             </b-col>
           </b-row>
         </b-card>
+      </tempalte>
         <div class="row mt-3">
           <div class="col text-right">
               <b-button type="submit" pill variant="info" class="mr-2">Submit</b-button>

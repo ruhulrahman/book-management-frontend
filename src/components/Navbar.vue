@@ -93,7 +93,7 @@
                 </div>
               </template>
               <!-- <p class="user-disc">{{ cn(authUser, 'name') }}</p> -->
-              <b-dropdown-item href="#" @click="openProfileModal()"><i class="ri-user-3-line"></i> User Profile</b-dropdown-item>
+              <b-dropdown-item href="#" @click="openProfileModal()"><i class="ri-user-3-line"></i> Profile</b-dropdown-item>
               <!-- <b-dropdown-item href="#"><i class="ri-tools-fill"></i> Settings</b-dropdown-item> -->
               <!-- <b-dropdown-item href="#" to="/change-password"><i class="ri-lock-password-line"></i> Change Password</b-dropdown-item> -->
               <b-dropdown-item href="#" @click="openChangePasswordModal()"><i class="ri-lock-password-line"></i> Change Password</b-dropdown-item>
@@ -111,8 +111,8 @@
       <b-modal id="modal-1" ref="changePasswordModal" size="lg" title="Change Password" hide-backdrop content-class="shadow" :hide-footer="true">
         <ChangePassword/>
       </b-modal>
-      <b-modal id="modal-1" ref="profileModal" size="lg" title="User Profile" hide-backdrop content-class="shadow" :hide-footer="true">
-        <Userprofile/>
+      <b-modal id="modal-1" ref="profileModal" size="lg" title="Profile" hide-backdrop content-class="shadow" :hide-footer="true">
+        <Profile/>
       </b-modal>
     </div>
 </template>
@@ -120,7 +120,7 @@
 import { EventBus } from '@/EventBusLayout'
 import Sidebar from '../components/Sidebar.vue'
 import ChangePassword from '../modules/designer-service/configuration/pages/security/ChangePassword'
-import Userprofile from '../modules/designer-service/configuration/pages/security/UserProfile'
+import Profile from '../modules/designer-service/configuration/pages/security/Profile'
 // import LangButton from '../components/LangButton.vue'
 export default {
   Name: 'Navbar',
@@ -133,7 +133,7 @@ export default {
   components: {
     Sidebar,
     ChangePassword,
-    Userprofile
+    Profile
   },
   computed: {
     authUser: function () {

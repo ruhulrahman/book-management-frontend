@@ -73,7 +73,7 @@
                   {{ errors[0] }}
               </div>
               </b-form-group>
-          </ValidationProvider>
+            </ValidationProvider>
           </b-col>
           <b-col lg="12" md="12" sm="12" xs="12">
             <ValidationProvider name="Parent" vid="parent_id">
@@ -99,7 +99,7 @@
                 {{ errors[0] }}
               </div>
               </b-form-group>
-          </ValidationProvider>
+            </ValidationProvider>
           </b-col>
         </b-row>
         <div class="row mt-3">

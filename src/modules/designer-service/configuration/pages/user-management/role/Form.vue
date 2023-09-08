@@ -39,10 +39,22 @@
             </b-col>
           </b-row>
         </b-card>
-        <b-card>
+        <b-card class="mt-4">
           <b-row>
             <b-col>
-              <!-- <h4 class="select">Add Role</h4> -->
+              <template>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                 Settings
+                  </b-form-checkbox>
+                </div>
+              </template>
             </b-col>
             <b-col class="text-right">
               <template>
@@ -60,13 +72,206 @@
               </template>
             </b-col>
           </b-row>
+          <hr>
+          <h4 class="header">Page</h4>
+          <b-row style="margin-left: 10px;">
+            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+              <template>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+              </template>
+            </b-col>
+            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+              <template>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+              </template>
+            </b-col>
+            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+              <template>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+              </template>
+            </b-col>
+            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+              <template>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+              </template>
+            </b-col>
+          </b-row>
+          <hr>
+          <h4 class="header">Operation</h4>
+          <b-row style="margin-left: 10px;">
+            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+              <template>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+                <div>
+                  <b-form-checkbox
+                    id="checkbox-1"
+                    v-model="status"
+                    name="checkbox-1"
+                    value="accepted"
+                    unchecked-value="not_accepted"
+                  >
+                  Select All
+                  </b-form-checkbox>
+                </div>
+              </template>
+            </b-col>
+          </b-row>
         </b-card>
         <div class="row mt-3">
-          <div class="col-sm-3"></div>
           <div class="col text-right">
-              <b-button type="submit" variant="primary" class="mr-2">Submit</b-button>
+              <b-button type="submit" pill variant="info" class="mr-2">Submit</b-button>
+              <!-- <b-button type="submit" variant="success" btn btn-sm class="mr-2">Submit</b-button> -->
               &nbsp;
-              <b-button variant="danger" class="mr-1" @click="$bvModal.hide('modal-1')">Cancel</b-button>
+              <b-button variant="danger" pill class="mr-1" @click="goToRole()">Cancel</b-button>
           </div>
         </div>
       </b-form>
@@ -114,6 +319,9 @@ export default {
     }
   },
   methods: {
+    goToRole () {
+      this.$router.go(-1)
+    },
     async submitData () {
       this.loading = true
       let result = ''

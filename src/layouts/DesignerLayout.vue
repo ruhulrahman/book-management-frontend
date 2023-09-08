@@ -28,7 +28,7 @@ export default {
   created () {
     EventBus.$on('toggleNav', this.checkSidebarToggleValue)
     this.getAuthUserData()
-    this.makeEncryptAllBookContent()
+    // this.makeEncryptAllBookContent()
   },
   components: {
     Sidebar,

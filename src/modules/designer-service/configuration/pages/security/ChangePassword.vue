@@ -1,11 +1,11 @@
 <template>
   <b-overlay :show="loading">
    <b-breadcrumb>
-    <b-breadcrumb-item to="/dashboard">
+    <!-- <b-breadcrumb-item to="/dashboard">
       <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
       Dashboard
-    </b-breadcrumb-item>
-    <b-breadcrumb-item active>Change Password</b-breadcrumb-item>
+    </b-breadcrumb-item> -->
+    <!-- <b-breadcrumb-item active>Change Password</b-breadcrumb-item> -->
   </b-breadcrumb>
   <div class="formBoder">
     <ValidationObserver ref="form" v-slot="{ handleSubmit }">
@@ -136,33 +136,22 @@ export default {
           title: 'Success',
           message: result.message
         })
-        // this.$router.push('/change-password')
-        // this.resetForm()
-        // this.resetForm()
-        // this.$refs.form.reset()
+        this.$bvModal.hide('modal-1')
         this.form = {
           old_password: '',
           new_password: '',
           confirm_password: ''
         }
-        // this.form.old_password = ''
-        // this.form.new_password = ''
-        // this.form.confirm_password = ''
       } else {
         this.$refs.form.setErrors(result.errors)
       }
     },
     resetForm () {
-      // this.$nextTick(() => {
-      //   this.$refs.form.reset()
-      // })
       this.form = {
         old_password: '',
         new_password: '',
         confirm_password: ''
       }
-      // this.$refs.form.reset()
-      // this.form.old_password = ''
     }
   }
 }
@@ -170,7 +159,7 @@ export default {
 <style>
 .formBoder {
     border: 1px solid;
-    margin: 22px 203px 9px;
+    margin: 0px;
     padding: 35px;
     font-size: 13px
  }

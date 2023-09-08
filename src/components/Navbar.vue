@@ -93,9 +93,10 @@
                 </div>
               </template>
               <!-- <p class="user-disc">{{ cn(authUser, 'name') }}</p> -->
-              <!-- <b-dropdown-item href="#"><i class="ri-user-3-line"></i> User Profile</b-dropdown-item> -->
+              <b-dropdown-item href="#" @click="openProfileModal()"><i class="ri-user-3-line"></i> Profile</b-dropdown-item>
               <!-- <b-dropdown-item href="#"><i class="ri-tools-fill"></i> Settings</b-dropdown-item> -->
-              <b-dropdown-item href="#" to="/change-password"><i class="ri-lock-password-line"></i> Change Password</b-dropdown-item>
+              <!-- <b-dropdown-item href="#" to="/change-password"><i class="ri-lock-password-line"></i> Change Password</b-dropdown-item> -->
+              <b-dropdown-item href="#" @click="openChangePasswordModal()"><i class="ri-lock-password-line"></i> Change Password</b-dropdown-item>
               <!-- <router-link  @click="goToLoginPage()"><b-dropdown-item href="#" class="log-out-btn"><i class="ri-logout-circle-r-line"></i> Log Out</b-dropdown-item></router-link> -->
               <b-dropdown-item href="#" @click="goToLoginPage()" class="log-out-btn"><i class="ri-logout-circle-r-line"></i> Log Out</b-dropdown-item>
             </b-nav-item-dropdown>
@@ -107,11 +108,19 @@
           <Sidebar></Sidebar>
         </div>
       </b-sidebar>
+      <b-modal id="modal-1" ref="changePasswordModal" size="lg" title="Change Password" hide-backdrop content-class="shadow" :hide-footer="true">
+        <ChangePassword/>
+      </b-modal>
+      <b-modal id="modal-1" ref="profileModal" size="lg" title="Profile" hide-backdrop content-class="shadow" :hide-footer="true">
+        <Profile/>
+      </b-modal>
     </div>
 </template>
 <script>
 import { EventBus } from '@/EventBusLayout'
 import Sidebar from '../components/Sidebar.vue'
+import ChangePassword from '../modules/designer-service/configuration/pages/security/ChangePassword'
+import Profile from '../modules/designer-service/configuration/pages/security/Profile'
 // import LangButton from '../components/LangButton.vue'
 export default {
   Name: 'Navbar',
@@ -122,7 +131,9 @@ export default {
     }
   },
   components: {
-    Sidebar
+    Sidebar,
+    ChangePassword,
+    Profile
   },
   computed: {
     authUser: function () {
@@ -130,6 +141,12 @@ export default {
     }
   },
   methods: {
+    openChangePasswordModal () {
+      this.$refs.changePasswordModal.show()
+    },
+    openProfileModal () {
+      this.$refs.profileModal.show()
+    },
     toggleNav () {
       this.toggle = !this.toggle
       EventBus.$emit('toggleNav', this.toggle)

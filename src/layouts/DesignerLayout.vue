@@ -46,11 +46,11 @@ export default {
       if (result.success) {
         this.$store.dispatch('Auth/updateAuthUser', result.auth_user)
       }
-    },
-    async makeEncryptAllBookContent () {
-      this.loading = true
-      await RestApi.getData(baseURL, 'api/v1/admin/ajax/make_encrypt_all_book_contents')
     }
+    // async makeEncryptAllBookContent () {
+    //   this.loading = true
+    //   await RestApi.getData(baseURL, 'api/v1/admin/ajax/make_encrypt_all_book_contents')
+    // }
   }
 }
 </script>

@@ -295,7 +295,8 @@ export default {
       errors: [],
       valid: null,
       loading: false,
-      parentList: []
+      parentList: [],
+      permissionData: []
     }
   },
   watch: {
@@ -306,6 +307,7 @@ export default {
     }
   },
   created () {
+    this.getParentWisePermissionList()
     if (this.editItem) {
       this.form = this.editItem
     }
@@ -341,6 +343,13 @@ export default {
       } else {
         this.$refs.form.setErrors(result.errors)
       }
+    },
+    async getParentWisePermissionList () {
+      this.loading = true
+      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_parent_name_wise_permission', null)
+      this.permissionData = result.data
+      console.log('permissionData', this.permissionData)
+      this.loading = false
     }
   }
 }

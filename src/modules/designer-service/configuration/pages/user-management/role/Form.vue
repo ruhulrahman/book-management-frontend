@@ -228,7 +228,7 @@
             </b-row>
             <hr>
             <h4 class="header">Operation</h4>
-              <div v-for="(permissionItem, index2) in item.permission_info"  :key="index2">
+              <div v-for="(permissionItem, index2) in item.permission_info"  :key="index2 + index">
                 <b-row style="margin-left: 10px;">
                   <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
                     <template>

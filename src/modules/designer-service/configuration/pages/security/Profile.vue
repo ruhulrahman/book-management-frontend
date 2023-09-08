@@ -43,7 +43,7 @@
                 </div>
             </ValidationProvider>
             </h5>
-            <h5>Email:
+            <!-- <h5>Email:
               <ValidationProvider name="Email" vid="email" rules="required" v-slot="{ errors }">
               <b-form-input
               id="email"
@@ -55,7 +55,7 @@
                   {{ errors[0] }}
                 </div>
             </ValidationProvider>
-            </h5>
+            </h5> -->
             <h5>Phone:
               <ValidationProvider name="Phone" vid="phone" rules="required" v-slot="{ errors }">
               <b-form-input
@@ -150,6 +150,8 @@ export default {
       result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/profile_update_data', formData, config)
       this.loading = false
       if (result.success) {
+        console.log('result', result)
+        this.$store.dispatch('Auth/setAuthUser', result.authUser)
         this.$toast.success({
           title: 'Success',
           message: result.message

@@ -39,7 +39,7 @@
             </b-col>
           </b-row>
         </b-card>
-        <div v-for="(item, index) in permissionData" :key="index">
+        <div v-for="item in permissionData" :key="item.parent_id">
           <b-card class="mt-4">
             <b-row>
               <b-col>
@@ -53,7 +53,7 @@
                       unchecked-value="not_accepted"
                     >
                   <!-- Settings -->
-                  {{ item.parent_id }}
+                     {{ item.parent_id }}
                     </b-form-checkbox>
                   </div>
                 </template>
@@ -75,7 +75,9 @@
               </b-col>
             </b-row>
             <hr>
-            <h4 class="header"> {{ item.Page ? 'Page' : 'Feature' }}</h4>
+            <!-- <div v-for="(item2, index2) in item.type_list" :key="index2"> -->
+              <h4 class="header">{{ item.type }}</h4>
+            <!-- </div> -->
             <b-row style="margin-left: 10px;">
               <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
                 <template>
@@ -227,8 +229,8 @@
               </b-col>
             </b-row>
             <hr>
+            <div v-for="(item2, index2) in item.permission_info" :key="index2">
             <h4 class="header">Operation</h4>
-              <div v-for="(permissionItem, index2) in item.permission_info"  :key="index2 + index">
                 <b-row style="margin-left: 10px;">
                   <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
                     <template>
@@ -240,7 +242,7 @@
                           value="accepted"
                           unchecked-value="not_accepted"
                         >
-                        {{ permissionItem.name }}
+                        {{ item2.name }}
                         </b-form-checkbox>
                       </div>
                     </template>

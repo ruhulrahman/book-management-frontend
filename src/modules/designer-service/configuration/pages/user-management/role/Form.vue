@@ -39,233 +39,218 @@
             </b-col>
           </b-row>
         </b-card>
-        <b-card class="mt-4">
-          <b-row>
-            <b-col>
-              <template>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                 Settings
-                  </b-form-checkbox>
-                </div>
-              </template>
-            </b-col>
-            <b-col class="text-right">
-              <template>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-              </template>
-            </b-col>
-          </b-row>
-          <hr>
-          <h4 class="header">Page</h4>
-          <b-row style="margin-left: 10px;">
-            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
-              <template>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-              </template>
-            </b-col>
-            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
-              <template>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-              </template>
-            </b-col>
-            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
-              <template>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-              </template>
-            </b-col>
-            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
-              <template>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-              </template>
-            </b-col>
-          </b-row>
-          <hr>
-          <h4 class="header">Operation</h4>
-          <b-row style="margin-left: 10px;">
-            <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
-              <template>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-                <div>
-                  <b-form-checkbox
-                    id="checkbox-1"
-                    v-model="status"
-                    name="checkbox-1"
-                    value="accepted"
-                    unchecked-value="not_accepted"
-                  >
-                  Select All
-                  </b-form-checkbox>
-                </div>
-              </template>
-            </b-col>
-          </b-row>
-        </b-card>
+        <div v-for="item in permissionData" :key="item.parent_id">
+          <b-card class="mt-4">
+            <b-row>
+              <b-col>
+                <template>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                  <!-- Settings -->
+                     {{ item.parent_id }}
+                    </b-form-checkbox>
+                  </div>
+                </template>
+              </b-col>
+              <b-col class="text-right">
+                <template>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                </template>
+              </b-col>
+            </b-row>
+            <hr>
+            <!-- <div v-for="(item2, index2) in item.type_list" :key="index2"> -->
+              <h4 class="header">{{ item.type }}</h4>
+            <!-- </div> -->
+            <b-row style="margin-left: 10px;">
+              <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+                <template>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                </template>
+              </b-col>
+              <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+                <template>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                </template>
+              </b-col>
+              <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+                <template>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                </template>
+              </b-col>
+              <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+                <template>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                  <div>
+                    <b-form-checkbox
+                      id="checkbox-1"
+                      v-model="status"
+                      name="checkbox-1"
+                      value="accepted"
+                      unchecked-value="not_accepted"
+                    >
+                    Select All
+                    </b-form-checkbox>
+                  </div>
+                </template>
+              </b-col>
+            </b-row>
+            <hr>
+            <div v-for="(item2, index2) in item.permission_info" :key="index2">
+            <h4 class="header">Operation</h4>
+                <b-row style="margin-left: 10px;">
+                  <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
+                    <template>
+                      <div>
+                        <b-form-checkbox
+                          id="checkbox-1"
+                          v-model="status"
+                          name="checkbox-1"
+                          value="accepted"
+                          unchecked-value="not_accepted"
+                        >
+                        {{ item2.name }}
+                        </b-form-checkbox>
+                      </div>
+                    </template>
+                  </b-col>
+                </b-row>
+              </div>
+          </b-card>
+        </div>
         <div class="row mt-3">
           <div class="col text-right">
               <b-button type="submit" pill variant="info" class="mr-2">Submit</b-button>

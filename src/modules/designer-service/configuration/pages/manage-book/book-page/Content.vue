@@ -116,11 +116,16 @@
                     <template v-slot:label>
                       Page Content
                     </template>
-                    <vue-editor
+                    <!-- <vue-editor
                       id="text"
                       v-model="info.page_content"
                       :state="errors[0] ? false : (valid ? true : null)"
-                    ></vue-editor>
+                    ></vue-editor> -->
+                    <quill-editor
+                      style="height:300px;margin-bottom: 33px;"
+                      v-model="info.page_content"
+                      :state="errors[0] ? false : (valid ? true : null)"
+                    />
                   </b-form-group>
                 </ValidationProvider>
                 </b-col>
@@ -163,14 +168,14 @@
 import Treeselect from '@riophae/vue-treeselect'
 // import the styles
 import '@riophae/vue-treeselect/dist/vue-treeselect.css'
-import { VueEditor } from 'vue2-editor'
+// import { VueEditor } from 'vue2-editor'
 // import vSelect from 'vue-select'
 import 'vue-select/dist/vue-select.css'
 import RestApi, { baseURL } from '@/config'
 export default {
   name: 'Content',
   components: {
-    VueEditor, Treeselect
+    Treeselect
   },
   data () {
     return {
@@ -184,13 +189,6 @@ export default {
           }
         ]
       },
-      ChapterList: [
-        { value: 1, text: 'chapter- 1' },
-        { value: 2, text: 'chapter-2' },
-        { value: 3, text: 'chapter-3' },
-        { value: 4, text: 'chapter-4' },
-        { value: 5, text: 'chapter-5' }
-      ],
       sectionParentList: [],
       value: null,
       pageNo: null

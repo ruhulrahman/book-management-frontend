@@ -102,10 +102,10 @@
                       </td>
                       <td class="text-center">
                         <template v-if="item.page_type === 'main_body'">
-                          <router-link class="btn btn-info btn-sm" v-if="item.book_contents.length" :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-edit-line"></i></router-link>
+                          <div v-if="item.book_contents.length">
+                            <router-link class="btn btn-info btn-sm" :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-edit-line"></i></router-link>
+                          </div>
                           <router-link class="btn btn-primary btn-sm" v-else :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-add-line"></i></router-link>
-                          <!-- <button><router-link :to="{path: '/book-content-upload', query: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button> -->
-                          <!-- <button v-if="!item.page_no_id"><router-link :to="{ path: 'book_content_upload', params: { id: item.page_no }}"><i class="ri-add-line"></i></router-link></button> -->
                         </template>
                       </td>
                       <td class="text-center">
@@ -114,6 +114,8 @@
                       </td>
                       <td class="text-center">
                         <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                        <!-- &nbsp; -->
+                        <button v-tooltip="'Content Details'" v-if="item.book_contents.length" style="width: 20px !important; height: 19px !important; font-size:10px" href="javascript:" class="action-btn active" @click="detailsData(item)"><i class="ri-eye-fill"></i></button>
                       </td>
                     </tr>
                   </tbody>
@@ -127,6 +129,9 @@
   </b-card>
     <b-modal id="modal-1" ref="editModal" size="md" title="Book Page No Form" centered :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
+    </b-modal>
+    <b-modal id="modal-2" ref="detailsModal" size="lg" title="Content Details" :hide-footer="true">
+      <Details :editItem="editItem"/>
     </b-modal>
     <!-- pagination -->
     <div class="pagination-wrapper mt-4">
@@ -144,11 +149,13 @@
 
 <script>
 import Form from './Form.vue'
+import Details from './Details.vue'
 import RestApi, { baseURL } from '@/config'
 // import { permissionList } from '../../../api/routes'
 export default {
   components: {
-    Form
+    Form,
+    Details
   },
 
   data () {
@@ -190,6 +197,10 @@ export default {
       this.editItem = item
       this.$refs.editModal.show()
     },
+    detailsData (item) {
+      this.editItem = item
+      this.$refs.detailsModal.show()
+    },
     searchData () {
       this.loadData()
     },
@@ -206,7 +217,6 @@ export default {
       var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_book_page_no_list', params)
       if (result.success) {
         this.listData = result.data.data
-        console.log('listData', this.listData)
         this.paginationData(result.data)
       }
       this.loading = false

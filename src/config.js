@@ -80,7 +80,8 @@ export default {
       headers: {
         Authorization: `Bearer ${accessToken}`,
         Accept: 'application/json',
-        accessMenuName: window.location.href
+        accessMenuName: window.location.href,
+        'Content-Type': 'multipart/form-data'
       }
       // headers: {
       //   authorization: accessToken ? `Bearer ${accessToken}` : '',

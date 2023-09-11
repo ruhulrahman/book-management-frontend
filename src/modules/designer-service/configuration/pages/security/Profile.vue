@@ -14,14 +14,17 @@
               <img src="../../../../../assets//images/man.png" class="mr-2" width="70" alt="Profile Image">
             </template>
 
-            <b-form-file
+            <input type="file" v-on:change="uploadFile" ref="file"/>
+
+            <!-- <b-form-file
             class="mt-3"
               id="photo"
-              v-on:change="onFileChange"
+              v-on:change="uploadFile"
               accept="image/*"
               v-model="form.photo"
+              ref="file"
               :state="errors[0] ? false : (valid ? true : null)"
-              ></b-form-file>
+              ></b-form-file> -->
             <div class="invalid-feedback">
               {{ errors[0] }}
             </div>
@@ -130,24 +133,44 @@ export default {
     //   }
     // },
     onFileChange (e) {
+      console.log('e', e)
       this.upload_photo = e.target.files[0]
+    },
+    async uploadFile () {
+      this.upload_photo = this.$refs.file.files[0]
+      console.log('this.upload_photo', this.upload_photo)
+      var formData = new FormData()
+      if (this.upload_photo) {
+        formData.append('photo', this.upload_photo)
+      }
+      console.log('this.upload_photo', this.upload_photo)
+      const result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/upload_user_photo', formData)
+      this.loading = false
+      if (result.success) {
+        console.log('result', result)
+        this.$store.dispatch('Auth/setAuthUser', result.authUser)
+        this.$toast.success({
+          title: 'Success',
+          message: result.message
+        })
+        this.$bvModal.hide('modal-1')
+      } else {
+        this.$refs.form.setErrors(result.errors)
+      }
     },
     async updateData () {
       this.loading = true
       let result = ''
-      const config = {
-        headers: { 'content-type': 'multipart/form-data' }
-      }
 
       var formData = new FormData()
       Object.keys(this.form).map(key => {
-        if (key === 'photo') {
-          formData.append(key, this.upload_photo)
-        } else {
-          formData.append(key, this.form[key])
-        }
+        formData.append(key, this.form[key])
       })
-      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/profile_update_data', formData, config)
+      if (this.upload_photo) {
+        formData.append('photo', this.upload_photo)
+      }
+      console.log('this.upload_photo', this.upload_photo)
+      result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/profile_update_data', formData)
       this.loading = false
       if (result.success) {
         console.log('result', result)

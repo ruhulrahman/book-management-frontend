@@ -53,7 +53,7 @@
                       unchecked-value="not_accepted"
                     >
                   <!-- Settings -->
-                     {{ item.parent_id }}
+                     {{ getParentName(item.parent_id) }}
                     </b-form-checkbox>
                   </div>
                 </template>
@@ -229,8 +229,8 @@
               </b-col>
             </b-row>
             <hr>
-            <div v-for="(item2, index2) in item.permission_info" :key="index2">
             <h4 class="header">Operation</h4>
+            <div v-for="(item2, index2) in item.permission_info" :key="index2">
                 <b-row style="margin-left: 10px;">
                   <b-col class="mt-3" lg="3" md="3" sm="3" xs="6">
                     <template>
@@ -281,7 +281,8 @@ export default {
       valid: null,
       loading: false,
       parentList: [],
-      permissionData: []
+      permissionData: [],
+      parentName: []
     }
   },
   watch: {
@@ -293,6 +294,7 @@ export default {
   },
   created () {
     this.getParentWisePermissionList()
+    this.getParentIdWiseName()
     if (this.editItem) {
       this.form = this.editItem
     }
@@ -335,6 +337,21 @@ export default {
       this.permissionData = result.data
       console.log('permissionData', this.permissionData)
       this.loading = false
+    },
+    async getParentIdWiseName () {
+      this.loading = true
+      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_parent_id_section_name', null)
+      this.parentName = result.data
+      console.log('parentName', this.parentName)
+      this.loading = false
+    },
+    getParentName (Id) {
+      const Obj = this.parentName.find(el => el.id === Id)
+      if (Obj !== undefined) {
+        return Obj.name
+      } else {
+        return ''
+      }
     }
   }
 }

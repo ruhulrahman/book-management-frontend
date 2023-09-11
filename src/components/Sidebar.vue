@@ -180,13 +180,13 @@
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
-                            <router-link to="/section-note">
-                               <p>Section Note</p>
+                            <router-link to="/book-page">
+                               <p>Book Page</p>
                             </router-link>
                         </li>
                         <li style="margin-left: 50px;">
-                            <router-link to="/book-page">
-                               <p>Book Page</p>
+                            <router-link to="/section-note">
+                               <p>Section Note</p>
                             </router-link>
                         </li>
                         <!-- <li style="margin-left: 50px;">

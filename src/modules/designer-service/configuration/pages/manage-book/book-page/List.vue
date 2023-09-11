@@ -102,9 +102,7 @@
                       </td>
                       <td class="text-center">
                         <template v-if="item.page_type === 'main_body'">
-                          <div v-if="item.book_contents.length">
-                            <router-link class="btn btn-info btn-sm" :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-edit-line"></i></router-link>
-                          </div>
+                          <router-link v-if="item.book_contents.length" class="btn btn-info btn-sm" :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-edit-line"></i></router-link>
                           <router-link class="btn btn-primary btn-sm" v-else :to="`/book-content-upload/${hash_id(item.page_no)}`"><i class="ri-add-line"></i></router-link>
                         </template>
                       </td>
@@ -115,7 +113,7 @@
                       <td class="text-center">
                         <a v-tooltip="'Edit'" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
                         <!-- &nbsp; -->
-                        <button v-tooltip="'Content Details'" v-if="item.book_contents.length" style="width: 20px !important; height: 19px !important; font-size:10px" href="javascript:" class="action-btn active" @click="detailsData(item)"><i class="ri-eye-fill"></i></button>
+                        <button v-if="item.book_contents.length" v-tooltip="'Content Details'" style="width: 20px !important; height: 19px !important; font-size:10px" href="javascript:" class="action-btn active" @click="detailsData(item)"><i class="ri-eye-fill"></i></button>
                       </td>
                     </tr>
                   </tbody>

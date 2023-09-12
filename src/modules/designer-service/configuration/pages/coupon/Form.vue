@@ -181,9 +181,7 @@ export default {
       errors: [],
       valid: null,
       loading: false,
-      customerList: [],
       subscriptionPlanList: [],
-      paymentMediaList: [],
       flatPickrConfig: {
         // maxDate: 'today',
         dateFormat: 'd-m-Y'
@@ -228,7 +226,7 @@ export default {
           var data = response.data
           this.subscriptionPlanList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
             .map((obj, index) => {
-              return { value: obj.value, text: obj.text, price: obj.plan_price }
+              return { value: obj.value, text: obj.text }
             })
         } else {
           this.subscriptionPlanList = []

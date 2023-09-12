@@ -11,7 +11,8 @@
               slot-scope="{ valid, errors }"
             >
             <template v-slot:label>
-              <img src="../../../../../assets//images/man.png" class="mr-2" width="70" alt="Profile Image">
+              <img v-if="currentUploadedPhoto" :src="currentUploadedPhoto" class="mr-2" width="70" alt="Profile Image">
+              <img v-else src="../../../../../assets//images/man.png" class="mr-2" width="70" alt="Profile Image">
             </template>
 
             <!-- <input type="file" v-on:change="uploadFile" ref="file"/> -->
@@ -100,6 +101,7 @@ export default {
         phone: '',
         photo: null
       },
+      currentUploadedPhoto: '',
       upload_photo: [],
       errors: [],
       valid: null,
@@ -132,9 +134,15 @@ export default {
     //     this.form.photo = ''
     //   }
     // },
-    onFileChange (e) {
-      console.log('e', e)
-      this.upload_photo = e.target.files[0]
+    onFileChange (event) {
+      this.upload_photo = event.target.files[0]
+
+      var reader = new FileReader()
+      reader.onload = function () {
+        var dataURL = reader.result
+        this.currentUploadedPhoto = dataURL
+      }
+      reader.readAsDataURL(this.upload_photo)
     },
     // async uploadFile () {
     //   this.upload_photo = this.$refs.file.files[0]

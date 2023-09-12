@@ -16,18 +16,69 @@
           <b-card-text>
               <b-row style="font-size: 13px;">
                 <b-col lg="3" md="3" sm="3" xs="6">
+                <b-form-group
+                 label-for="subscription_plan_id"
+                >
+                <template v-slot:label>
+                 Subscription Plan
+                </template>
+                <b-form-select
+                    plain
+                    v-model="search.subscription_plan_id"
+                    :options="subscriptionPlanList"
+                    id="subscription_plan_id"
+                   >
+                  <template v-slot:first>
+                   <b-form-select-option :value=null>Select</b-form-select-option>
+                 </template>
+                </b-form-select>
+              </b-form-group>
+              </b-col>
+                <b-col lg="3" md="3" sm="3" xs="6">
                   <b-form-group
-                    id="vat_percent"
-                    label="VAT Percent"
-                    label-for="vat_percent"
+                    id="name"
+                    label="name"
+                    label-for="name"
                   >
                   <template v-slot:label>
-                    VAT Percent
+                   Name
                   </template>
                     <b-form-input
-                      id="vat_percent"
-                      v-model="search.vat_percent"
-                      placeholder="Enter VAT Percent"
+                      id="name"
+                      v-model="search.name"
+                      placeholder="Enter Name"
+                    ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col lg="3" md="3" sm="3" xs="6">
+                  <b-form-group
+                    id="coupon_code"
+                    label="coupon_code"
+                    label-for="coupon_code"
+                  >
+                  <template v-slot:label>
+                   Coupon Code
+                  </template>
+                    <b-form-input
+                      id="coupon_code"
+                      v-model="search.coupon_code"
+                      placeholder="Enter Coupon Code"
+                    ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col lg="3" md="3" sm="3" xs="6">
+                  <b-form-group
+                    id="percentage"
+                    label="Percentage"
+                    label-for="percentage"
+                  >
+                  <template v-slot:label>
+                    Percentage
+                  </template>
+                    <b-form-input
+                      id="percentage"
+                      v-model="search.percentage"
+                      placeholder="Enter Percentage"
                     ></b-form-input>
                   </b-form-group>
                 </b-col>
@@ -42,7 +93,6 @@
                     v-model="search.start_date"
                     class="form-control"
                     placeholder="select Date"
-                    :config="flatPickrConfig"
                     />
                   </b-form-group>
               </b-col>
@@ -88,7 +138,10 @@
                 <thead>
                   <tr style="font-size: 12px;">
                     <th scope="col" class="text-center">SL</th>
-                    <th scope="col" class="text-center">VAT Percent</th>
+                    <th scope="col" class="text-center">Subscription Plan</th>
+                    <th scope="col" class="text-center">Name</th>
+                    <th scope="col" class="text-center">Coupon Code</th>
+                    <th scope="col" class="text-center">Percentage</th>
                     <th scope="col" class="text-center">Start Date</th>
                     <th scope="col" class="text-center">End Date</th>
                     <th scope="col" class="text-center">Active</th>
@@ -99,7 +152,10 @@
                   <tbody v-for="(item, index) in listData" :key="index">
                     <tr style="font-size: 11px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-center">{{ item.vat_percent }}%</td>
+                      <td class="text-center">{{ getSubscriptionPlanName(item.subscription_plan_id) }}</td>
+                      <td class="text-center">{{ item.name }}</td>
+                      <td class="text-center">{{ item.coupon_code }}</td>
+                      <td class="text-center">{{ item.percentage ?? 0 }}%</td>
                       <td class="text-center">{{ dDate(item.start_date) }}</td>
                       <td class="text-center">{{ dDate(item.end_date) }}</td>
                       <td class="text-center">
@@ -108,6 +164,7 @@
                       </td>
                       <td class="text-center">
                         <a v-tooltip="'Edit'" href="javascript:" style="width: 20px !important; height: 20px !important; font-size:10px" class="action-btn edit" @click="editData(item)"><i class="ri-pencil-fill"></i></a>
+                        <a v-tooltip="'Delete'" @click="deleteConfirmation(item)" style="width: 20px !important; height: 20px !important; font-size:10px" href="javascript:" class="action-btn delete"><i class="ri-delete-bin-2-line"></i></a>
                       </td>
                     </tr>
                   </tbody>
@@ -123,7 +180,7 @@
       </b-col>
     </b-row>
   </b-card>
-    <b-modal id="modal-1" ref="editModal" size="md" title="VAT Percent" :hide-footer="true">
+    <b-modal id="modal-1" ref="editModal" size="md" title="Coupon Form" :hide-footer="true">
       <Form @loadList="loadData" :editItem="editItem"/>
     </b-modal>
     <!-- pagination -->
@@ -157,7 +214,10 @@ export default {
       currentPage: 1,
       // form data
       search: {
-        vat_percent: '',
+        subscription_plan_id: null,
+        name: '',
+        coupon_code: '',
+        percentage: '',
         start_date: '',
         end_date: ''
       },
@@ -168,13 +228,15 @@ export default {
       flatPickrConfig: {
         maxDate: 'today',
         dateFormat: 'd-m-Y'
-      }
+      },
+      subscriptionPlanList: []
     }
   },
   created () {
     this.loadData()
   },
   mounted () {
+    this.getSubscriptionPlanList()
   },
   computed: {
   },
@@ -192,7 +254,10 @@ export default {
     },
     clearData () {
       this.search = {
-        vat_percent: '',
+        subscription_plan_id: null,
+        name: '',
+        coupon_code: '',
+        percentage: '',
         start_date: '',
         end_date: ''
       }
@@ -201,7 +266,7 @@ export default {
     async loadData () {
       this.loading = true
       const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
-      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_vat_percent_list', params)
+      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_coupon_list', params)
       if (result.success) {
         this.listData = result.data.data
         this.paginationData(result.data)
@@ -210,9 +275,56 @@ export default {
     },
     async toggleActiveStatus (item) {
       this.loading = true
-      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_vat_percent_active_status', item)
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/toggle_coupon_data', item)
       if (result.success) {
         this.$toast.success({ title: 'Success', message: result.message })
+        this.loadData()
+      }
+      this.loading = false
+    },
+    getSubscriptionPlanList () {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_subscription_plan_all_list', null).then(response => {
+        if (response.success) {
+          var data = response.data
+          this.subscriptionPlanList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
+            .map((obj, index) => {
+              return { value: obj.value, text: obj.text }
+            })
+        } else {
+          this.subscriptionPlanList = []
+        }
+      })
+    },
+    getSubscriptionPlanName (Id) {
+      const obj = this.subscriptionPlanList.find(el => el.value === Id)
+      if (obj !== undefined) {
+        return obj.text
+      } else {
+        return ''
+      }
+    },
+    deleteConfirmation (item) {
+      this.$swal({
+        title: 'Are you sure to delete?',
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        cancelButtonText: 'No',
+        focusConfirm: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // declare confirmed method to hit api
+          this.deleteRole(item)
+        }
+      })
+    },
+    async deleteRole (item) {
+      this.loading = true
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/delete_coupon_data', item)
+      if (result.success) {
+        this.$toast.success({
+          title: 'Success',
+          message: result.message
+        })
         this.loadData()
       }
       this.loading = false

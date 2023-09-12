@@ -5,19 +5,19 @@
       <b-form @submit.prevent="handleSubmit(submitData)" @reset.prevent="reset" autocomplete="off">
         <b-row>
           <b-col lg="12" md="12" sm="12" xs="12">
-            <ValidationProvider name="Subscription Plan" vid="subcription_plan_id" rules="required|min_value:1">
+            <ValidationProvider name="Subscription Plan" vid="subscription_plan_id" rules="required|min_value:1">
               <b-form-group
-                label-for="subcription_plan_id"
+                label-for="subscription_plan_id"
                 slot-scope="{ valid, errors }"
               >
               <template v-slot:label>
-                Subscription Plan
+                Subscription Plan <span class="text-danger">*</span>
               </template>
               <b-form-select
                 plain
-                v-model="form.subcription_plan_id"
+                v-model="form.subscription_plan_id"
                 :options="subscriptionPlanList"
-                id="subcription_plan_id"
+                id="subscription_plan_id"
                 :state="errors[0] ? false : (valid ? true : null)"
               >
               <template v-slot:first>
@@ -31,20 +31,65 @@
             </ValidationProvider>
           </b-col>
           <b-col lg="12" md="12" sm="12" xs="12">
-            <ValidationProvider name="Vat Percent" vid="vat_percent" rules="required" v-slot="{ errors }">
+            <ValidationProvider name="Name" vid="name" rules="required" v-slot="{ errors }">
               <b-form-group
-                id="vat_percent"
-                label="Vat Percent"
-                label-for="vat_percent"
+                label-cols-sm="12"
+                id="name"
+                label-for="name"
               >
               <template v-slot:label>
-                VAT Percent
+                Name <span class="text-danger">*</span>
+              </template>
+                <b-form-input
+                  id="name"
+                  v-model="form.name"
+                  placeholder="Enter Name"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                ></b-form-input>
+                <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+          <b-col lg="12" md="12" sm="12" xs="12">
+            <ValidationProvider name="Coupon Code" vid="coupon_code" rules="required" v-slot="{ errors }">
+              <b-form-group
+                class="row"
+                label-cols-sm="12"
+                id="coupon_code"
+                label-for="coupon_code"
+              >
+              <template v-slot:label>
+                Coupon Code <span class="text-danger">*</span>
+              </template>
+                <b-form-input
+                  id="coupon_code"
+                  v-model="form.coupon_code"
+                  placeholder="Enter Coupon Code"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                ></b-form-input>
+                <div class="invalid-feedback">
+                  {{ errors[0] }}
+                </div>
+              </b-form-group>
+            </ValidationProvider>
+          </b-col>
+          <b-col lg="12" md="12" sm="12" xs="12">
+            <ValidationProvider name="Percentage" vid="percentage" v-slot="{ errors }">
+              <b-form-group
+                id="percentage"
+                label="Vat Percent"
+                label-for="percentage"
+              >
+              <template v-slot:label>
+                percentage
               </template>
               <b-input-group append="%">
                 <b-form-input
-                  id="vat_percent"
-                  v-model="form.vat_percent"
-                  placeholder="Enter VAT Percent"
+                  id="percentage"
+                  v-model="form.percentage"
+                  placeholder="Enter Percentage"
                   :state="errors[0] ? false : (valid ? true : null)"
                   oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');"
                 ></b-form-input>
@@ -60,7 +105,7 @@
               <b-form-group
                 label-for="start_date">
                 <template v-slot:label>
-                  Start Date
+                  Start Date <span class="text-danger">*</span>
                 </template>
                 <flat-pickr
                   id="start_date"
@@ -81,7 +126,7 @@
               <b-form-group
                 label-for="end_date">
                 <template v-slot:label>
-                  End Date
+                  End Date <span class="text-danger">*</span>
                 </template>
                 <flat-pickr
                   id="end_date"
@@ -126,17 +171,17 @@ export default {
     return {
       SaveButton: this.editItem ? 'Update' : 'Save',
       form: {
-        vat_percent: '',
+        subscription_plan_id: null,
+        name: '',
+        coupon_code: '',
+        percentage: '',
         start_date: '',
-        end_date: '',
-        subcription_plan_id: null
+        end_date: ''
       },
       errors: [],
       valid: null,
       loading: false,
-      customerList: [],
       subscriptionPlanList: [],
-      paymentMediaList: [],
       flatPickrConfig: {
         // maxDate: 'today',
         dateFormat: 'd-m-Y'
@@ -159,9 +204,9 @@ export default {
       this.loading = true
       let result = ''
       if (this.form.id) {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_vat_percent_data', this.form)
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/update_coupon_data', this.form)
       } else {
-        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_vat_percent_data', this.form)
+        result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/store_coupon_data', this.form)
       }
       this.loading = false
       if (result.success) {
@@ -181,7 +226,7 @@ export default {
           var data = response.data
           this.subscriptionPlanList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
             .map((obj, index) => {
-              return { value: obj.value, text: obj.text, price: obj.plan_price }
+              return { value: obj.value, text: obj.text }
             })
         } else {
           this.subscriptionPlanList = []

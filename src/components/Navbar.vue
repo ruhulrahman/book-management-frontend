@@ -85,9 +85,9 @@
             <b-nav-item-dropdown right>
               <template #button-content>
                 <div class="user-dropdown-wrapper">
-                  <img src="../assets/images/user.jpg" class="profile-img" alt="">
-                  <!-- <img v-if="cn(authUser, 'avatar')" :src="cn(authUser, 'avatar')" class="profile-img" alt="">
-                  <img v-else src="../assets/images/user.jpg" class="profile-img" alt=""> -->
+                  <!-- <img src="../assets/images/user.jpg" class="profile-img" alt=""> -->
+                  <img v-if="cn(authUser, 'avatar')" :src="cn(authUser, 'avatar')" class="profile-img" alt="">
+                  <img v-else src="../assets/images/user.jpg" class="profile-img" alt="">
                   <div class="user-name-wrapper">
                     <p class="user-name">{{ cn(authUser, 'name') }}</p>
                     <small class="user-role text-white">{{ cn(authUser, 'role.name', 'Admin') }}</small>

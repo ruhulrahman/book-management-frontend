@@ -72,10 +72,10 @@ const childRoutes = (prop) => [
     component: () => import('../pages/faq/List.vue')
   },
   {
-    path: 'page',
-    name: prop + 'page',
+    path: 'terms-and-conditions-page',
+    name: prop + 'terms_and_conditions_page',
     meta: { auth: true, name: 'Editable' },
-    component: () => import('../pages/terms-and-condition-page/List.vue')
+    component: () => import('../pages/terms-and-conditions-page/List.vue')
   },
   {
     path: 'invoice',

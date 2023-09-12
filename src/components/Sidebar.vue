@@ -94,7 +94,7 @@
                   </router-link>
                 </li>
                 <li>
-                  <router-link to="/page">
+                  <router-link to="/terms-and-conditions-page">
                     <a href="">
                         <div>
                             <svg id="Layer_1" data-name="Layer 1"
@@ -102,7 +102,7 @@
                                 <path class="cls-1" d="M50,21.25l25,22.5V82.8H65v-30H35v30H25v-39l25-22.5M50,7.8,2.87,50.21a1.49,1.49,0,0,0,1,2.59H15v40H45v-30H55v30H85v-40H96.13a1.49,1.49,0,0,0,1-2.59Z"/>
                             </svg>
                         </div>
-                      Terms & Condition Pages
+                      Terms & Conditions Pages
                         <!-- <i class="ri-arrow-down-s-line cus-arrow"></i> -->
                     </a>
                   </router-link>

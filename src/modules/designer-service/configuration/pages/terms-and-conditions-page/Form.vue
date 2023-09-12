@@ -65,11 +65,16 @@
                <template v-slot:label>
                 Description
                </template>
-               <vue-editor
+               <!-- <vue-editor
                 id="text"
                 v-model="form.description"
                 :state="errors[0] ? false : (valid ? true : null)"
-              ></vue-editor>
+              ></vue-editor> -->
+              <quill-editor
+                  style="height:300px;margin-bottom: 50px;"
+                  v-model="form.description"
+                  :state="errors[0] ? false : (valid ? true : null)"
+                />
             </b-form-group>
           </ValidationProvider>
           </b-col>

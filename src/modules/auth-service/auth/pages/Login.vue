@@ -104,6 +104,11 @@ export default {
         this.$router.replace(sessionStorage.getItem('redirectPath') || '/dashboard')
         sessionStorage.removeItem('redirectPath')
       }
+      //  else {
+      //   this.$toast.error({
+      //     message: result.message
+      //   })
+      // }
     }
   }
 }

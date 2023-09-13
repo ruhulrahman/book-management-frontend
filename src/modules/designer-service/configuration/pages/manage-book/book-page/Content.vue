@@ -121,11 +121,20 @@
                       v-model="info.page_content"
                       :state="errors[0] ? false : (valid ? true : null)"
                     ></vue-editor> -->
-                    <quill-editor
+                    <!-- <quill-editor
                       style="height:300px;margin-bottom: 48px;"
                       v-model="info.page_content"
                       :state="errors[0] ? false : (valid ? true : null)"
-                    />
+                    /> -->
+                    <vue2-tinymce-editor
+                    id="page_content"
+                    :width:="500" :height="300"
+                    v-model="info.page_content"
+                    :state="errors[0] ? false : (valid ? true : null)"
+                    :options="options"
+                    >
+                    </vue2-tinymce-editor>
+                    <!-- <vue2-tinymce-editor :id="your-id" v-model="content" :width:="500" :height="300" :options="options"></vue2-tinymce-editor> -->
                     <div class="d-block invalid-feedback">
                         {{ errors[0] }}
                       </div>
@@ -175,10 +184,12 @@ import '@riophae/vue-treeselect/dist/vue-treeselect.css'
 // import vSelect from 'vue-select'
 import 'vue-select/dist/vue-select.css'
 import RestApi, { baseURL } from '@/config'
+import { Vue2TinymceEditor } from 'vue2-tinymce-editor'
 export default {
   name: 'Content',
   components: {
-    Treeselect
+    Treeselect,
+    Vue2TinymceEditor
   },
   data () {
     return {
@@ -194,7 +205,21 @@ export default {
       },
       sectionParentList: [],
       value: null,
-      pageNo: null
+      pageNo: null,
+      options: {
+        // menubar: false,
+        // table_use_colgroups: false,
+        // plugins: 'image code',
+        images_upload_url: 'postAcceptor.php',
+        images_upload_handler: function (blobInfo, success, failure) {
+          setTimeout(function () {
+            success('http://moxiecode.cachefly.net/tinymce/v9/images/logo.png')
+          }, 2000)
+        }
+        // content_style: 'body { font-family:Helvetica,Arial,sans-serif; font-size:14px }',
+        // toolbar1: 'fontselect | fontsizeselect | formatselect | bold italic underline strikethrough forecolor backcolor',
+        // toolbar2: 'alignleft aligncenter alignright alignjustify | numlist bullist outdent indent | link table removeformat code'
+      }
     }
   },
   created () {

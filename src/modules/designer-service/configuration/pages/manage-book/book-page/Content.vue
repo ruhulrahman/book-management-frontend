@@ -122,10 +122,13 @@
                       :state="errors[0] ? false : (valid ? true : null)"
                     ></vue-editor> -->
                     <quill-editor
-                      style="height:300px;margin-bottom: 33px;"
+                      style="height:300px;margin-bottom: 48px;"
                       v-model="info.page_content"
                       :state="errors[0] ? false : (valid ? true : null)"
                     />
+                    <div class="d-block invalid-feedback">
+                        {{ errors[0] }}
+                      </div>
                   </b-form-group>
                 </ValidationProvider>
                 </b-col>

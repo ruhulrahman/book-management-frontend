@@ -217,6 +217,11 @@ export default {
         })
         this.$bvModal.hide('modal-1')
       } else {
+        if (result.errors) {
+          this.$toast.error({
+            message: result.message
+          })
+        }
         this.$refs.form.setErrors(result.errors)
       }
     },

@@ -87,8 +87,8 @@
                     <th scope="col" class="text-center">Name</th>
                     <th scope="col" class="text-center">Email</th>
                     <th scope="col" class="text-center">Phone</th>
-                    <th scope="col" class="text-center">User Type</th>
-                    <th scope="col" class="text-center">Role</th>
+                    <!-- <th scope="col" class="text-center">User Type</th> -->
+                    <!-- <th scope="col" class="text-center">Role</th> -->
                     <th scope="col" class="text-center">Active</th>
                     <th scope="col" class="text-center">Action</th>
                   </tr>
@@ -99,8 +99,8 @@
                     <td class="text-center">{{ item.name }}</td>
                     <td class="text-center">{{ item.email }}</td>
                     <td class="text-center">{{ item.phone }}</td>
-                    <td class="text-center">{{ item.user_type }}</td>
-                    <td class="text-center">{{ getRoleName(item.role_id) }}</td>
+                    <!-- <td class="text-center">{{ item.user_type }}</td> -->
+                    <!-- <td class="text-center">{{ getRoleName(item.role_id) }}</td> -->
                     <td class="text-center">
                       <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
                         <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>

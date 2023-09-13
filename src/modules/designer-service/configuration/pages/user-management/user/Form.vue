@@ -145,7 +145,7 @@
             </b-form-group>
         </ValidationProvider>
         </b-col> -->
-        <b-col lg="6" md="6" sm="6" xs="12">
+        <!-- <b-col lg="6" md="6" sm="6" xs="12">
           <ValidationProvider name="Role" vid="role_id" rules="required">
             <b-form-group
                 label-for="role_id"
@@ -170,7 +170,7 @@
             </div>
             </b-form-group>
         </ValidationProvider>
-        </b-col>
+        </b-col> -->
       </b-row>
       <div class="row mt-3">
         <div class="col-sm-3"></div>

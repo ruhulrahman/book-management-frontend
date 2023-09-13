@@ -80,10 +80,9 @@ export default {
       if (result.success) {
         this.$toast.success({
           title: 'Success',
-          message: 'Forgot Password completed successfully',
-          color: '#D6E09B'
+          message: result.message
         })
-        this.$router.push('/forgot-password')
+        // this.$router.push('/reset-password')
       } else {
         this.$refs.form.setErrors(result.errors)
         this.$toast.error({

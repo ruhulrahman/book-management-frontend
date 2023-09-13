@@ -5,8 +5,8 @@ import Vue from 'vue'
 import CxltToastr from 'cxlt-vue2-toastr'
 import 'cxlt-vue2-toastr/dist/css/cxlt-vue2-toastr.css'
 
-export const baseURL = 'http://book-management-api.local/'
-// export const baseURL = 'https://bm.studypress.org/'
+// export const baseURL = 'http://book-management-api.local/'
+export const baseURL = 'https://bm.studypress.org/'
 
 // Toastr config
 // const toastrConfigs = {
@@ -48,10 +48,14 @@ const errorHandler = (error) => {
       message: 'Server Error'
     })
   } else {
-    window.vm.$toast.error({
-      title: 'Validation Error',
-      message: error.response.data.errors
-    })
+    // window.vm.$toast.error({
+    //   title: 'Error',
+    //   message: 'Server Error'
+    // })
+    // window.vm.$toast.error({
+    //   title: 'Validation Error',
+    //   message: error.response.data.errors
+    // })
     // console.log('error.response', error.response.data.message)
     // window.vm.$toast.error({
     //   title: 'Error',

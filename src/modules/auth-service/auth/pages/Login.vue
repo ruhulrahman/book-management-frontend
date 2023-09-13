@@ -13,17 +13,17 @@
                 <!-- <img class="img-fluid d-block mx-auto" width="90" src="@/assets/images/logo.png" alt=""> -->
                 <h6 class="text-center mt-2 mb-4">Tax Ebook</h6>
                     <b-col lg="12" md="12" sm="12" xs="12">
-                      <ValidationProvider name="Email" vid="email" rules="required" v-slot="{ errors }">
+                      <ValidationProvider name="Identifier" vid="identifier" rules="required" v-slot="{ errors }">
                         <b-form-group
                             id="user"
-                            label="Email/ User Name"
+                            label="Email/Phone"
                             label-for="user"
                         >
                           <b-form-input
                             id="email"
-                            v-model="form.email"
-                            type="email"
-                            placeholder="Enter email"
+                            v-model="form.identifier"
+                            type="text"
+                            placeholder="Enter email or phone"
                             :state="errors[0] ? false : (valid ? true : null)"
                             ></b-form-input>
                             <div class="invalid-feedback">
@@ -72,7 +72,7 @@ export default {
   data () {
     return {
       form: {
-        email: '',
+        identifier: '',
         password: ''
       },
       loading: false,
@@ -103,6 +103,8 @@ export default {
         this.$store.dispatch('Auth/setAuthUser', result.user)
         this.$router.replace(sessionStorage.getItem('redirectPath') || '/dashboard')
         sessionStorage.removeItem('redirectPath')
+      } else {
+        this.$refs.form.setErrors(result.errors)
       }
       //  else {
       //   this.$toast.error({

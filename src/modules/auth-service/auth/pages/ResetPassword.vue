@@ -61,7 +61,7 @@
                           ></b-form-input>
                       </b-form-group>
                     </ValidationProvider>
-                    <b-button block type="submit" class="my-4" variant="primary">Back To Login</b-button>
+                    <b-button block type="submit" class="my-4" variant="primary">Set New Password</b-button>
                     <!-- <p>Don’t have an account?<router-link to="/sign-up"> Create an account</router-link></p> -->
                   </b-form>
                 </ValidationObserver>
@@ -109,8 +109,7 @@ export default {
       if (result.success) {
         this.$toast.success({
           title: 'Success',
-          message: 'Reset completed successfully',
-          color: '#D6E09B'
+          message: 'Reset completed successfully'
         })
         this.$router.push('/login')
         // this.loading = false
@@ -127,6 +126,10 @@ export default {
       var result = await RestApi.getData(baseURL, `api/password-reset-email/${params}`)
       if (result.success) {
         this.form.email = result.data.email
+        this.$toast.success({
+          title: 'Success',
+          message: result.message
+        })
       }
     }
   }

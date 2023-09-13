@@ -48,10 +48,14 @@ const errorHandler = (error) => {
       message: 'Server Error'
     })
   } else {
-    window.vm.$toast.error({
-      title: 'Validation Error',
-      message: error.response.data.errors
-    })
+    // window.vm.$toast.error({
+    //   title: 'Error',
+    //   message: 'Server Error'
+    // })
+    // window.vm.$toast.error({
+    //   title: 'Validation Error',
+    //   message: error.response.data.errors
+    // })
     // console.log('error.response', error.response.data.message)
     // window.vm.$toast.error({
     //   title: 'Error',

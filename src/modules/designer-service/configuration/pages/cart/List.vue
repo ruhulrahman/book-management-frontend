@@ -270,8 +270,7 @@ export default {
     approveToastr () {
       this.$toast.success({
         title: 'Success',
-        message: 'Data deleted successfully',
-        color: '#D6E09B'
+        message: 'Data deleted successfully'
       })
     }
   }

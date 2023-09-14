@@ -84,11 +84,11 @@ export default {
         })
         // this.$router.push('/reset-password')
       } else {
-        this.$refs.form.setErrors(result.errors)
         this.$toast.error({
-          title: 'Error',
-          message: 'Operation failed! Please, try again.'
+          title: 'Failed',
+          message: result.message
         })
+        this.$refs.form.setErrors(result.errors)
       }
     }
   }

@@ -162,7 +162,7 @@
                 </b-col>
                 <b-col class="text-right">
                   <b-button type="submit" variant="success" class="mr-2 btn-sm">Complete & Save</b-button>
-                  <b-button @click="addMoreBookContent(index)" v-if="form.section_continuation !== 1" variant="info" class="mr-2 btn-sm"><i class="ri-add-circle-line"></i> Add More</b-button>
+                  <b-button @click="addMoreBookContent(index)" v-if="form.section_continuation !== 1" variant="info" class="mr-2 btn-sm"><i class="ri-add-circle-line"></i> Add More Section</b-button>
                   <!-- <b-button @click="goToComp()" variant="danger" class="mr-2 btn-sm">Cancel</b-button> -->
                 </b-col>
               </b-row>

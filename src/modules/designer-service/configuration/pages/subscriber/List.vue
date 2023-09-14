@@ -91,7 +91,7 @@
                       <td class="text-center">{{ dDate(item.created_at) }}</td>
                       <td class="text-center">IOS</td>
                       <td class="text-center">{{ getSubscriptionPlanNameList(item.subcription_plan_id) }}</td>
-                      <td class="text-center">{{ dDate(item.expire_at) }}</td>
+                      <td class="text-center">{{ item.expire_at ? dDate(item.expire_at) : '' }}</td>
                     </tr>
                   </tbody>
                  </template>
@@ -147,10 +147,14 @@ export default {
   },
   mounted () {
     this.getSubscriptionPlanList()
+    // this.makeEncryptAllBookContent()
   },
   computed: {
   },
   methods: {
+    // async makeEncryptAllBookContent () {
+    //   await RestApi.getData(baseURL, 'api/v1/admin/ajax/make_encrypt_all_book_contents')
+    // },
     searchData () {
       this.loadData()
     },

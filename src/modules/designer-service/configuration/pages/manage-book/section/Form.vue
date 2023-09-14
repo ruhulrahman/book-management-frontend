@@ -259,6 +259,30 @@
               </ValidationProvider>
             </b-col>
             <b-col lg="12" md="12" sm="12" xs="12">
+              <ValidationProvider name="Serial No" vid="serial" v-slot="{ errors }">
+                <b-form-group
+                  class="row"
+                  label-cols-sm="12"
+                  id="serial"
+                  label-for="name"
+                >
+                <template v-slot:label>
+                  Serial No
+                </template>
+                  <b-form-input
+                    type="number"
+                    id="serial"
+                    v-model="formFiled.serial"
+                    placeholder="Enter Serial No"
+                    :state="errors[0] ? false : (valid ? true : null)"
+                  ></b-form-input>
+                  <div class="invalid-feedback">
+                    {{ errors[0] }}
+                  </div>
+                </b-form-group>
+              </ValidationProvider>
+            </b-col>
+            <b-col lg="12" md="12" sm="12" xs="12">
               <ValidationProvider name="Access Type" vid="access_type" rules="required">
                 <b-form-group
                   label-for="access_type"
@@ -308,6 +332,7 @@ export default {
       SaveButton: this.editItem ? 'Update' : 'Save',
       formFiled: {
         section_name: '',
+        serial: '',
         parent_id: 0,
         sub_parent_id: 0,
         sub2_parent_id: 0,

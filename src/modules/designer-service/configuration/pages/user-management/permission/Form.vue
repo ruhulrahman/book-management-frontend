@@ -27,7 +27,7 @@
               </b-form-group>
             </ValidationProvider>
           </b-col>
-          <b-col lg="12" md="12" sm="12" xs="12">
+          <b-col v-if="!form.id" lg="12" md="12" sm="12" xs="12">
             <ValidationProvider name="Code" vid="code" v-slot="{ errors }">
               <b-form-group
                 id="code"

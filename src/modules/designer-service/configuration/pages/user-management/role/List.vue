@@ -42,7 +42,7 @@
                       ></b-form-input>
                   </b-form-group>
                 </b-col>
-                <b-col sm="12" md="3">
+                <!-- <b-col sm="12" md="3">
                   <b-form-group
                       id="code"
                       label="Code"
@@ -56,7 +56,7 @@
                       required
                       ></b-form-input>
                   </b-form-group>
-                </b-col>
+                </b-col> -->
                 <b-col sm="12" md="3">
                   <br>
                   <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
@@ -89,7 +89,7 @@
                     <th scope="col" class="text-center">SL</th>
                     <!-- <th scope="col" class="text-center">Type</th> -->
                     <th scope="col" class="text-center">Name</th>
-                    <th scope="col" class="text-center">Code</th>
+                    <!-- <th scope="col" class="text-center">Code</th> -->
                     <th scope="col" class="text-center">Active</th>
                     <th scope="col" class="text-center">Action</th>
                   </tr>
@@ -99,7 +99,7 @@
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
                     <!-- <td class="text-center">{{ item.type }}</td> -->
                     <td class="text-center">{{ item.name }}</td>
-                    <td class="text-center">{{ item.code }}</td>
+                    <!-- <td class="text-center">{{ item.code }}</td> -->
                     <td class="text-center">
                       <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
                         <!-- <span class="badge badge-pill badge-success" v-if="item.active">Active</span>
@@ -226,7 +226,7 @@ export default {
     },
     async deleteRole (item) {
       this.loading = true
-      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/delete_role_data', item)
+      var result = await RestApi.postData(baseURL, 'api/v1/admin/ajax/delete_role_permission_data', item)
       if (result.success) {
         this.$toast.success({
           title: 'Success',

@@ -33,6 +33,36 @@
                 </b-col>
                 <b-col lg="3" md="3" sm="3" xs="6">
                   <b-form-group
+                    id="phone"
+                    label-for="phone"
+                  >
+                  <template v-slot:label>
+                    Phone
+                  </template>
+                    <b-form-input
+                      id="phone"
+                      v-model="search.phone"
+                      placeholder="Enter Phone"
+                    ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col lg="3" md="3" sm="3" xs="6">
+                  <b-form-group
+                    id="email"
+                    label-for="email"
+                  >
+                  <template v-slot:label>
+                    Email
+                  </template>
+                    <b-form-input
+                      id="email"
+                      v-model="search.email"
+                      placeholder="Enter Email"
+                    ></b-form-input>
+                  </b-form-group>
+                </b-col>
+                <b-col lg="3" md="3" sm="3" xs="6">
+                  <b-form-group
                   label-for="subcription_plan_id"
                   >
                   <template v-slot:label>
@@ -50,8 +80,9 @@
                   </b-form-select>
                 </b-form-group>
                 </b-col>
-                <b-col sm="12" md="3">
-                  <br>
+              </b-row>
+              <b-row>
+                <b-col sm="12" md="12" class="text-right">
                   <b-button size="sm" variant="primary" @click="searchData"><i class="ri-search-line"></i> Search</b-button>
                   <b-button size="sm ml-1" variant="danger" @click="clearData"><i class="ri-close-line"></i> Clear</b-button>
                 </b-col>
@@ -76,9 +107,9 @@
                   <tr style="font-size: 12px;">
                     <th scope="col" class="text-center">SL</th>
                     <th scope="col" class="text-center">User Info</th>
-                    <th scope="col" class="text-center">Registration Date</th>
-                    <th scope="col" class="text-center">Active Device</th>
+                    <!-- <th scope="col" class="text-center">Active Device</th> -->
                     <th scope="col" class="text-center">Subscription Plan</th>
+                    <th scope="col" class="text-center">Subscription Start Date</th>
                     <th scope="col" class="text-center">Expire Date</th>
                     <!-- <th scope="col" class="text-center">Action</th> -->
                   </tr>
@@ -87,10 +118,16 @@
                   <tbody v-for="(item, index) in listData" :key="index">
                     <tr style="font-size: 11px;">
                       <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                      <td class="text-left">{{ item.name }} <br> {{ item.email }} <br> {{ item.phone }}</td>
-                      <td class="text-center">{{ dDate(item.created_at) }}</td>
-                      <td class="text-center">IOS</td>
+                      <td class="text-left">
+                        <span v-if="item.user">
+                          <span v-html="item.user.name"></span><br/>
+                          <span v-html="item.user.email"></span><br/>
+                          <span v-html="item.user.phone"></span>
+                        </span>
+                      </td>
+                      <!-- <td class="text-center">IOS</td> -->
                       <td class="text-center">{{ getSubscriptionPlanNameList(item.subcription_plan_id) }}</td>
+                      <td class="text-center">{{ item.start_at ? dDate(item.start_at) : '' }}</td>
                       <td class="text-center">{{ item.expire_at ? dDate(item.expire_at) : '' }}</td>
                     </tr>
                   </tbody>
@@ -131,6 +168,8 @@ export default {
       // form data
       search: {
         name: '',
+        email: '',
+        phone: '',
         subcription_plan_id: 0
       },
       value: '',
@@ -161,6 +200,8 @@ export default {
     clearData () {
       this.search = {
         name: '',
+        email: '',
+        phone: '',
         subcription_plan_id: 0
       }
       this.loadData()
@@ -168,7 +209,7 @@ export default {
     async loadData () {
       this.loading = true
       const params = Object.assign({}, this.search, { page: this.pagination.currentPage, per_page: this.pagination.perPage })
-      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_user_info_list', params)
+      var result = await RestApi.getData(baseURL, 'api/v1/admin/ajax/get_subscription_user_list', params)
       if (result.success) {
         this.listData = result.data.data
         this.paginationData(result.data)

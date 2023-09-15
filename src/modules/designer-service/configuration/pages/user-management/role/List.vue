@@ -1,21 +1,18 @@
 <template>
   <div class="section-wrapper">
-    <!-- <div class="breadcrumb-wrapper">
-      <b-breadcrumb class="custom-bread"></b-breadcrumb>
-    </div> -->
     <b-breadcrumb>
       <b-breadcrumb-item to="/dashboard">
         <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
         Dashboard
       </b-breadcrumb-item>
-      <!-- <b-breadcrumb-item to="/user">Manage Book</b-breadcrumb-item> -->
+      <b-breadcrumb-item active>User Management</b-breadcrumb-item>
       <b-breadcrumb-item active>Role</b-breadcrumb-item>
     </b-breadcrumb>
       <div class="form-wrapper">
       <b-card title="Role Search">
           <b-card-text>
               <b-row style="font-size: 13px;">
-                <b-col sm="12" md="3">
+                <!-- <b-col sm="12" md="3">
                   <b-form-group
                       id="type"
                       label="Type"
@@ -29,7 +26,7 @@
                       required
                       ></b-form-input>
                   </b-form-group>
-                </b-col>
+                </b-col> -->
                 <b-col sm="12" md="3">
                   <b-form-group
                       id="name"
@@ -77,7 +74,7 @@
           </b-col>
           <b-col class="text-right">
             <!-- <b-button size="sm" variant="info" @click="openAddNewModal()">Add New<i class="ri-add-fill"></i></b-button> -->
-            <b-button size="sm" variant="info" to="/add-new-role">Add New<i class="ri-add-fill"></i></b-button>
+            <b-button size="sm" variant="info" to="/add-or-update-role">Add New<i class="ri-add-fill"></i></b-button>
           </b-col>
         </b-row>
       </b-card-title>
@@ -90,7 +87,7 @@
                 <thead>
                   <tr style="font-size: 13px;">
                     <th scope="col" class="text-center">SL</th>
-                    <th scope="col" class="text-center">Type</th>
+                    <!-- <th scope="col" class="text-center">Type</th> -->
                     <th scope="col" class="text-center">Name</th>
                     <th scope="col" class="text-center">Code</th>
                     <th scope="col" class="text-center">Active</th>
@@ -100,7 +97,7 @@
                 <tbody v-for="(item, index) in data" :key="index">
                   <tr style="font-size: 12px;">
                     <td scope="row" class="text-center">{{ index + pagination.slOffset }}</td>
-                    <td class="text-center">{{ item.type }}</td>
+                    <!-- <td class="text-center">{{ item.type }}</td> -->
                     <td class="text-center">{{ item.name }}</td>
                     <td class="text-center">{{ item.code }}</td>
                     <td class="text-center">
@@ -178,8 +175,9 @@ export default {
       this.$refs.editModal.show()
     },
     editData (item) {
-      this.editItem = item
-      this.$refs.editModal.show()
+      this.$router.push(`/add-or-update-role/${item.id}`)
+      // this.editItem = item
+      // this.$refs.editModal.show()
     },
     searchData () {
       this.loadData()

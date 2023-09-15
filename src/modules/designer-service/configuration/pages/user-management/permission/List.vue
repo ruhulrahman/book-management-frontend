@@ -5,7 +5,7 @@
         <b-icon icon="house-fill" scale="1.25" shift-v="1.25" aria-hidden="true"></b-icon>
         Dashboard
       </b-breadcrumb-item>
-      <!-- <b-breadcrumb-item to="/user">Manage Book</b-breadcrumb-item> -->
+      <b-breadcrumb-item active>User Management</b-breadcrumb-item>
       <b-breadcrumb-item active>Permission</b-breadcrumb-item>
     </b-breadcrumb>
       <div class="form-wrapper">
@@ -104,7 +104,7 @@
                         <td class="text-center">{{ item.name }}</td>
                         <td class="text-center">{{ item.code }}</td>
                         <td class="text-center">
-                          <b-badge pill variant="success" v-if="item.parent_id"> {{ getParentName(item.parent_id) }}</b-badge>
+                          <b-badge pill variant="success" v-if="item.parent"> {{ item.parent.name }}</b-badge>
                         </td>
                         <td class="text-center">
                           <b-form-checkbox @change="toggleActiveStatus(item)" v-model="item.active" name="check-button" switch>
@@ -176,7 +176,6 @@ export default {
     }
   },
   created () {
-    this.parentListDropDown()
     this.loadData()
   },
   computed: {
@@ -228,7 +227,7 @@ export default {
       this.loading = false
     },
     parentListDropDown () {
-      RestApi.getData(baseURL, 'api/v1/admin/ajax/parent_List', null).then(response => {
+      RestApi.getData(baseURL, 'api/v1/admin/ajax/get_permission_parent_list', null).then(response => {
         if (response.success) {
           var data = response.data
           this.parentList = data.filter(obj => obj.value !== null && obj.text !== null) // Exclude items with null values
